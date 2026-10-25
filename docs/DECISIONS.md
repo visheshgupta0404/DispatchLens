@@ -57,3 +57,7 @@ Shared pure analytical helpers are checked against SQL. New checks cover categor
 Interpret the user's readability request as a simpler interface. Use native SVG/CSS charts with labelled common scales and written values/denominators. Avoid a new chart dependency. Lead with monthly trend, outcome breakdown and focused comparisons; preserve exact tables in native keyboard-accessible disclosures. Show order dates, destinations and outcomes before opaque IDs. Stable seller display references map to source IDs and are never represented as business names.
 
 Keep origin/destination-pair chart links honest: without a separate origin filter, their action opens destination evidence and is labelled accordingly. The underlying analytical model and original identifiers remain intact.
+
+## 2026-10-26: Group routes around the investigation workflow
+
+The user requested professional separation of main topics. Retain the existing static hash routes, which support direct links and reload without requiring server rewrite rules. Make their separation visible through grouped navigation and descriptive workspace links. Remove destination-level detail and duplicated expanded full-summary evidence from the overview; those topics remain on dedicated routes. This is a presentation refinement with no metric or data changes.

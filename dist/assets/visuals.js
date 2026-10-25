@@ -467,26 +467,22 @@ function overviewView() {
       "90th percentile among late orders",
     ) +
     "</div>" +
-    panel(
-      "Which destinations need a closer look?",
-      chartRows(
-        "Late-order counts by customer state",
-        Analytics.grouped(filtered, (r) => r.customer_state, applied.minimum)
-          .slice(0, 5)
-          .map((x) => ({
-            label: stateName(x.id),
-            value: x.s.k,
-            note: `${pct(x.s.rate)} late · ${fmt(x.s.k)} / ${fmt(x.s.n)} eligible`,
-            action: {
-              label: "Explore destination",
-              spec: { route: "geography", state: x.id },
-            },
-          })),
-      ),
-    ) +
-    detailPanel(
-      "Full summary evidence and recorded merchandise/freight amounts",
-      overviewViewDetails(),
-    )
+    panel("Choose a focused workspace", workspaceLinks())
   );
+}
+function workspaceLinks() {
+  const pages = [
+    ["investigate", "Delay stages", "Compare processing, handoff and delivery times."],
+    ["sellers", "Sellers", "Compare recurring seller problems with destination peers."],
+    ["geography", "Geography", "Explore full state names and geographic concentrations."],
+    ["products", "Products & freight", "Inspect category patterns, weights and freight charges."],
+    ["experience", "Customer experience", "Understand review scores and when reviews were answered."],
+    ["queue", "Priority queue", "Choose a problem segment and inspect its affected orders."],
+    ["orders", "Order evidence", "Review delivery timelines and export filtered evidence."],
+    ["quality", "Data quality", "Understand exclusions, coverage and metric definitions."],
+    ["validation", "Validation", "Check the fixed later-period evaluation and its limitations."],
+  ];
+  return '<div class="workspace-grid">' + pages.map(([route, title, description]) =>
+    `<a class="workspace-link" href="${esc(routeURL(route))}"><strong>${esc(title)} <span aria-hidden="true">↗</span></strong><span>${esc(description)}</span></a>`
+  ).join("") + '</div>';
 }

@@ -189,3 +189,7 @@ Refinement gates: SQL/UI parity, direct-link/reload persistence, outcome-filtere
 Use a chart-led reading layer: monthly trend, severity breakdown, stage comparisons, geographic/category volume, review-timing comparisons and fixed validation coverage. Keep exact counts, definitions, uncertainty and source identifiers in expandable evidence. Order cards should prioritise dates, destinations and outcomes; seller references are dataset-specific display aliases, not invented business names. Preserve real IDs in source evidence and exports. Filter controls may be collapsed while the applied scope remains visible.
 
 Charts must use shared analytical definitions, labelled scales/units, visible values/denominators, readable empty states and responsive containers. Do not replace a missing metric with zero. Geographic-pair actions that cannot apply an origin filter must explicitly open destination evidence instead of claiming exact-pair evidence.
+
+## 15. Clear page hierarchy
+
+Keep the executive overview limited to core signals, overall trend/severity and links to focused workspaces. Group navigation into Overview, Analysis, Investigation and Methodology. Preserve independent hash routes, filter context and browser history. Detailed geography and full summary evidence belong on focused pages rather than extending the landing page.

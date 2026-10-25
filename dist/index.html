@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>DispatchLens · Delivery delay investigator</title>
-    <link rel="stylesheet" href="assets/style.css" />
+    <link rel="stylesheet" href="assets/style.css?v=20261026-pages" />
   </head>
   <body>
     <header>
@@ -66,16 +66,10 @@
       </details>
       <p id="status" role="status">Loading data catalogue…</p>
       <nav aria-label="Workspace">
-        <a href="#overview" data-route="overview">Summary</a
-        ><a href="#investigate" data-route="investigate">Delay stages</a
-        ><a href="#sellers" data-route="sellers">Sellers</a
-        ><a href="#geography" data-route="geography">Geography</a
-        ><a href="#products" data-route="products">Products & freight</a
-        ><a href="#experience" data-route="experience">Customer experience</a
-        ><a href="#queue" data-route="queue">Queue</a
-        ><a href="#orders" data-route="orders">Order evidence</a
-        ><a href="#quality" data-route="quality">Data quality</a
-        ><a href="#validation" data-route="validation">Validation</a>
+        <div class="nav-group"><span class="nav-group-label">Overview</span><div class="nav-group-links"><a href="#overview" data-route="overview">Summary</a></div></div>
+        <div class="nav-group"><span class="nav-group-label">Analysis</span><div class="nav-group-links"><a href="#investigate" data-route="investigate">Delay stages</a><a href="#sellers" data-route="sellers">Sellers</a><a href="#geography" data-route="geography">Geography</a><a href="#products" data-route="products">Products & freight</a><a href="#experience" data-route="experience">Customer experience</a></div></div>
+        <div class="nav-group"><span class="nav-group-label">Investigation</span><div class="nav-group-links"><a href="#queue" data-route="queue">Priority queue</a><a href="#orders" data-route="orders">Order evidence</a></div></div>
+        <div class="nav-group"><span class="nav-group-label">Methodology</span><div class="nav-group-links"><a href="#quality" data-route="quality">Data quality</a><a href="#validation" data-route="validation">Validation</a></div></div>
       </nav>
       <div id="content"></div>
       <footer>
@@ -94,7 +88,7 @@
     </main>
     <script src="assets/analytics.js"></script>
     <script src="assets/insights.js"></script>
-    <script src="assets/visuals.js"></script>
+    <script src="assets/visuals.js?v=20261026-pages"></script>
     <script src="assets/app.js"></script>
   </body>
 </html>
