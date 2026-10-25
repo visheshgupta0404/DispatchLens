@@ -1,6 +1,6 @@
 # DispatchLens — Delivery Delay Investigator
 
-Status: acquisition, audit, SQL model, findings, frozen validation, interface and local automated verification implemented on 2026-10-25. Final hosting and responsive verification are tracked in docs/PROGRESS.md.
+Status: agreed local portfolio scope completed and release-checked on 2026-10-26. Source audit, SQL model, findings, fixed validation, focused interface, automated checks, browser verification and showcase materials are delivered. Hosting is explicitly deferred by the user. See docs/showcase_checklist.md for completion evidence and limitations.
 
 ## 1. Purpose and user
 
@@ -168,7 +168,7 @@ At each stage write a brief explanation of what changed, why it matters and how 
 - Filters, search, navigation and exports work with actual data; empty states are readable.
 - A later-period validation report exists whether or not the findings persist.
 - Three substantive findings are written only if supported by the data; recommendations are labelled as proposals.
-- The hosted app loads successfully and the underlying source is organised for a recruiter to inspect.
+- The local app loads successfully and the underlying source is organised for a recruiter to inspect. Hosted verification is deferred under the user's explicit local-only delivery preference.
 - Interview documentation explains joins, grain, eligibility, confounding, validation and limitations using this project's actual examples.
 
 ## 12. Scope boundaries
@@ -196,4 +196,8 @@ Keep the executive overview limited to core signals, overall trend/severity and 
 
 ## 16. Showcase presentation
 
-Use a persistent desktop sidebar and a restrained light canvas. Keep the overview to three actionable insights and two overall charts; avoid duplicating metrics or the page directory. Preserve eligibility context, source attribution and the focused analytical routes. At narrow widths, navigation remains independently scrollable without widening the page.
+Use a persistent desktop sidebar and a restrained light canvas. Keep the overview to three actionable insights and two overall charts; avoid duplicating metrics or the page directory. Preserve eligibility context, source attribution and the focused analytical routes. At narrow widths, navigation uses a collapsible menu without widening the page.
+
+## 17. Local release completion
+
+Complete the agreed scope with a full rebuild, all-route desktop/mobile verification, CSV-to-SQL reconciliation, navigation and boundary-state checks, current screenshots, a concise case study, demo instructions and interview explanations. Mobile navigation uses a collapsible Browse pages menu; desktop charts display the full reporting period. Drill-through preserves browser history and accessible focus. Hosting, a recorded video and production-service certification are not completion gates for this local release.

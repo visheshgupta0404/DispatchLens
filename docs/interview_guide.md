@@ -32,6 +32,25 @@ Built a reproducible Python/SQLite delivery-investigation workspace using 99,441
 
 Use the project walkthrough live and inspect sql/03_order_facts.sql when discussing joins and metric logic. Avoid claiming revenue savings, prediction accuracy, live monitoring or causal root causes.
 
+## A practical recommendation to defend
+
+Start with sufficiently supported groups that contribute many observed late orders, check their same-destination peer rates, then inspect approval/handoff/delivery timelines and promise lead times. Request carrier identities and operational process evidence before assigning responsibility. Test a specific proposed intervention separately; the current analysis does not measure its benefit.
+
+## A thirty-second introduction
+
+DispatchLens is a historical delivery-investigation project using 99,441 Olist orders. I used Python and SQL to audit the source, preserve order grain and define eligible delivery comparisons, then built a chart-led workspace that links priority groups to individual order evidence. The default analysis shows 7.09% late deliveries. A key refinement was discovering that most selected reviews on late orders were answered before delivery, which changed how I presented the satisfaction comparison.
+
+## Questions to practise before presenting
+
+1. Show how a direct item join could inflate an order-level KPI and how the model prevents it.
+2. Explain why missing handoff timing does not necessarily exclude an order from late-rate calculation.
+3. Distinguish a high late count from a high late rate and explain the peer denominator.
+4. Describe why the review-timing subset changes the population rather than correcting causality.
+5. Trace which outcomes were visible at the frozen cutoff and explain the volume baseline.
+6. Describe how you would adapt the definitions to an Indian employer's actual order and shipment data.
+
+Use the [case study](case_study.md), [demo guide](demo_walkthrough.md) and [release checklist](showcase_checklist.md) for evidence. The local release is complete; a production deployment, service monitoring and broader browser/accessibility certification are outside its claims.
+
 
 **What improved during refinement?** Main findings now lead into focused routes. Freight/product/timestamp fields are used more fully, blank categories are normalised and tests cover the wiring as well as formulas: late-only evidence, category peers, direct links, stale responses and retries. Additional data is evaluated for operational usefulness rather than volume alone.
 

@@ -1,0 +1,181 @@
+{
+  "review_date": "2026-10-26",
+  "environment": "Windows local app in Codex in-app browser; documented manual browser interactions, not a committed automation runner",
+  "desktop": [
+    {
+      "active": "Summary",
+      "duplicateIDs": [],
+      "empty": false,
+      "heading": "Delivery performance overview",
+      "title": "Executive summary · DispatchLens",
+      "url": "#overview?from=2017-01&to=2018-06",
+      "viewport": 1265,
+      "width": 1265
+    },
+    {
+      "active": "Delay stages",
+      "duplicateIDs": [],
+      "empty": false,
+      "heading": "Find where elapsed time accumulates.",
+      "title": "Delay stages · DispatchLens",
+      "url": "#investigate?from=2017-01&to=2018-06",
+      "viewport": 1265,
+      "width": 1265
+    },
+    {
+      "active": "Sellers",
+      "duplicateIDs": [],
+      "empty": false,
+      "heading": "Find recurring seller segments.",
+      "title": "Sellers · DispatchLens",
+      "url": "#sellers?from=2017-01&to=2018-06",
+      "viewport": 1265,
+      "width": 1265
+    },
+    {
+      "active": "Geography",
+      "duplicateIDs": [],
+      "empty": false,
+      "heading": "See where late deliveries concentrate.",
+      "title": "Geography · DispatchLens",
+      "url": "#geography?from=2017-01&to=2018-06",
+      "viewport": 1265,
+      "width": 1265
+    },
+    {
+      "active": "Products & freight",
+      "duplicateIDs": [],
+      "empty": false,
+      "heading": "Add product and freight context.",
+      "title": "Products & freight · DispatchLens",
+      "url": "#products?from=2017-01&to=2018-06",
+      "viewport": 1265,
+      "width": 1265
+    },
+    {
+      "active": "Customer experience",
+      "duplicateIDs": [],
+      "empty": false,
+      "heading": "Connect delivery outcomes to review evidence.",
+      "title": "Customer experience · DispatchLens",
+      "url": "#experience?from=2017-01&to=2018-06",
+      "viewport": 1265,
+      "width": 1265
+    },
+    {
+      "active": "Priority queue",
+      "duplicateIDs": [],
+      "empty": false,
+      "heading": "Turn observed problems into a review list.",
+      "title": "Investigation queue · DispatchLens",
+      "url": "#queue?from=2017-01&to=2018-06",
+      "viewport": 1265,
+      "width": 1265
+    },
+    {
+      "active": "Order evidence",
+      "duplicateIDs": [],
+      "empty": false,
+      "heading": "Inspect the orders behind each signal.",
+      "title": "Order evidence · DispatchLens",
+      "url": "#orders?from=2017-01&to=2018-06",
+      "viewport": 1265,
+      "width": 1265
+    },
+    {
+      "active": "Data quality",
+      "duplicateIDs": [],
+      "empty": false,
+      "heading": "Make exclusions and coverage visible.",
+      "title": "Data quality · DispatchLens",
+      "url": "#quality?from=2017-01&to=2018-06",
+      "viewport": 1265,
+      "width": 1265
+    },
+    {
+      "active": "Validation",
+      "duplicateIDs": [],
+      "empty": false,
+      "heading": "Check whether priorities persisted.",
+      "title": "Temporal validation · DispatchLens",
+      "url": "#validation?from=2017-01&to=2018-06",
+      "viewport": 1265,
+      "width": 1265
+    }
+  ],
+  "mobile": [
+    {
+      "menu": "false",
+      "page": "Executive summary · DispatchLens",
+      "viewport": 375,
+      "width": 375
+    },
+    {
+      "menu": "false",
+      "page": "Delay stages · DispatchLens",
+      "viewport": 375,
+      "width": 375
+    },
+    {
+      "menu": "false",
+      "page": "Sellers · DispatchLens",
+      "viewport": 375,
+      "width": 375
+    },
+    {
+      "menu": "false",
+      "page": "Geography · DispatchLens",
+      "viewport": 375,
+      "width": 375
+    },
+    {
+      "menu": "false",
+      "page": "Products & freight · DispatchLens",
+      "viewport": 375,
+      "width": 375
+    },
+    {
+      "menu": "false",
+      "page": "Customer experience · DispatchLens",
+      "viewport": 375,
+      "width": 375
+    },
+    {
+      "menu": "false",
+      "page": "Investigation queue · DispatchLens",
+      "viewport": 375,
+      "width": 375
+    },
+    {
+      "menu": "false",
+      "page": "Order evidence · DispatchLens",
+      "viewport": 375,
+      "width": 375
+    },
+    {
+      "menu": "false",
+      "page": "Data quality · DispatchLens",
+      "viewport": 375,
+      "width": 375
+    },
+    {
+      "menu": "false",
+      "page": "Temporal validation · DispatchLens",
+      "viewport": 375,
+      "width": 375
+    }
+  ],
+  "flows": [
+    "Queue first group: 50 late / 207 eligible; downloaded queue and 50 order IDs reconciled to SQL",
+    "Order drill-through URL retains seller/state and late outcome; reload and browser Back verified",
+    "Product filter March 2018/SP/bed_bath_table: 300 total, 294 eligible, 27 late; category CSV checked against SQL",
+    "27 orders paginate across 3 pages; second page checked",
+    "Known order timeline: six days late, BRL86.90 merchandise, BRL16.24 freight, 1.4kg recorded weight",
+    "Empty search, empty 2025 cohort, invalid date range and Reset checked",
+    "Peak-month drill-through and Back restore default cohort",
+    "Skip link retains URL and focuses main-content",
+    "Customer experience expanded detail at 900px: document/client width885/885",
+    "No captured browser warnings/errors in final checked flow"
+  ],
+  "limits": "Not exhaustive browser, assistive technology, device or production-service verification. Hosting deferred."
+}

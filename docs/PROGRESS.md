@@ -1,5 +1,9 @@
 # DispatchLens progress
 
+## Current status — local showcase complete, 2026-10-26
+
+The agreed local portfolio scope is complete. Full rebuild passed 20 Python tests and all three JavaScript suites. All ten routes were browser-checked on desktop and mobile; navigation, reload/Back, timelines, filter boundaries and downloaded CSV reconciliation were verified. Current screenshots, case study, README, demo and interview materials are delivered. See [release checklist](showcase_checklist.md) and [verification](verification.md). Hosting remains explicitly deferred; there is no public demo URL or zero-defect/production-service claim.
+
 ## 2026-10-25 — analytical workflow implemented and verified locally
 
 - [x] Official version-2 source acquisition, attribution, license and SHA-256 manifest
@@ -62,3 +66,16 @@ Grouped the ten existing routes into Overview, Analysis, Investigation and Metho
 ## 2026-10-26 — showcase layout refinement
 
 Replaced the crowded horizontal navigation with a fixed desktop sidebar and sticky light header. Simplified typography, borders, accents and spacing. Removed duplicate overview KPI cards and the large workspace directory; the three evidence-backed takeaways and trend/severity charts remain, with exclusions disclosed beneath. Added a skip-to-analysis link. Mobile navigation scrolls independently. All three JavaScript suites passed; browser checks covered Summary and Sellers navigation, default counts, desktop layout and 390px Summary/Sellers with document width equal to viewport width (375px content). Saved showcase-overview.png. No analytical definitions or data changed; hosting remains deferred.
+
+## Final local release pass — 2026-10-26
+
+- Fixed drill-through history so Back restores the preceding analysis; regression checks cover push/replace semantics and drill options.
+- Fixed the keyboard skip link to focus content without changing the route/filter URL. Route changes focus the heading and return to the top.
+- Replaced mobile horizontal navigation with a collapsible Browse pages menu that closes after selection. Added summary focus styling and reduced-motion styling.
+- Restored median lateness to the overview takeaway and prevented desktop trend clipping. Asset URLs carry content hashes for the release.
+- Checked all ten routes at desktop and 390×844 mobile; no duplicate IDs, blank primary views or page overflow in checked default routes. Customer experience also checked at 900×900 with expanded evidence.
+- Downloaded queue/order CSVs: first group and all 50 late order IDs match SQL. Filtered product CSV matches March 2018/SP/bed_bath_table: 300 total, 294 eligible, 27 late. Checked pagination, known timeline, empty search/cohort, invalid dates, reset, reload, Back and skip focus. No captured browser warnings/errors in the final flow.
+- Full release rebuild passed all checks; no changes to analytical outputs or frozen validation. Repository metadata reconfirmed private; raw data, local databases and environment files remain untracked.
+- Delivered current screenshot index, case study, concise README, revised demo/interview guide and completion checklist. Historical screenshots remain as iteration evidence; README points to the release set.
+
+No known blocking issue remains in the agreed local scope. Rehearsal is the owner's next step; hosting remains optional and deferred.

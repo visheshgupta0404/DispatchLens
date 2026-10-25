@@ -73,3 +73,28 @@ Browser evidence:
 - No captured browser errors in the final verified flow. Updated summary, mobile and order-card screenshots are saved; chart-summary.jpg is a viewport-level reading preview.
 
 These checks do not establish exhaustive browser, device or accessibility coverage. No deployment was attempted.
+
+
+## Local showcase release verification — 26 October 2026
+
+A final full rebuild passed 20 Python tests and all three JavaScript suites. Source checksums, order grain, amounts, timestamp/review eligibility, privacy exclusions, frozen validation and SQL/UI parity passed. Rebuild produced no changes to committed analytical outputs.
+
+Release fixes: analytical drill-through now pushes browser history; filters/search replace the current entry. Back returns to the source analysis. The skip link focuses main content without changing its URL. Page changes close the mobile menu, focus the heading and return to the top. The median is disclosed in the overview takeaway. Desktop trend SVG fits its container (501/501 CSS pixels in the checked layout) and includes labels through June 2018. Release asset URLs contain content hashes.
+
+Browser checks in the local Windows in-app browser:
+
+- All ten default routes: correct title, active link, populated content and no duplicate IDs; document/client widths 1265/1265.
+- All ten routes at 390x844: document/client widths 375/375; Browse pages opens, navigation works and selection closes the menu.
+- Customer experience at 900x900, including expanded detail: document/client widths 885/885.
+- Queue first group: Seller 0367 / Rio de Janeiro, 50 late / 207 eligible, peer n=10,549. Reload preserves seller/state/late-only filters; Back restores unfiltered Queue.
+- Downloaded queue and order CSVs reconciled to SQL: 50 unique late order IDs match exactly, with full state names and seller references preserved.
+- Product filter March 2018 / SP / bed_bath_table: 300 orders, 294 eligible, 27 late. Downloaded category CSV matches SQL. Page 2 of 3 works under 12-row pagination.
+- Known order 172fec73f3614b511c8ae819916ae54a: six calendar days late, merchandise R$86.90, freight R$16.24, weight 1.4kg, review 3.3 elapsed days before delivery. Timeline takes focus.
+- Empty search: 0 matching records and disabled Next. Empty 2025 cohorts: useful no-eligible-orders state. Reversed range: readable validation message. Reset returns to default scope.
+- Peak-month action opens March 2018 Delay stages; Back restores default Summary. Keyboard skip activation keeps the same URL and focuses main-content.
+- Customer experience: 64.2% vs 9.5% unrestricted, 20.2% vs 9.4% on/after-delivery. Fixed validation: 387/3,068 later late orders covered versus 298/3,068 for volume baseline.
+- No captured browser warnings/errors in the final checked flow.
+
+Current screenshots are indexed in screenshots/release/README.md; browser_release_checks.json records page observations. Local Markdown links and README image references were checked. GitHub metadata reconfirmed private; raw source files, processed databases and environment files are untracked.
+
+This is evidence for the agreed local portfolio release. It is not exhaustive browser/device/accessibility certification, zero-defect assurance or production-service readiness. Hosting is deliberately deferred. There is no recorded-video artifact or public demo claim.

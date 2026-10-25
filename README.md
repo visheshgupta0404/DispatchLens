@@ -2,23 +2,30 @@
 
 A historical delivery-delay investigation workspace built with Python, SQLite and a static web interface. It helps an operations manager prioritise recurring problems, inspect the supporting orders and export an investigation list.
 
+**Local showcase release — 26 October 2026.** The agreed local scope is complete; hosting remains deferred. See the [release checklist](docs/showcase_checklist.md) for verified checks and limits.
+
+![DispatchLens overview](docs/screenshots/release/overview.png)
+
+Start with the [case study](docs/case_study.md), [five-minute demo](docs/demo_walkthrough.md), or [interview guide](docs/interview_guide.md). [All current screenshots](docs/screenshots/release/README.md) are available for a portfolio walkthrough.
+
 ## Run it
 
-Python 3.11+ and Node.js 18+ are required for rebuild and verification. The pipeline has no third-party Python dependencies.
+To view the committed dashboard, only Python is needed:
 
 ```powershell
-python scripts/rebuild.py
 python -m http.server 8765 --bind 127.0.0.1 --directory dist
 ```
 
-Open http://127.0.0.1:8765 . Rebuild acquires the official version-2 source if absent, verifies source checksums, builds SQLite, exports monthly analytical records and runs Python and JavaScript tests. With source files present it runs offline. The committed web artifacts can be served without rebuilding.
+Open http://127.0.0.1:8765 . This is a local address, not a public portfolio link. The committed web artifacts can be served without rebuilding or downloading raw data.
+
+To reproduce and verify the analysis, install Python 3.11+ and Node.js 18+, then run `python scripts/rebuild.py`. Rebuild acquires the official version-2 source if absent, verifies source checksums, builds SQLite, exports monthly analytical records and runs Python and JavaScript tests. With source files present it runs offline. The pipeline has no third-party Python dependencies.
 
 ## What the evidence shows
 
 For January 2017–June 2018 purchase cohorts:
 
 - 5,930 of 83,696 eligible completed orders were late: **7.09%**. Median lateness was **seven calendar days**.
-- Low selected review scores occurred in **64.2%** of reviewed late orders versus **9.5%** of reviewed on-time orders. This is an association.
+- Low selected review scores occurred in **64.2%** of reviewed late orders versus **9.5%** of reviewed on-time orders, but **71.9%** of selected late-order reviews predate delivery. The on/after-delivery subset gives **20.2% versus 9.4%**; neither comparison is causal.
 - Ten sellers selected using earlier late-order counts covered **12.6%** of later single-seller late orders, versus **9.7%** for a prior-volume baseline. All ten had at least 50 later eligible orders.
 
 See [findings](docs/findings.md), [quality audit](docs/data_quality_report.md) and [frozen validation details](docs/temporal_validation.json) for denominators and limitations. No causal, savings or lost-revenue claim is made.
@@ -31,7 +38,7 @@ See [findings](docs/findings.md), [quality audit](docs/data_quality_report.md) a
 4. **Queue and Order evidence:** readable priority/order cards, late/severe/excluded outcome filters, source timelines and CSV exports.
 5. **Data quality and Validation:** source limitations separately from the fixed later-period evaluation.
 
-Open **Filter this analysis** to change months, destination, seller, category or minimum volume. Direct route links retain applied filters across navigation and reload; order links preserve search/outcome. Seller filtering retains external destination/period/category peers. State pairs are geographic segments, not carrier routes. Fixed validation remains independent of interactive filters.
+Use the sidebar on desktop or **Browse pages** on mobile. Open **Filter this analysis** to change months, destination, seller, category or minimum volume. Direct route links retain applied filters across navigation and reload; order links preserve search/outcome. Drill-through creates a browser-history entry so Back returns to the prior analysis. Seller filtering retains external destination/period/category peers. State pairs are geographic segments, not carrier routes. Fixed validation remains independent of interactive filters.
 
 A key refinement: **4,165 / 5,793** selected reviews on late orders predate delivery. On/after-delivery answers give a **20.2% versus 9.4%** low-score comparison, versus **64.2% versus 9.5%** across all selected reviews. These describe different reviewed populations; neither is causal. See [additional data review](docs/data_opportunities.md).
 
@@ -59,7 +66,7 @@ The SQLite database is local and ignored. Shared analytical helpers keep definit
 
 [Olist Brazilian E-Commerce Public Dataset](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce), official version 2, [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). [Manifest](docs/source_manifest.json) records retrieval, file sizes and SHA-256 hashes. [Adapted data notice](dist/data/LICENSE.md) describes changes and licensing. Payments and geolocation are outside the analysis.
 
-The GitHub repository remains **private**. Source access for recruiters must be granted explicitly by the owner; the public demo does not require publishing the repository. Raw source files, credentials and local databases are ignored.
+The GitHub repository remains **private**. Source access for recruiters must be granted explicitly by the owner. There is no hosted public demo in this release; present locally or use the screenshot walkthrough. Raw source files, credentials and local databases are ignored.
 
 ## Limitations
 

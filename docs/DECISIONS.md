@@ -65,3 +65,9 @@ The user requested professional separation of main topics. Retain the existing s
 ## 2026-10-26: Reduce visual competition for showcase use
 
 The user found the grouped horizontal menu and overview cluttered. Move navigation to a stable sidebar on desktop, use an independently scrolling menu on mobile, and remove duplicated overview metrics and page-directory cards. Preserve all existing routes, evidence denominators, applied filters and source attribution. Prefer typography and whitespace over decorative photography or additional interface elements.
+
+## 2026-10-26: Finish the agreed local release against explicit gates
+
+Interpret the user's completion request as completing the authorised local portfolio workflow and showcase package, retaining the earlier local-only hosting decision. Record tested behavior and remaining source/scale limitations rather than promising zero bugs or production readiness. Provide a release checklist, current screenshots, a case study, walkthrough and interview guide.
+
+Use pushState for analytical drill-through so browser Back returns to the source analysis; ordinary filter/search updates replace the current entry. The skip link changes focus without changing the hash route. Mobile page navigation uses a collapsible menu that closes on selection. Keep desktop overview charts fully visible while retaining internal chart scrolling at small widths.
