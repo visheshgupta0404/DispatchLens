@@ -98,3 +98,9 @@ Browser checks in the local Windows in-app browser:
 Current screenshots are indexed in screenshots/release/README.md; browser_release_checks.json records page observations. Local Markdown links and README image references were checked. GitHub metadata reconfirmed private; raw source files, processed databases and environment files are untracked.
 
 This is evidence for the agreed local portfolio release. It is not exhaustive browser/device/accessibility certification, zero-defect assurance or production-service readiness. Hosting is deliberately deferred. There is no recorded-video artifact or public demo claim.
+
+## Final context enhancement verification — 26 October 2026
+
+A fresh full rebuild passed 20 Python tests and all three JavaScript suites. SQL/UI parity now covers sql/11_promise_windows.sql across all four context scopes; tests include 0/7/8/14/15/21/22/30/31 boundaries, null/negative/fractional lead times and empty denominators. Default eligible coverage is 83,696/83,696. Rates: 8–14 days: 329/7,180; 15–21 days: 1,616/19,590; 22–30 days: 3,007/38,406; 31+ days: 978/18,520. No eligible default orders in 0–7 days; the rate is unavailable, not zero.
+
+Browser checked the delivery journey, promise chart, empty cohorts and an expanded priority brief. First group reconciles to SQL: 50 late, 27 severe, median lateness 9.5, pre 3.8/post 29.3 elapsed days, each stage n=50. Late-only drill-through still yields 50 matching records. At 390×844, expanded brief and delivery flow measured 375/375 document/client width. No captured browser warnings/errors. Updated investigation/queue screenshots are in the release folder. Main overview and fixed validation were not altered.

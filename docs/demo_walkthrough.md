@@ -25,3 +25,5 @@ The default first queue card is Seller 0367 to Rio de Janeiro: 50 late / 207 eli
 Close with: “The project demonstrates a reproducible investigation workflow, from audited source data and SQL definitions to priority groups and individual order evidence. The next operational step would be collecting carrier and process evidence; the current data does not establish causes or financial savings.”
 
 Do not present the localhost URL as a public link. A recording is an optional way to share the walkthrough; no recording has been produced as part of this release.
+
+Optional final refinements: use the delivery journey to explain purchase, approval, carrier handoff and delivery; the promised date is a separate benchmark. The promise-window chart below compares late rates, not the causal effect of giving longer promises. In Priority queue, expand Investigation brief to explain severity, independently eligible stage medians and the proposed next investigation before opening orders.

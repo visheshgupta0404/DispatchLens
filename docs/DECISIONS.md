@@ -71,3 +71,7 @@ The user found the grouped horizontal menu and overview cluttered. Move navigati
 Interpret the user's completion request as completing the authorised local portfolio workflow and showcase package, retaining the earlier local-only hosting decision. Record tested behavior and remaining source/scale limitations rather than promising zero bugs or production readiness. Provide a release checklist, current screenshots, a case study, walkthrough and interview guide.
 
 Use pushState for analytical drill-through so browser Back returns to the source analysis; ordinary filter/search updates replace the current entry. The skip link changes focus without changing the hash route. Mobile page navigation uses a collapsible menu that closes on selection. Keep desktop overview charts fully visible while retaining internal chart scrolling at small widths.
+
+## 2026-10-26: Add useful investigation context without expanding the overview
+
+The user authorised final enhancements where they improve clarity or extract more useful source information. Use existing promise timestamps for fixed descriptive bands, a native HTML/CSS milestone flow, and optional priority briefs. Keep new detail on focused pages and in disclosures. Do not introduce unrelated datasets, decorative stock photos, inferred carrier paths or a causal recommendation to widen promises. Band minimum volume is a warning rather than a selection rule; disclose coverage and retain unavailable rates.

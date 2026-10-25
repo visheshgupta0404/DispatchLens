@@ -34,3 +34,7 @@ Release review: 26 October 2026. Status: complete for the agreed local portfolio
 Historical Brazilian data does not establish Indian delivery performance. Missing carrier identities, incomplete status history and undocumented extraction time constrain interpretation. Review timing/selection, category mix and seasonality affect comparisons. Broad filters transfer roughly 32 MB. Browser checks cover the documented local environment, not every browser, device or assistive technology. No causal, savings, real-time monitoring or production-service claim is supported.
 
 Before an interview, the owner should rehearse the walkthrough and explain the SQL personally. That preparation is separate from implementation completion. No additional feature, dataset or hosting is required for this local showcase release.
+
+## Final context refinement, 26 October 2026
+
+Delivery journey, fixed promise-window comparisons and expandable priority briefs were added after the initial release checklist. Full rebuild passed again. Promise-band counts/rates match SQL for default, filtered, Unknown-category and empty scopes; integer boundaries, invalid values and empty denominators have checks. The default brief matches SQL (27/50 severe, median lateness 9.5, pre 3.8/post 29.3 elapsed days). Changed pages and expanded brief were checked on desktop/mobile without page overflow; late-order drill-through and empty-cohort behavior remain correct. No captured browser warnings/errors in this flow. The overview and fixed validation remain unchanged.

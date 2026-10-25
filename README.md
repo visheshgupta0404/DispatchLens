@@ -33,9 +33,9 @@ See [findings](docs/findings.md), [quality audit](docs/data_quality_report.md) a
 ## Investigation workflow
 
 1. **Summary:** main takeaways, a monthly line chart and a labelled lateness breakdown, with links to supporting evidence.
-2. **Delay stages, Sellers and Geography:** separate operational comparisons with eligibility, uncertainty and same-destination peers.
+2. **Delay stages, Sellers and Geography:** a visual delivery journey, promise-window late rates, and separate operational comparisons with eligibility, uncertainty and same-destination peers.
 3. **Products & freight and Customer experience:** category evidence, complete recorded weights, freight charges, scores and review timing.
-4. **Queue and Order evidence:** readable priority/order cards, late/severe/excluded outcome filters, source timelines and CSV exports.
+4. **Queue and Order evidence:** readable priority/order cards, expandable investigation briefs, late/severe/excluded outcome filters, source timelines and CSV exports.
 5. **Data quality and Validation:** source limitations separately from the fixed later-period evaluation.
 
 Use the sidebar on desktop or **Browse pages** on mobile. Open **Filter this analysis** to change months, destination, seller, category or minimum volume. Direct route links retain applied filters across navigation and reload; order links preserve search/outcome. Drill-through creates a browser-history entry so Back returns to the prior analysis. Seller filtering retains external destination/period/category peers. State pairs are geographic segments, not carrier routes. Fixed validation remains independent of interactive filters.

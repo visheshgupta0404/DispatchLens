@@ -46,3 +46,11 @@ Applied period, destination, seller, category and minimum are encoded in route l
 Charts use the same Analytics functions and order facts as the exact evidence. Count bars start at zero and show their common maximum; rate comparisons disclose a common percentage scale; duration bars show median elapsed days and usable interval counts. The monthly line chart plots observed purchase-month late rates and leaves gaps for unavailable rates. Severity segments sum to the eligible-order population; their legend carries exact counts and percentages. No missing measurement is rendered as an observed zero.
 
 Primary tables are moved into expandable details. A seller display reference is only a lookup label for an existing source key, stable within this dataset; full identifiers remain available in evidence and CSVs. Order evidence uses 12 cards per page, with source IDs collapsed by default. Tests cover chart output and the underlying SQL parity separately.
+
+## Promise-window context and investigation briefs
+
+Promise lead time is the integer calendar-day difference from purchase to the original recorded promise. Compare delivery-eligible orders in fixed 0–7, 8–14, 15–21, 22–30 and 31+ day bands. Each rate is late eligible orders / eligible orders within that band. Null, negative or non-integer lead times do not enter a band; the UI discloses classified coverage over delivery-eligible orders. Empty bands show unavailable, not zero. Below-minimum bands are retained as fixed descriptive groups and flagged; this differs from minimum-qualified seller ranking. Rates include 95% Wilson intervals.
+
+Reference: sql/11_promise_windows.sql, checked against Analytics.promiseWindows for all context-reference filters. Bands do not control for destination, category, season or other mix; they do not estimate the effect of extending promises. The delivery journey is a milestone explanation, not a claim that independently eligible stage medians are additive.
+
+Queue investigation briefs use the same seller–destination group as each card. Severity is eligible days_late>7 among its late orders; median lateness uses late orders only. Pre/post-handoff medians use non-null valid intervals among those same late orders, with each usable n displayed. Proposed actions request further process/carrier evidence and do not assign responsibility.

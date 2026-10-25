@@ -32,3 +32,7 @@ Default January 2017–June 2018 purchase cohorts:
 - 4,165 / 5,793 selected reviews on late orders predate delivery. On/after-delivery low scores are 329 / 1,628 (20.2%) for late orders versus 7,286 / 77,147 (9.4%) for on-time orders. The unrestricted comparison is 64.2% versus 9.5%.
 
 Reproduce using scripts/rebuild.py, the SQL reference queries and context_reference.json. Both review comparisons are descriptive. The source says surveys can be issued at receipt or when the promise date is due; a pre-delivery score need not describe the completed delivery experience.
+
+## Final review — 26 October 2026
+
+Rechecked the official Olist data page (https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce); its explorer still displayed Version 2. This check did not identify a newer official order release. Reuse the acquired purchase/promise timestamps for fixed delivery-window context and existing late/stage fields for investigation briefs. Payments, geolocation and the separate marketing funnel still do not supply missing carrier/service milestones or demonstrate causal explanations, so no extra records are silently joined. The archive and order-grain source manifest stay unchanged.

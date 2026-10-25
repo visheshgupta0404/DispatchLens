@@ -62,3 +62,7 @@ I chose Olist because it supports the operational question I wanted to investiga
 The investigation workflow is relevant to Indian e-commerce, but the Brazilian delay rates, geography and customer patterns are not findings about India. For an Indian company, I would apply the workflow to its own data and validate local definitions and results.
 
 Do not claim that suitable Indian datasets do not exist or that an exhaustive comparison was performed. Dataset selection here is justified by verified fitness for the analytical question, not a claim that Olist is universally better.
+
+## What did the final context refinement add?
+
+The delivery journey explains the recorded milestones without adding stage medians together. Fixed purchase-to-promise bands reveal differences in late rates, but destination/product/time mix can explain those differences; the chart is not evidence that extending promises would improve service. Priority briefs turn severity and stage evidence into a proposed investigation, with interval coverage and requests for carrier/service evidence before assigning responsibility. All added metrics reuse the audited source and have SQL/boundary checks.

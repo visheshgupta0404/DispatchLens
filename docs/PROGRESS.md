@@ -79,3 +79,9 @@ Replaced the crowded horizontal navigation with a fixed desktop sidebar and stic
 - Delivered current screenshot index, case study, concise README, revised demo/interview guide and completion checklist. Historical screenshots remain as iteration evidence; README points to the release set.
 
 No known blocking issue remains in the agreed local scope. Rehearsal is the owner's next step; hosting remains optional and deferred.
+
+## Final investigation-context refinement — 2026-10-26
+
+Added a readable delivery journey on Delay stages, fixed promise-window late-rate comparison with coverage/Wilson intervals, and expandable severity/timing/action briefs on priority cards. These reuse verified order facts; no external rows or customer identifiers were added. The official Olist page was rechecked and still displayed version 2. Existing payment, geolocation and marketing possibilities were reviewed against operational usefulness and left out.
+
+SQL/UI parity now checks promise bands for all context-reference scopes, including empty and Unknown-category cases, and tests integer boundaries/invalid lead times. The full rebuild passed 20 Python tests and all three JavaScript suites. First queue brief reconciles to SQL: 27 of 50 late orders over seven days, median lateness 9.5 days, pre 3.8/post 29.3 elapsed days. Changed pages, expanded brief, empty cohort and late-order drill-through were browser-checked on desktop/mobile; width375/375 at mobile and no captured warnings/errors. Refreshed affected screenshots and release materials. Overview and frozen validation remain unchanged.

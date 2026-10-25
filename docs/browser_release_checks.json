@@ -7,7 +7,7 @@
       "duplicateIDs": [],
       "empty": false,
       "heading": "Delivery performance overview",
-      "title": "Executive summary · DispatchLens",
+      "title": "Executive summary \u00c2\u00b7 DispatchLens",
       "url": "#overview?from=2017-01&to=2018-06",
       "viewport": 1265,
       "width": 1265
@@ -17,7 +17,7 @@
       "duplicateIDs": [],
       "empty": false,
       "heading": "Find where elapsed time accumulates.",
-      "title": "Delay stages · DispatchLens",
+      "title": "Delay stages \u00c2\u00b7 DispatchLens",
       "url": "#investigate?from=2017-01&to=2018-06",
       "viewport": 1265,
       "width": 1265
@@ -27,7 +27,7 @@
       "duplicateIDs": [],
       "empty": false,
       "heading": "Find recurring seller segments.",
-      "title": "Sellers · DispatchLens",
+      "title": "Sellers \u00c2\u00b7 DispatchLens",
       "url": "#sellers?from=2017-01&to=2018-06",
       "viewport": 1265,
       "width": 1265
@@ -37,7 +37,7 @@
       "duplicateIDs": [],
       "empty": false,
       "heading": "See where late deliveries concentrate.",
-      "title": "Geography · DispatchLens",
+      "title": "Geography \u00c2\u00b7 DispatchLens",
       "url": "#geography?from=2017-01&to=2018-06",
       "viewport": 1265,
       "width": 1265
@@ -47,7 +47,7 @@
       "duplicateIDs": [],
       "empty": false,
       "heading": "Add product and freight context.",
-      "title": "Products & freight · DispatchLens",
+      "title": "Products & freight \u00c2\u00b7 DispatchLens",
       "url": "#products?from=2017-01&to=2018-06",
       "viewport": 1265,
       "width": 1265
@@ -57,7 +57,7 @@
       "duplicateIDs": [],
       "empty": false,
       "heading": "Connect delivery outcomes to review evidence.",
-      "title": "Customer experience · DispatchLens",
+      "title": "Customer experience \u00c2\u00b7 DispatchLens",
       "url": "#experience?from=2017-01&to=2018-06",
       "viewport": 1265,
       "width": 1265
@@ -67,7 +67,7 @@
       "duplicateIDs": [],
       "empty": false,
       "heading": "Turn observed problems into a review list.",
-      "title": "Investigation queue · DispatchLens",
+      "title": "Investigation queue \u00c2\u00b7 DispatchLens",
       "url": "#queue?from=2017-01&to=2018-06",
       "viewport": 1265,
       "width": 1265
@@ -77,7 +77,7 @@
       "duplicateIDs": [],
       "empty": false,
       "heading": "Inspect the orders behind each signal.",
-      "title": "Order evidence · DispatchLens",
+      "title": "Order evidence \u00c2\u00b7 DispatchLens",
       "url": "#orders?from=2017-01&to=2018-06",
       "viewport": 1265,
       "width": 1265
@@ -87,7 +87,7 @@
       "duplicateIDs": [],
       "empty": false,
       "heading": "Make exclusions and coverage visible.",
-      "title": "Data quality · DispatchLens",
+      "title": "Data quality \u00c2\u00b7 DispatchLens",
       "url": "#quality?from=2017-01&to=2018-06",
       "viewport": 1265,
       "width": 1265
@@ -97,7 +97,7 @@
       "duplicateIDs": [],
       "empty": false,
       "heading": "Check whether priorities persisted.",
-      "title": "Temporal validation · DispatchLens",
+      "title": "Temporal validation \u00c2\u00b7 DispatchLens",
       "url": "#validation?from=2017-01&to=2018-06",
       "viewport": 1265,
       "width": 1265
@@ -106,61 +106,61 @@
   "mobile": [
     {
       "menu": "false",
-      "page": "Executive summary · DispatchLens",
+      "page": "Executive summary \u00c2\u00b7 DispatchLens",
       "viewport": 375,
       "width": 375
     },
     {
       "menu": "false",
-      "page": "Delay stages · DispatchLens",
+      "page": "Delay stages \u00c2\u00b7 DispatchLens",
       "viewport": 375,
       "width": 375
     },
     {
       "menu": "false",
-      "page": "Sellers · DispatchLens",
+      "page": "Sellers \u00c2\u00b7 DispatchLens",
       "viewport": 375,
       "width": 375
     },
     {
       "menu": "false",
-      "page": "Geography · DispatchLens",
+      "page": "Geography \u00c2\u00b7 DispatchLens",
       "viewport": 375,
       "width": 375
     },
     {
       "menu": "false",
-      "page": "Products & freight · DispatchLens",
+      "page": "Products & freight \u00c2\u00b7 DispatchLens",
       "viewport": 375,
       "width": 375
     },
     {
       "menu": "false",
-      "page": "Customer experience · DispatchLens",
+      "page": "Customer experience \u00c2\u00b7 DispatchLens",
       "viewport": 375,
       "width": 375
     },
     {
       "menu": "false",
-      "page": "Investigation queue · DispatchLens",
+      "page": "Investigation queue \u00c2\u00b7 DispatchLens",
       "viewport": 375,
       "width": 375
     },
     {
       "menu": "false",
-      "page": "Order evidence · DispatchLens",
+      "page": "Order evidence \u00c2\u00b7 DispatchLens",
       "viewport": 375,
       "width": 375
     },
     {
       "menu": "false",
-      "page": "Data quality · DispatchLens",
+      "page": "Data quality \u00c2\u00b7 DispatchLens",
       "viewport": 375,
       "width": 375
     },
     {
       "menu": "false",
-      "page": "Temporal validation · DispatchLens",
+      "page": "Temporal validation \u00c2\u00b7 DispatchLens",
       "viewport": 375,
       "width": 375
     }
@@ -177,5 +177,16 @@
     "Customer experience expanded detail at 900px: document/client width885/885",
     "No captured browser warnings/errors in final checked flow"
   ],
-  "limits": "Not exhaustive browser, assistive technology, device or production-service verification. Hosting deferred."
+  "limits": "Not exhaustive browser, assistive technology, device or production-service verification. Hosting deferred.",
+  "final_context_refinement": {
+    "date": "2026-10-26",
+    "checks": [
+      "Delivery milestone flow and promise-window chart checked on desktop/mobile",
+      "Default promise coverage 83696/83696; SQL/UI parity checked for all four context scopes",
+      "First queue brief: 27/50 severe, median lateness9.5, pre3.8 and post29.3 elapsed days with n50 each; checked against SQL",
+      "Expanded brief and delivery page mobile width375/375; late drill-through50 records; empty cohort handled",
+      "No captured browser warnings/errors in enhancement flow"
+    ],
+    "scope": "Verified source reused; no external records joined; overview and frozen validation unchanged"
+  }
 }

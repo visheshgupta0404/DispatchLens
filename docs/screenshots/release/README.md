@@ -6,11 +6,13 @@ Captured from the local app on 26 October 2026. These are the screenshots to use
 | --- | --- |
 | overview.png | Three main takeaways and overall performance charts |
 | investigate.png | Shared-scale delivery-stage comparison |
+| promise-windows.png | Full delay page, delivery journey and promise-window context |
 | sellers.png | Seller–destination groups and peer context |
 | geography.png | Full state names and affected-order volume |
 | products.png | Category chart and investigation/export actions |
 | experience.png | Review comparisons with timing qualifications |
 | queue.png | Prioritised, readable investigation cards |
+| queue-brief.png | Expanded severity, timing and investigation proposal |
 | orders.png | Dated order cards with identifiers available on demand |
 | timeline.png | A known six-day-late order and source milestones |
 | quality.png | Eligibility/exclusion evidence |

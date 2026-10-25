@@ -201,3 +201,7 @@ Use a persistent desktop sidebar and a restrained light canvas. Keep the overvie
 ## 17. Local release completion
 
 Complete the agreed scope with a full rebuild, all-route desktop/mobile verification, CSV-to-SQL reconciliation, navigation and boundary-state checks, current screenshots, a concise case study, demo instructions and interview explanations. Mobile navigation uses a collapsible Browse pages menu; desktop charts display the full reporting period. Drill-through preserves browser history and accessible focus. Hosting, a recorded video and production-service certification are not completion gates for this local release.
+
+## 18. Final investigation context
+
+Add only context that improves the existing workflow: a code-native delivery milestone flow, fixed promise-window late-rate comparisons from existing verified timestamps, and expandable priority-group investigation briefs. Keep the overview compact. Show band coverage/uncertainty and stage eligibility; no claim that changing promises or stage timing causes an outcome. Reference SQL and regression checks are required. No new source or hosting is introduced.
