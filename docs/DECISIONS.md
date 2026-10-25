@@ -33,3 +33,7 @@ Focal seller filters retain the same destination/period peer universe while excl
 ## 2026-10-25: Static export tradeoff
 
 Monthly positional JSON records bound requests and avoid browser joins. Broad historical filters still load tens of megabytes. Keep this explicit as a portfolio-scale tradeoff. Customer identifiers, coordinates, addresses and review text are excluded; opaque order/seller IDs and historical dates remain for evidence traceability. Adapted data retains CC BY-NC-SA 4.0 attribution and licensing.
+
+## 2026-10-25: Local delivery; hosting deferred
+
+The user explicitly chose to keep DispatchLens local for now. Do not resume deployment or request hosting access unless the user later asks. Keep the private repository and reproducible local workflow maintained. Hosted availability remains unverified and is not claimed.
