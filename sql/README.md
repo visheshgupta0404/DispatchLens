@@ -1,3 +1,3 @@
-# SQL analysis
+# SQL
 
-Planned layers: schema, quality checks, order facts, segment comparisons and temporal validation. Keep metric definitions in SQL and reconcile joins at order grain. Queries have not yet been implemented.
+Build executes schema indexes, order facts and frozen cohort views. The quality report executes quality checks. Segment, filter and peer queries are inspectable reference queries; bind their named parameters using SQLite. Durations and eligibility originate in order_facts. Python/JavaScript calculate documented quantiles and Wilson intervals from the resulting order-grain records; parity tests reconcile them with reference filters.

@@ -25,3 +25,11 @@ Handoff-before-approval exceptions invalidate pre-handoff duration without inval
 ## 2026-10-25: Fixed retrospective validation policy
 
 Use January–December 2017 exploration, freeze at 1 February 2018, and validate February–June 2018. January 2018 is a maturation gap. Top ten single-seller sellers with at least 50 eligible visible outcomes are ranked by late count, seller ID tie break. Compare with prior-volume top ten. No reviews influence selection. Treat 1 September 2018 as a nominal observation boundary rather than claiming a documented snapshot date; publish 30/60/90-day buffer sensitivity.
+
+## 2026-10-25: Interface and peer population
+
+Focal seller filters retain the same destination/period peer universe while excluding the focal seller. Otherwise selecting a seller would accidentally empty its peers. This behavior has a JavaScript regression test and an inspectable SQL reference. Queue ranking uses seller–destination segments; frozen validation uses seller-level segments, explicitly labelled as a separate fixed analysis. Neither is presented as the other's direct validation.
+
+## 2026-10-25: Static export tradeoff
+
+Monthly positional JSON records bound requests and avoid browser joins. Broad historical filters still load tens of megabytes. Keep this explicit as a portfolio-scale tradeoff. Customer identifiers, coordinates, addresses and review text are excluded; opaque order/seller IDs and historical dates remain for evidence traceability. Adapted data retains CC BY-NC-SA 4.0 attribution and licensing.

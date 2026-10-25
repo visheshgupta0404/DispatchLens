@@ -1,0 +1,33 @@
+# Interview guide
+
+## A concise explanation
+
+I built DispatchLens to help an operations manager decide which historical delivery problems to investigate. I acquired the official Olist source, audited it, created an order-grain SQLite model, tested the metrics, evaluated priorities on later cohorts and built a static evidence workspace. The main analysis found a 7.09% late rate among 83,696 eligible completed orders. The result is descriptive, not a claim that any seller caused the delay.
+
+## Decisions to defend
+
+**Why order grain?** Delivery dates are order-level, but items have 112,650 rows against 99,441 orders. Directly joining items into KPI queries would overweight multi-item orders. I aggregate items to order_id first and reconcile both order counts and integer-cent merchandise totals after joins.
+
+**Why separate eligibility?** There are 1,359 handoffs before approval and 23 deliveries before handoff. A bad handoff interval need not invalidate a valid promise-versus-delivery comparison. Tests explicitly preserve late-rate eligibility when handoff is missing or reversed.
+
+**How is late defined?** Compare calendar dates: delivery late on the promised day still counts as on time. A next-day midnight delivery counts one day late. Source timezone is undocumented, so I avoid an invented conversion.
+
+**Why exclude multi-seller orders from seller comparisons?** The handoff and delivery timestamps cannot identify which seller's shipment was delayed. I keep those orders in overall metrics but disclose their exclusion from seller attribution.
+
+**Why rank by late counts?** It makes problem volume transparent. Rates, denominators, Wilson intervals and same-destination peer differences supply context. A high count need not mean an unusually bad rate. I avoided an unexplained weighted score.
+
+**How did you avoid future leakage?** I froze 2017 seller priorities using deliveries before 1 February 2018, then evaluated February–June 2018. Reviews do not affect selection. January is a maturation gap. I compare against a same-size prior-volume baseline and disclose orders unresolved at cutoff. Current statuses mean this is retrospective evaluation, not perfect production replay.
+
+**Did it persist?** The late-count top ten covered 12.6% of later single-seller late orders versus 9.7% for volume ranking. Seven sellers overlap; all ten priorities have at least 50 later eligible orders. This indicates some later concentration, not proven intervention effectiveness or a statistically established uplift over baseline.
+
+**What does the review association establish?** Low scores were more frequent among reviewed late orders (64.2% versus 9.5%). Missing reviews, review timing, product problems and selection bias prevent a causal claim.
+
+**Why a static app?** It keeps SQL and the rebuild inspectable and avoids an API without an operational need. Month files bound individual requests. Broad filters still load tens of megabytes; a larger production dataset would justify server-side queries or pre-aggregates plus sharded evidence. This is a disclosed tradeoff.
+
+**What would you need to establish causes?** Carrier identities, per-item shipment milestones, detailed service promises, operational context and a designed intervention/evaluation. The current source cannot support carrier rankings or responsibility assignment.
+
+## Defensible resume bullet
+
+Built a reproducible Python/SQLite delivery-investigation workspace using 99,441 Olist orders, with order-grain reconciliation, independent timestamp eligibility, later-period priority validation and a five-screen web interface with order evidence and CSV exports.
+
+Use the project walkthrough live and inspect sql/03_order_facts.sql when discussing joins and metric logic. Avoid claiming revenue savings, prediction accuracy, live monitoring or causal root causes.

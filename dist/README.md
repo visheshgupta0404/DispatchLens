@@ -1,3 +1,3 @@
-# Web application output
+# Web distribution
 
-Reserved for the deployable interface, assets and permitted generated data. The web interface has not yet been built. This directory is not currently a functioning site.
+Serve this directory over HTTP. It contains a static HTML/CSS/JavaScript application and generated monthly order-fact chunks. Data licensing and transformation notice: data/LICENSE.md. No raw CSVs, database, customer identifiers, review comments or credentials are deployed.

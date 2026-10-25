@@ -1,6 +1,6 @@
 # DispatchLens — Delivery Delay Investigator
 
-Status: planning complete; source files have not yet been downloaded or audited.
+Status: acquisition, audit, SQL model, findings, frozen validation, interface and local automated verification implemented on 2026-10-25. Final hosting and responsive verification are tracked in docs/PROGRESS.md.
 
 ## 1. Purpose and user
 

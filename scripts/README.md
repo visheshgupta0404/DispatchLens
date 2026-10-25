@@ -1,3 +1,3 @@
-# Preparation scripts
+# Scripts
 
-Planned sequence: acquire source data, build the SQLite database, export web artifacts and validate outputs. Add executable scripts and exact run commands as each milestone is implemented.
+Run `python scripts/rebuild.py` from the project root. It acquires missing official sources, verifies checksums, builds SQLite, exports analytical data, runs Python boundary/reconciliation tests and JavaScript parity checks. `python scripts/validate.py` runs Python verification alone; `node tests/test_js_parity.cjs` checks browser aggregation logic. Serving requires only `python -m http.server 8765 --directory dist`.

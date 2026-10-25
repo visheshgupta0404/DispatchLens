@@ -1,6 +1,6 @@
 # Findings
 
-Reproduce with `python scripts/rebuild.py`. Scope: January 2017–June 2018 purchase cohorts. These are observed associations.
+Reproduce with `python scripts/rebuild.py`. Scope: January 2017â€“June 2018 purchase cohorts. These are observed associations.
 
 1. **Delivery promise misses.** 5,930 of 83,696 eligible completed orders were late (7.09%); 2,592 orders were excluded. Median lateness among late orders was 7.0 calendar days. Merchandise value on these orders was BRL 896,784.50; this is not lost revenue.
 

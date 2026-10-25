@@ -273,6 +273,19 @@
     "item_product": 0,
     "review_order": 0
   },
+  "invalid_timestamps": {
+    "order_purchase_timestamp": 0,
+    "order_approved_at": 0,
+    "order_delivered_carrier_date": 0,
+    "order_delivered_customer_date": 0,
+    "order_estimated_delivery_date": 0
+  },
+  "review_ambiguity": {
+    "orders_with_multiple_reviews": 547,
+    "duplicated_review_ids": 789,
+    "invalid_selected_scores": 0,
+    "tied_selection_keys": 0
+  },
   "chronology": {
     "approval_before_purchase": 0,
     "handoff_before_approval": 1359,

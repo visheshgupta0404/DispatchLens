@@ -220,4 +220,4 @@ Eligibility for delivery comparison, pre-handoff and post-handoff is independent
 
 ## Cohort policy
 
-Opening 2016 months are sparse. Use Jan 2017–Jun 2018 for the main analysis. Freeze Jan–Dec 2017 priorities at 1 February 2018; January 2018 is a gap for maturation. Validate February–June 2018. A nominal source observation boundary of 1 September 2018 gives June a 62-day buffer; this is a project policy because snapshot extraction time is undocumented. Compare 30/60/90-day buffers and disclose unresolved orders.
+Opening 2016 months are sparse. Use Jan 2017â€“Jun 2018 for the main analysis. Freeze Janâ€“Dec 2017 priorities at 1 February 2018; January 2018 is a gap for maturation. Validate Februaryâ€“June 2018. A nominal source observation boundary of 1 September 2018 gives June a 62-day buffer; this is a project policy because snapshot extraction time is undocumented. Compare 30/60/90-day buffers and disclose unresolved orders.
