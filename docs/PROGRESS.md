@@ -42,3 +42,9 @@ Hosting remains deliberately deferred. The private repository receives verified 
 ## Readable geographic labels
 
 Replaced state-code display with full Brazilian state names in filters, summaries, segment tables and order evidence. The filter label is Customer state (delivery destination). Internal state keys and metric definitions stay unchanged; CSV evidence includes readable name columns alongside source keys. Added mapping coverage checks and a defensible dataset-choice answer to the interview guide.
+
+## Indian dataset review — 2026-10-25
+
+Searched for Indian alternatives and inspected six version-pinned Kaggle downloads, recording headers, actual CSV row counts and hashes in india_dataset_review_manifest.json. Delhivery is the strongest Indian logistics lead found, but its cumulative actual/OSRM timings are not customer promised-versus-actual delivery. It requires a trip-grain/provenance audit and a different metric contract. Several tempting alternatives are explicitly synthetic or lack verified provenance/required fields. See india_dataset_review.md for evidence and limits. The application dataset and frozen validation remain unchanged; no migration or hosting was performed.
+
+The standalone research verification command (python scripts/review_indian_datasets.py) passed for all pinned CSVs and Delhivery profile values. It does not alter the production database or app exports.
