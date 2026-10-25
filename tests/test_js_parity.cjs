@@ -30,6 +30,14 @@ for (const ref of JSON.parse(
     s = A.stats(rows),
     e = rows.filter((r) => r.eligible),
     review = A.reviews(rows);
+  const promises = A.promiseWindows(rows);
+  assert.equal(promises.reduce((n, b) => n + b.n, 0), e.length);
+  for (const band of promises) {
+    const sql = ref.promise_windows.find((r) => r.promise_band === band.id);
+    assert.equal(band.n, sql?.eligible ?? 0);
+    assert.equal(band.k, sql?.late ?? 0);
+    assert.equal(band.rate, sql?.late_rate ?? null);
+  }
   for (const [key, value] of Object.entries({
     orders: rows.length,
     eligible: s.n,
@@ -137,6 +145,15 @@ assert.equal(A.outcomeRows(fixture, "severe").length, 3);
 assert.equal(A.outcomeRows(fixture, "excluded").length, 1);
 assert.equal(A.q([1, null, 3], 0.9), 2.8);
 assert.equal(A.ratio(1, 0), null);
+const promiseFixture = [0, 7, 8, 14, 15, 21, 22, 30, 31].map((days) => ({
+  eligible: 1, promised_days: days, late: 1,
+}));
+promiseFixture.push(
+  { eligible: 0, promised_days: 7, late: 0 },
+  ...[null, -1, 7.5, 8.5].map((days) => ({ eligible: 1, promised_days: days, late: 1 })),
+);
+assert.deepEqual(Array.from(A.promiseWindows(promiseFixture), (b) => b.n), [2, 2, 2, 2, 1]);
+assert(A.promiseWindows([]).every((b) => b.n === 0 && b.rate === null));
 assert.equal(
   A.freightRatio({ item_count: 0, merchandise_cents: 100, freight_cents: 0 }),
   null,

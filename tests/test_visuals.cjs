@@ -57,6 +57,16 @@ for (const name of [
     assert(html.includes("Source identifiers"));
     assert.equal((html.match(/class="evidence-card"/g) || []).length, 12);
   }
+  if (name === "delayView") {
+    assert(html.includes('aria-label="Recorded delivery milestones"'));
+    assert(html.includes("How do promise windows compare?"));
+    assert(html.includes("83,696 / 83,696 eligible orders"));
+    assert(html.includes("does not show that extending promises"));
+  }
+  if (name === "queueView") {
+    assert(html.includes("Investigation brief"));
+    assert(html.includes("Request carrier/service records before assigning responsibility"));
+  }
 }
 let entries = vm.runInContext("segmentEntries('geography')", ctx);
 assert(

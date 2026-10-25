@@ -18,6 +18,32 @@
       "weight_known": 83680,
       "reviews_before_delivery": 4337
     },
+    "promise_windows": [
+      {
+        "promise_band": "15_21",
+        "eligible": 19590,
+        "late": 1616,
+        "late_rate": 0.08249106687085248
+      },
+      {
+        "promise_band": "22_30",
+        "eligible": 38406,
+        "late": 3007,
+        "late_rate": 0.0782950580638442
+      },
+      {
+        "promise_band": "31_plus",
+        "eligible": 18520,
+        "late": 978,
+        "late_rate": 0.05280777537796976
+      },
+      {
+        "promise_band": "8_14",
+        "eligible": 7180,
+        "late": 329,
+        "late_rate": 0.04582172701949861
+      }
+    ],
     "reviews": [
       {
         "late": 0,
@@ -494,6 +520,32 @@
       "weight_known": 566,
       "reviews_before_delivery": 36
     },
+    "promise_windows": [
+      {
+        "promise_band": "15_21",
+        "eligible": 290,
+        "late": 36,
+        "late_rate": 0.12413793103448276
+      },
+      {
+        "promise_band": "22_30",
+        "eligible": 158,
+        "late": 12,
+        "late_rate": 0.0759493670886076
+      },
+      {
+        "promise_band": "31_plus",
+        "eligible": 21,
+        "late": 0,
+        "late_rate": 0.0
+      },
+      {
+        "promise_band": "8_14",
+        "eligible": 97,
+        "late": 1,
+        "late_rate": 0.010309278350515464
+      }
+    ],
     "reviews": [
       {
         "late": 0,
@@ -561,6 +613,32 @@
       "weight_known": 1250,
       "reviews_before_delivery": 73
     },
+    "promise_windows": [
+      {
+        "promise_band": "15_21",
+        "eligible": 336,
+        "late": 25,
+        "late_rate": 0.0744047619047619
+      },
+      {
+        "promise_band": "22_30",
+        "eligible": 580,
+        "late": 51,
+        "late_rate": 0.08793103448275862
+      },
+      {
+        "promise_band": "31_plus",
+        "eligible": 232,
+        "late": 12,
+        "late_rate": 0.05172413793103448
+      },
+      {
+        "promise_band": "8_14",
+        "eligible": 117,
+        "late": 6,
+        "late_rate": 0.05128205128205128
+      }
+    ],
     "reviews": [
       {
         "late": 0,
@@ -620,6 +698,7 @@
       "weight_known": null,
       "reviews_before_delivery": null
     },
+    "promise_windows": [],
     "reviews": [],
     "categories": [],
     "peers": []

@@ -140,14 +140,47 @@ function delayView() {
   return (
     panel(
       "Where does delivery time accumulate?",
+      deliveryJourney() +
       "<p>Compare typical elapsed time at each stage. All bars use the same scale in days. Longer time does not establish who caused a delay.</p>" +
         chartRows("Median days by delivery stage", entries, { unit: "days" }),
     ) +
+    promiseWindowView() +
     detailPanel(
       "Stage definitions, exact values and monthly evidence",
       delayViewDetails(),
     )
   );
+}
+function deliveryJourney() {
+  return '<ol class="delivery-journey" aria-label="Recorded delivery milestones">' + [
+    ["Purchased", "Customer places the order"],
+    ["Approved", "Payment approval recorded"],
+    ["Carrier handoff", "Order handed to transport"],
+    ["Delivered", "Customer delivery recorded"],
+  ].map(([title, note], i) => `<li><span class="journey-number" aria-hidden="true">${i + 1}</span><strong>${title}</strong><small>${note}</small></li>`).join("") +
+    '</ol><p class="note">The promised date is a separate benchmark, not a physical milestone. Stage medians use independent eligible intervals and do not add up to a typical order journey.</p>';
+}
+function promiseWindowView() {
+  const bands = Analytics.promiseWindows(filtered),
+    eligible = filtered.filter((r) => r.eligible).length,
+    covered = bands.reduce((n, b) => n + b.n, 0);
+  return panel(
+    "How do promise windows compare?",
+    '<p>Purchase-to-promise lead time in calendar days. Compare the observed late rate alongside each group’s order count.</p>' +
+    chartRows("Late rate by promised delivery window", bands.map((b) => ({
+      label: b.label,
+      value: b.rate,
+      note: b.n ? `${fmt(b.k)} late / ${fmt(b.n)} eligible · 95% Wilson: ${pct(b.ci[0])}–${pct(b.ci[1])}${b.n < applied.minimum ? " · Below selected minimum volume" : ""}` : "No eligible orders in this band.",
+    })), { unit: "", format: pct }) +
+    `<p class="note">Coverage: ${fmt(covered)} / ${fmt(eligible)} eligible orders. Destination, product and period mix differ between groups. This does not show that extending promises would reduce delays or improve service.</p>`,
+  );
+}
+function investigationBrief(segment) {
+  const late = segment.rs.filter((r) => r.eligible && r.late),
+    s = Analytics.stats(segment.rs),
+    pre = late.filter((r) => r.pre_days != null),
+    post = late.filter((r) => r.post_days != null);
+  return `<details class="investigation-brief"><summary>Investigation brief</summary><dl><div><dt>More than a week late</dt><dd>${fmt(s.severe)} / ${fmt(s.k)} late orders</dd></div><div><dt>Median lateness</dt><dd>${fmt(s.median)} calendar days</dd></div><div><dt>Approval to handoff</dt><dd>${fmt(q(pre.map((r) => r.pre_days), 0.5))} elapsed days · n=${fmt(pre.length)} late orders</dd></div><div><dt>Handoff to delivery</dt><dd>${fmt(q(post.map((r) => r.post_days), 0.5))} elapsed days · n=${fmt(post.length)} late orders</dd></div></dl><p><strong>Proposed next step:</strong> inspect the affected timelines, compare processing and transport timing, and check the original delivery promises. Request carrier/service records before assigning responsibility.</p><p class="note">Late-rate 95% Wilson interval: ${pct(segment.ci[0])}–${pct(segment.ci[1])}. Independent stage coverage; this is a historical investigation proposal.</p></details>`;
 }
 function segmentEntries(kind) {
   return segments(kind === "seller" ? sellerKey : geoKey)
@@ -336,7 +369,7 @@ function queueView() {
               .slice(0, 8)
               .map(
                 (x, i) =>
-                  `<article class="priority-card"><span class="priority-number">${i + 1}</span><h3>${esc(sellerName(x.rs[0].seller_id))} → ${esc(stateName(x.rs[0].customer_state))}</h3><div class="priority-value">${fmt(x.s.k)} <small>late orders</small></div><p>${pct(x.s.rate)} late · ${fmt(x.s.n)} eligible orders</p><p>Other sellers to this destination: ${pct(x.p.rate)} late from ${fmt(x.p.n)} orders. ${x.p.n < 50 ? "Limited peer support." : ""}</p><button data-segment="${i}">See affected orders</button></article>`,
+                  `<article class="priority-card"><span class="priority-number">${i + 1}</span><h3>${esc(sellerName(x.rs[0].seller_id))} → ${esc(stateName(x.rs[0].customer_state))}</h3><div class="priority-value">${fmt(x.s.k)} <small>late orders</small></div><p>${pct(x.s.rate)} late · ${fmt(x.s.n)} eligible orders</p><p>Other sellers to this destination: ${pct(x.p.rate)} late from ${fmt(x.p.n)} orders. ${x.p.n < 50 ? "Limited peer support." : ""}</p>${investigationBrief(x)}<button data-segment="${i}">See affected orders</button></article>`,
               )
               .join("") +
             "</div>"),

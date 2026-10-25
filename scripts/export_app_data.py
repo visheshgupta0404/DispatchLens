@@ -276,6 +276,13 @@ def main():
             {
                 "filters": spec,
                 "sql": result,
+                "promise_windows": [
+                    dict(row)
+                    for row in db.execute(
+                        (ROOT / "sql/11_promise_windows.sql").read_text(encoding="utf-8"),
+                        spec,
+                    )
+                ],
                 "reviews": [
                     dict(row)
                     for row in db.execute(

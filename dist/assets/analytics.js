@@ -189,6 +189,22 @@ const Analytics = (() => {
       ? r.freight_cents / r.merchandise_cents
       : null;
   }
+  function promiseWindows(rows) {
+    const eligible = rows.filter((r) => r.eligible);
+    return [
+      ["0_7", "0–7 days", 0, 7],
+      ["8_14", "8–14 days", 8, 14],
+      ["15_21", "15–21 days", 15, 21],
+      ["22_30", "22–30 days", 22, 30],
+      ["31_plus", "31+ days", 31, Infinity],
+    ].map(([id, label, low, high]) => {
+      const rs = eligible.filter((r) =>
+        Number.isInteger(r.promised_days) && r.promised_days >= low && r.promised_days <= high
+      );
+      const k = rs.filter((r) => r.late).length;
+      return { id, label, n: rs.length, k, rate: ratio(k, rs.length), ci: wilson(k, rs.length) };
+    });
+  }
   return {
     ratio,
     q,
@@ -203,5 +219,6 @@ const Analytics = (() => {
     executive,
     peerSegments,
     freightRatio,
+    promiseWindows,
   };
 })();

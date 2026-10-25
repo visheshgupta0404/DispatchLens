@@ -841,3 +841,18 @@ h1, main { scroll-margin-top: 104px; }
 
 @media(min-width:761px) { .summary-charts .line-chart svg { min-width: 0; } }
 @media(min-width:1151px) { .summary-charts .line-chart svg text { font-size: 22px; } }
+
+.delivery-journey { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 20px; list-style: none; padding: 0; margin: 24px 0 16px; }
+.delivery-journey li { display: flex; flex-direction: column; gap: 8px; position: relative; min-width: 0; }
+.journey-number { display: grid; place-items: center; width: 30px; height: 30px; border: 1px solid #c8ded8; border-radius: 50%; background: #edf6f3; color: #07665d; font-size: 12px; font-weight: 700; }
+.delivery-journey li:not(:last-child)::after { content: ""; position: absolute; top: 15px; left: 42px; right: 0; height: 1px; background: #c8ded8; }
+.delivery-journey strong { font-size: 13px; }
+.delivery-journey small { color: var(--muted); font-size: 12px; line-height: 1.6; }
+.investigation-brief { margin: 14px 0; border-top: 1px solid var(--line); padding-top: 12px; }
+.investigation-brief summary { color: var(--teal); font-size: 12px; font-weight: 650; cursor: pointer; }
+.investigation-brief dl { margin: 16px 0; }
+.investigation-brief dl div { padding: 8px 0; border-bottom: 1px solid var(--line); }
+.investigation-brief dt { font-size: 11px; color: var(--muted); }
+.investigation-brief dd { margin: 4px 0 0; font-size: 13px; font-weight: 600; }
+.investigation-brief p { font-size: 12px; }
+@media(max-width:600px) { .delivery-journey { grid-template-columns: repeat(2,minmax(0,1fr)); } .delivery-journey li:nth-child(2)::after { display: none; } }
