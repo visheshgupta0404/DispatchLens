@@ -193,3 +193,7 @@ Charts must use shared analytical definitions, labelled scales/units, visible va
 ## 15. Clear page hierarchy
 
 Keep the executive overview limited to core signals, overall trend/severity and links to focused workspaces. Group navigation into Overview, Analysis, Investigation and Methodology. Preserve independent hash routes, filter context and browser history. Detailed geography and full summary evidence belong on focused pages rather than extending the landing page.
+
+## 16. Showcase presentation
+
+Use a persistent desktop sidebar and a restrained light canvas. Keep the overview to three actionable insights and two overall charts; avoid duplicating metrics or the page directory. Preserve eligibility context, source attribution and the focused analytical routes. At narrow widths, navigation remains independently scrollable without widening the page.

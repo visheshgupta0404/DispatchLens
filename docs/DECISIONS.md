@@ -61,3 +61,7 @@ Keep origin/destination-pair chart links honest: without a separate origin filte
 ## 2026-10-26: Group routes around the investigation workflow
 
 The user requested professional separation of main topics. Retain the existing static hash routes, which support direct links and reload without requiring server rewrite rules. Make their separation visible through grouped navigation and descriptive workspace links. Remove destination-level detail and duplicated expanded full-summary evidence from the overview; those topics remain on dedicated routes. This is a presentation refinement with no metric or data changes.
+
+## 2026-10-26: Reduce visual competition for showcase use
+
+The user found the grouped horizontal menu and overview cluttered. Move navigation to a stable sidebar on desktop, use an independently scrolling menu on mobile, and remove duplicated overview metrics and page-directory cards. Preserve all existing routes, evidence denominators, applied filters and source attribution. Prefer typography and whitespace over decorative photography or additional interface elements.

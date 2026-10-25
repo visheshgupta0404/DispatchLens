@@ -65,4 +65,4 @@ The GitHub repository remains **private**. Source access for recruiters must be 
 
 Historical current statuses cannot reproduce every past status transition. Source timezone and extraction timestamp are undocumented. Maturity buffers reduce but cannot eliminate selection bias. Review selection/coverage, category mix, seasonality and segment selection affect interpretation. Duration differences do not establish seller or carrier responsibility. Wilson intervals describe binomial rate uncertainty without adjustment for dependence or multiple comparisons.
 
-Navigation groups the focused pages into **Overview**, **Analysis**, **Investigation** and **Methodology**. The summary contains core signals and overall charts, followed by descriptive links to deeper workspaces. Each route has its own URL and preserves applied analysis filters.
+Navigation groups the focused pages into **Overview**, **Analysis**, **Investigation** and **Methodology**. The summary contains core signals and overall charts, with a desktop sidebar for deeper workspaces. Each route has its own URL and preserves applied analysis filters.

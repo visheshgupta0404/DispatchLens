@@ -2,9 +2,9 @@
 const routeInfo = {
   overview: {
     label: "Executive summary",
-    title: "Start with the evidence that matters.",
+    title: "Delivery performance overview",
     description:
-      "See the main delivery signals, then follow each one into a focused investigation.",
+      "Monitor delivery outcomes and identify the areas that need a closer look.",
   },
   investigate: {
     label: "Delay stages",

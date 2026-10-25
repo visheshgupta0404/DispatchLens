@@ -58,3 +58,7 @@ All three JavaScript suites passed: SQL analytical parity, routing/loading regre
 ## 2026-10-26 — clearer page separation
 
 Grouped the ten existing routes into Overview, Analysis, Investigation and Methodology. Shortened the overview by removing its destination comparison and duplicate full-summary disclosure; focused page cards now explain where to continue. The geography, amount and definition evidence remains on its respective focused routes. Versioned changed CSS/visual assets to avoid stale browser presentation. All three JavaScript suites passed; browser checks confirmed the new directory, a working Geography route retaining cohort parameters, and return to Summary. Hosting remains deferred.
+
+## 2026-10-26 — showcase layout refinement
+
+Replaced the crowded horizontal navigation with a fixed desktop sidebar and sticky light header. Simplified typography, borders, accents and spacing. Removed duplicate overview KPI cards and the large workspace directory; the three evidence-backed takeaways and trend/severity charts remain, with exclusions disclosed beneath. Added a skip-to-analysis link. Mobile navigation scrolls independently. All three JavaScript suites passed; browser checks covered Summary and Sellers navigation, default counts, desktop layout and 390px Summary/Sellers with document width equal to viewport width (375px content). Saved showcase-overview.png. No analytical definitions or data changed; hosting remains deferred.
