@@ -201,7 +201,7 @@ function insightSection(title, body) {
 function empty(message) {
   return `<p class="empty">${esc(message)}</p>`;
 }
-function overviewView() {
+function overviewViewDetails() {
   const e = Analytics.executive(filtered, applied.minimum),
     s = e.s,
     rv = e.reviews,
@@ -312,7 +312,7 @@ function overviewView() {
     trendView()
   );
 }
-function severityTable(rs) {
+function severityTableDetails(rs) {
   return table(
     ["Delivery outcome", "Orders / eligible", "Share"],
     Analytics.severity(rs).map(
@@ -321,7 +321,7 @@ function severityTable(rs) {
     ),
   );
 }
-function trendView() {
+function trendViewDetails() {
   const months = Analytics.grouped(filtered, (r) => r.purchase_month, 0).sort(
       (a, b) => a.id.localeCompare(b.id),
     ),
@@ -338,7 +338,7 @@ function trendView() {
       `<p class="note">Full bar width = ${pct(max)} late. Sparse opening and immature closing cohorts can distort rates; default analysis uses January 2017–June 2018.</p>`,
   );
 }
-function delayView() {
+function delayViewDetails() {
   const e = filtered.filter((r) => r.eligible),
     late = e.filter((r) => r.late),
     ontime = e.filter((r) => !r.late);
@@ -410,7 +410,7 @@ function delayView() {
     trendView()
   );
 }
-function sellerView() {
+function sellerViewDetails() {
   const list = segments(sellerKey),
     top = list[0];
   return (
@@ -442,7 +442,7 @@ function sellerView() {
     )
   );
 }
-function geographyView() {
+function geographyViewDetails() {
   const destinations = Analytics.grouped(
       filtered,
       (r) => r.customer_state,
@@ -511,7 +511,7 @@ function productGroups() {
     applied.minimum,
   );
 }
-function productView() {
+function productViewDetails() {
   const e = filtered.filter((r) => r.eligible),
     list = productGroups(),
     top = list[0],
@@ -611,7 +611,7 @@ function productView() {
     )
   );
 }
-function experienceView() {
+function experienceViewDetails() {
   const rv = Analytics.reviews(filtered),
     late = rv.find((x) => x.late),
     on = rv.find((x) => !x.late);

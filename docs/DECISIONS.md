@@ -51,3 +51,9 @@ Use an executive summary and focused delay-stage, seller, geography, product/fre
 ## 2026-10-25: Regression prevention and safer rebuilds
 
 Shared pure analytical helpers are checked against SQL. New checks cover category peers, freight reconciliation, complete weights, severity boundaries, review timing, direct-link/outcome wiring, immutable applied filters, stale responses, request deduplication and schema-error retries. Generated files use atomic replacement to avoid serving partially rewritten JSON. Blank categories become Unknown explicitly.
+
+## 2026-10-25: Charts first, detailed evidence on demand
+
+Interpret the user's readability request as a simpler interface. Use native SVG/CSS charts with labelled common scales and written values/denominators. Avoid a new chart dependency. Lead with monthly trend, outcome breakdown and focused comparisons; preserve exact tables in native keyboard-accessible disclosures. Show order dates, destinations and outcomes before opaque IDs. Stable seller display references map to source IDs and are never represented as business names.
+
+Keep origin/destination-pair chart links honest: without a separate origin filter, their action opens destination evidence and is labelled accordingly. The underlying analytical model and original identifiers remain intact.

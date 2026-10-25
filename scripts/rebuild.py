@@ -22,3 +22,5 @@ run("-m", "unittest", "discover", "-s", "tests", "-v")
 subprocess.run(["node", "tests/test_js_parity.cjs"], cwd=ROOT, check=True)
 
 subprocess.run(["node", "tests/test_routes.cjs"], cwd=ROOT, check=True)
+
+subprocess.run(["node", "tests/test_visuals.cjs"], cwd=ROOT, check=True)

@@ -39,3 +39,10 @@ Review ordering: answer timestamp descending, creation timestamp descending, rev
 The timing restriction changes the reviewed population; it is not a causal correction. Both unrestricted and restricted comparisons are shown. Surveys can be issued when the promised date is due before actual delivery.
 
 Applied period, destination, seller, category and minimum are encoded in route links. Order links include search/outcome. Focal sellers retain external destination/period/category peers. Draft controls do not silently change displayed calculations: loading and rendering use an immutable applied snapshot. Late/severe evidence excludes metric-ineligible records.
+
+
+## Visual reading layer
+
+Charts use the same Analytics functions and order facts as the exact evidence. Count bars start at zero and show their common maximum; rate comparisons disclose a common percentage scale; duration bars show median elapsed days and usable interval counts. The monthly line chart plots observed purchase-month late rates and leaves gaps for unavailable rates. Severity segments sum to the eligible-order population; their legend carries exact counts and percentages. No missing measurement is rendered as an observed zero.
+
+Primary tables are moved into expandable details. A seller display reference is only a lookup label for an existing source key, stable within this dataset; full identifiers remain available in evidence and CSVs. Order evidence uses 12 cards per page, with source IDs collapsed by default. Tests cover chart output and the underlying SQL parity separately.

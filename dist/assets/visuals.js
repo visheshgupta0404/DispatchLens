@@ -1,0 +1,492 @@
+/* Charts lead each page; precise source tables remain optional evidence. */
+let sellerLabelCache = null,
+  sellerLabelSource = null;
+function sellerName(id) {
+  if (!id) return "No single-seller attribution";
+  if (sellerLabelSource !== meta?.sellers) {
+    sellerLabelSource = meta?.sellers;
+    sellerLabelCache = new Map(
+      (sellerLabelSource || []).map((key, index) => [
+        key,
+        "Seller " + String(index + 1).padStart(4, "0"),
+      ]),
+    );
+  }
+  return sellerLabelCache.get(id) || "Unknown seller";
+}
+function readableMonth(value) {
+  const match = /^(\d{4})-(\d{2})$/.exec(value);
+  return match
+    ? new Date(Date.UTC(+match[1], +match[2] - 1, 1)).toLocaleDateString(
+        "en-IN",
+        { month: "short", year: "numeric", timeZone: "UTC" },
+      )
+    : String(value);
+}
+function readableDate(value) {
+  if (!value) return "date unavailable";
+  const match = /^(\d{4})-(\d{2})-(\d{2})/.exec(value);
+  return match
+    ? new Date(
+        Date.UTC(+match[1], +match[2] - 1, +match[3]),
+      ).toLocaleDateString("en-IN", {
+        day: "numeric",
+        month: "short",
+        year: "numeric",
+        timeZone: "UTC",
+      })
+    : String(value);
+}
+function detailPanel(label, html) {
+  return `<details class="deep-details"><summary>${esc(label)}</summary><div>${html}</div></details>`;
+}
+function chartRows(
+  title,
+  entries,
+  { unit = "orders", maximum = null, format = fmt, color = "teal" } = {},
+) {
+  const valid = entries.filter(
+      (e) => e.value != null && Number.isFinite(e.value) && e.value >= 0,
+    ),
+    max = maximum ?? Math.max(0, ...valid.map((e) => e.value));
+  if (!valid.length)
+    return empty("No usable data for this chart under the current filters.");
+  return `<figure class="data-chart" aria-label="${esc(title)}"><figcaption>${esc(title)}</figcaption><p class="chart-scale">Common scale: 0–${esc(format(max))} ${esc(unit)}. Values and sample sizes are written beside every bar.</p><div class="chart-axis"><span>0</span><span>${esc(format(max))}</span></div>${entries
+    .map((e) => {
+      const has = e.value != null && Number.isFinite(e.value) && e.value >= 0,
+        width = has && max > 0 ? Math.min(100, (100 * e.value) / max) : 0;
+      return `<div class="chart-row"><div class="chart-heading"><strong>${esc(e.label)}</strong><span>${has ? esc(format(e.value)) : "Unavailable"} ${esc(e.unit ?? unit)}</span></div><div class="chart-track" aria-hidden="true"><span class="chart-fill ${esc(e.color || color)}" style="width:${width}%"></span></div><div class="chart-foot"><small>${esc(e.note || "")}</small>${e.action ? drill(e.action.label, e.action.spec) : ""}</div></div>`;
+    })
+    .join("")}</figure>`;
+}
+function severityTable(rows) {
+  const bands = Analytics.severity(rows),
+    n = bands[0]?.denominator || 0;
+  if (!n) return empty("No eligible delivery outcomes.");
+  const colors = ["#117d73", "#d18b20", "#be6c16", "#b9462d", "#943b51"];
+  return (
+    `<figure class="data-chart" aria-label="Delivery outcome breakdown"><figcaption>How often did orders arrive late?</figcaption><div class="outcome-stack" aria-hidden="true">${bands.map((b, i) => `<span style="width:${(100 * b.n) / n}%;background:${colors[i]}"></span>`).join("")}</div><div class="outcome-legend">${bands.map((b, i) => `<div><span class="legend-dot" style="background:${colors[i]}"></span><span>${esc(b.label)}</span><strong>${fmt(b.n)} <small>(${pct(b.n / n)})</small></strong></div>`).join("")}</div><p>${fmt(n)} eligible completed orders. The segments sum to 100%.</p></figure>` +
+    detailPanel("Exact outcome counts", severityTableDetails(rows))
+  );
+}
+function trendView() {
+  const data = Analytics.grouped(filtered, (r) => r.purchase_month, 0).sort(
+    (a, b) => a.id.localeCompare(b.id),
+  );
+  if (!data.some((x) => x.s.n))
+    return panel(
+      "Delivery performance over time",
+      empty("No eligible monthly comparisons."),
+    );
+  const w = 900,
+    h = 300,
+    pad = 65,
+    max = Math.max(0.1, ...data.map((x) => x.s.rate || 0)),
+    x = (i) => pad + (i * (w - 2 * pad)) / Math.max(1, data.length - 1),
+    y = (r) => h - pad - (r / max) * (h - 2 * pad),
+    points = data.map((r, i) =>
+      r.s.rate == null ? null : { ...r, index: i, x: x(i), y: y(r.s.rate) },
+    ),
+    paths = [];
+  let current = [];
+  for (const point of points) {
+    if (!point) {
+      if (current.length) paths.push(current);
+      current = [];
+    } else current.push(point);
+  }
+  if (current.length) paths.push(current);
+  const svg = `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Monthly late rate by purchase month"><title>Monthly late rate. Higher points mean a larger share of eligible orders arrived late.</title>${[0, 0.5, 1].map((t) => `<line x1="${pad}" x2="${w - pad}" y1="${y(t * max)}" y2="${y(t * max)}" stroke="#dce5e7"/><text x="${pad - 6}" y="${y(t * max) + 4}" text-anchor="end">${pct(t * max)}</text>`).join("")}${paths.map((path) => `<polyline points="${path.map((p) => p.x + "," + p.y).join(" ")}" fill="none" stroke="#08766d" stroke-width="3"/>`).join("")}${points
+    .filter(Boolean)
+    .map(
+      (p) =>
+        `<circle cx="${p.x}" cy="${p.y}" r="4" fill="#08766d"><title>${p.id}: ${pct(p.s.rate)}, ${p.s.k} late of ${p.s.n} eligible</title></circle>`,
+    )
+    .join(
+      "",
+    )}${data.map((r, i) => (i % Math.max(1, Math.ceil(data.length / 6)) === 0 || i === data.length - 1 ? `<text x="${x(i)}" y="${h - 10}" text-anchor="middle">${esc(readableMonth(r.id))}</text>` : "")).join("")}</svg>`;
+  return panel(
+    "How delivery performance changed",
+    '<p>Each point is the share of eligible orders that missed their promised date in that purchase month. Higher means more late deliveries.</p><div class="line-chart" tabindex="0" role="region" aria-label="Scrollable monthly late-rate chart">' +
+      svg +
+      "</div>" +
+      detailPanel("Read every month and denominator", trendViewDetails()),
+  );
+}
+function delayView() {
+  const e = filtered.filter((r) => r.eligible),
+    late = e.filter((r) => r.late),
+    on = e.filter((r) => !r.late),
+    entries = [];
+  for (const [label, key] of [
+    ["Approval to carrier handoff", "pre_days"],
+    ["After carrier handoff", "post_days"],
+    ["Purchase to delivery", "fulfilment_days"],
+  ]) {
+    for (const [group, rs, color] of [
+      ["Late orders", late, "amber"],
+      ["On-time orders", on, "teal"],
+    ])
+      entries.push({
+        label: label + " · " + group,
+        value: q(
+          rs.map((r) => r[key]),
+          0.5,
+        ),
+        color,
+        note: `${fmt(rs.filter((r) => r[key] != null).length)} usable intervals / ${fmt(rs.length)} ${group.toLowerCase()}`,
+      });
+  }
+  return (
+    panel(
+      "Where does delivery time accumulate?",
+      "<p>Compare typical elapsed time at each stage. All bars use the same scale in days. Longer time does not establish who caused a delay.</p>" +
+        chartRows("Median days by delivery stage", entries, { unit: "days" }),
+    ) +
+    detailPanel(
+      "Stage definitions, exact values and monthly evidence",
+      delayViewDetails(),
+    )
+  );
+}
+function segmentEntries(kind) {
+  return segments(kind === "seller" ? sellerKey : geoKey)
+    .slice(0, 8)
+    .map((x) => ({
+      label:
+        kind === "seller"
+          ? sellerName(x.rs[0].seller_id) +
+            " → " +
+            stateName(x.rs[0].customer_state)
+          : stateName(x.rs[0].seller_state) +
+            " → " +
+            stateName(x.rs[0].customer_state),
+      value: x.s.k,
+      note: `${pct(x.s.rate)} late · ${fmt(x.s.k)} / ${fmt(x.s.n)} eligible · other ${kind === "seller" ? "sellers" : "origin states"}: ${pct(x.p.rate)} from ${fmt(x.p.n)} orders`,
+      action: {
+        label:
+          kind === "seller" ? "See affected orders" : "See destination orders",
+        spec: {
+          route: "orders",
+          ...(kind === "seller" ? { seller: x.rs[0].seller_id } : {}),
+          state: x.rs[0].customer_state,
+          outcome: "late",
+        },
+      },
+    }));
+}
+function sellerView() {
+  return (
+    panel(
+      "Which seller groups have the most late orders?",
+      `<p>Top eight seller–destination groups with at least ${fmt(applied.minimum)} usable completed orders, ranked by late-order count. A large bar means more affected orders, not proof of seller fault.</p>` +
+        chartRows("Late orders by seller group", segmentEntries("seller")) +
+        '<p class="note">Seller references are stable display labels, not business names. Full source IDs, confidence intervals and comparison details are available below.</p>',
+    ) +
+    detailPanel(
+      "Inspect complete seller comparisons and source identifiers",
+      sellerViewDetails(),
+    )
+  );
+}
+function geographyView() {
+  const list = Analytics.grouped(
+    filtered,
+    (r) => r.customer_state,
+    applied.minimum,
+  );
+  return (
+    panel(
+      "Where are late orders concentrated?",
+      "<p>Top ten customer states by affected order count. The rate and eligible volume are shown together to distinguish scale from reliability.</p>" +
+        chartRows(
+          "Late orders by customer state",
+          list.slice(0, 10).map((x) => ({
+            label: stateName(x.id),
+            value: x.s.k,
+            note: `${pct(x.s.rate)} late · ${fmt(x.s.k)} / ${fmt(x.s.n)} eligible`,
+            action: {
+              label: "See affected orders",
+              spec: { route: "orders", state: x.id, outcome: "late" },
+            },
+          })),
+        ),
+    ) +
+    panel(
+      "Compare origin and destination states",
+      chartRows("Late orders by geographic pair", segmentEntries("geography")) +
+        "<p>State pairs do not identify actual carrier paths. See the complete comparison below for attribution and peer limits.</p>",
+    ) +
+    detailPanel(
+      "Exact geographic rates, promise times and comparison tables",
+      geographyViewDetails(),
+    )
+  );
+}
+function productView() {
+  const list = productGroups();
+  return (
+    panel(
+      "Which product categories need a closer look?",
+      '<div class="row"><p>Top ten qualifying single-category groups, ranked by late orders. Multi-category exclusions and uncertainty remain available below.</p><button data-export-context="categories">Export category evidence CSV</button></div>' +
+        chartRows(
+          "Late orders by product category",
+          list.slice(0, 10).map((x) => ({
+            label: pretty(x.id),
+            value: x.s.k,
+            note: `${pct(x.s.rate)} late · ${fmt(x.s.k)} / ${fmt(x.s.n)} eligible`,
+            action: {
+              label: "See affected orders",
+              spec: { route: "orders", category: x.id, outcome: "late" },
+            },
+          })),
+        ),
+    ) +
+    panel(
+      "What freight charges were recorded?",
+      chartRows(
+        "Median freight charge per eligible order",
+        list.slice(0, 6).map((x) => ({
+          label: pretty(x.id),
+          value: q(
+            x.rs.filter((r) => r.eligible).map((r) => r.freight_cents / 100),
+            0.5,
+          ),
+          note: `${fmt(x.s.n)} eligible single-category orders`,
+        })),
+        { unit: "BRL", format: (n) => money(n) },
+      ) +
+        "<p>Recorded freight charges are not carrier costs, profit or demonstrated losses.</p>",
+    ) +
+    detailPanel(
+      "Category rates, recorded weights, exclusions and exact data",
+      productViewDetails(),
+    )
+  );
+}
+function experienceView() {
+  const rv = Analytics.reviews(filtered),
+    late = rv.find((x) => x.late),
+    on = rv.find((x) => !x.late);
+  return (
+    panel(
+      "How do review scores differ?",
+      "<p>Low scores mean 1 or 2 out of 5. The timing-restricted comparison is shown beside the unrestricted comparison because many reviews were answered before delivery.</p>" +
+        chartRows(
+          "Share of selected reviews with low scores",
+          [
+            {
+              label: "All selected reviews · late orders",
+              value: late.rate,
+              color: "amber",
+              note: `${fmt(late.low)} low / ${fmt(late.n)} reviewed`,
+            },
+            {
+              label: "All selected reviews · on-time orders",
+              value: on.rate,
+              note: `${fmt(on.low)} low / ${fmt(on.n)} reviewed`,
+            },
+            {
+              label: "Answered on/after delivery · late orders",
+              value: Analytics.ratio(late.postLow, late.postN),
+              color: "amber",
+              note: `${fmt(late.postLow)} low / ${fmt(late.postN)} timing-eligible reviews`,
+            },
+            {
+              label: "Answered on/after delivery · on-time orders",
+              value: Analytics.ratio(on.postLow, on.postN),
+              note: `${fmt(on.postLow)} low / ${fmt(on.postN)} timing-eligible reviews`,
+            },
+          ],
+          { unit: "", maximum: 1, format: pct },
+        ) +
+        '<p class="note">These are different reviewed populations, not causal estimates. Timing, review coverage and other order problems can affect the comparison.</p>',
+    ) +
+    panel(
+      "Were reviews answered before delivery?",
+      chartRows(
+        "Selected reviews answered before actual delivery",
+        rv.map((x) => ({
+          label: x.late ? "Late orders" : "On-time orders",
+          value: Analytics.ratio(x.before, x.n),
+          note: `${fmt(x.before)} before delivery / ${fmt(x.n)} valid selected reviews`,
+          color: x.late ? "amber" : "teal",
+        })),
+        { unit: "", maximum: 1, format: pct },
+      ),
+    ) +
+    detailPanel(
+      "Score distributions, timing coverage and exact review tables",
+      experienceViewDetails(),
+    )
+  );
+}
+function queueView() {
+  queue = segments(sellerKey);
+  return (
+    panel(
+      "Start with these investigation groups",
+      '<div class="row"><p>Highest late-order volumes first. Each card leads to the affected orders; no automatic fault or savings claim is made.</p><button id="exportQueue">Export queue CSV</button></div>' +
+        (!queue.length
+          ? empty(
+              "No groups meet the minimum. Broaden the filters or lower the disclosed threshold.",
+            )
+          : '<div class="priority-grid">' +
+            queue
+              .slice(0, 8)
+              .map(
+                (x, i) =>
+                  `<article class="priority-card"><span class="priority-number">${i + 1}</span><h3>${esc(sellerName(x.rs[0].seller_id))} → ${esc(stateName(x.rs[0].customer_state))}</h3><div class="priority-value">${fmt(x.s.k)} <small>late orders</small></div><p>${pct(x.s.rate)} late · ${fmt(x.s.n)} eligible orders</p><p>Other sellers to this destination: ${pct(x.p.rate)} late from ${fmt(x.p.n)} orders. ${x.p.n < 50 ? "Limited peer support." : ""}</p><button data-segment="${i}">See affected orders</button></article>`,
+              )
+              .join("") +
+            "</div>"),
+    ) +
+    detailPanel(
+      "Full queue, source identifiers and investigation notes",
+      queueDetailsView(),
+    )
+  );
+}
+function validationView() {
+  const v = validation;
+  return (
+    panel(
+      "Did the selected seller groups remain relevant?",
+      "<p>This fixed study selects sellers using 2017 evidence, then checks February–June 2018. It does not change with the screen filters.</p>" +
+        chartRows(
+          "Share of later late orders covered by ten selected sellers",
+          [
+            {
+              label: "Selected by earlier late-order count",
+              value: v.priority.later_late_share,
+              note: `${fmt(v.priority.later_late_covered)} of ${fmt(v.validation_population.late)} later late orders · ${v.priority.supported_later}/10 groups have sufficient later support`,
+            },
+            {
+              label: "Selected by earlier order volume",
+              value: v.volume_baseline.later_late_share,
+              color: "slate",
+              note: `${fmt(v.volume_baseline.later_late_covered)} of ${fmt(v.validation_population.late)} later late orders · ${v.volume_baseline.supported_later}/10 groups have sufficient later support`,
+            },
+          ],
+          { unit: "", maximum: 1, format: pct },
+        ) +
+        '<p class="note">Coverage is concentration of observed late orders, not prediction accuracy or proof that an intervention would work.</p>',
+    ) +
+    detailPanel(
+      "Frozen rules, confidence intervals and validation results",
+      validationDetailsView(),
+    )
+  );
+}
+function qualityView() {
+  const reasons = [
+    ...Analytics.group(filtered, (r) => r.eligibility_reason),
+  ].map(([label, rs]) => ({
+    label,
+    value: rs.length,
+    note: `${fmt(rs.length)} of ${fmt(filtered.length)} filtered orders`,
+  }));
+  return (
+    panel(
+      "Which orders can enter delivery comparisons?",
+      chartRows("Order eligibility under the current filters", reasons) +
+        "<p>Every order remains accounted for. A missing or reversed handoff interval does not automatically invalidate a usable delivery-date comparison.</p>",
+    ) +
+    detailPanel(
+      "Source missingness, definitions and complete quality tables",
+      qualityDetailsView(),
+    )
+  );
+}
+function overviewView() {
+  const e = Analytics.executive(filtered, applied.minimum),
+    s = e.s;
+  if (!s.n) return overviewViewDetails();
+  const late = e.reviews.find((x) => x.late);
+  return (
+    insightSection(
+      "The main takeaways",
+      insight(
+        "Orders that missed the promise",
+        pct(s.rate),
+        `${fmt(s.k)} late out of ${fmt(s.n)} eligible completed orders. ${pct(Analytics.ratio(s.severe, s.k))} of late orders were more than a week late.`,
+        drill("See late orders", { route: "orders", outcome: "late" }),
+      ) +
+        (e.peak
+          ? insight(
+              "Most affected purchase month",
+              esc(readableMonth(e.peak.id)) + " · " + pct(e.peak.s.rate),
+              `${fmt(e.peak.s.k)} late / ${fmt(e.peak.s.n)} eligible. Highest observed rate among months meeting the minimum volume.`,
+              drill("Explore that month", {
+                route: "investigate",
+                start: e.peak.id,
+                end: e.peak.id,
+              }),
+            )
+          : insight(
+              "Monthly comparison",
+              "Limited support",
+              "No month meets the applied minimum volume.",
+              "",
+            )) +
+        insight(
+          "Read customer feedback carefully",
+          pct(Analytics.ratio(late.before, late.n)),
+          `${fmt(late.before)} / ${fmt(late.n)} selected reviews on late orders were answered before delivery. Timing affects the interpretation.`,
+          drill("Compare review timing", { route: "experience" }),
+        ),
+    ) +
+    '<div class="summary-charts">' +
+    trendView() +
+    panel("How late were deliveries?", severityTable(filtered)) +
+    "</div>" +
+    '<div class="cards">' +
+    card(
+      "Eligible completed orders",
+      fmt(s.n),
+      `${fmt(s.excluded)} excluded orders remain in the evidence`,
+    ) +
+    card(
+      "Late orders",
+      fmt(s.k),
+      `${pct(s.rate)} of eligible completed orders`,
+    ) +
+    card(
+      "Typical lateness",
+      fmt(s.median) + " days",
+      "Median among late orders",
+    ) +
+    card(
+      "Longer delays",
+      fmt(
+        q(
+          filtered.filter((r) => r.eligible && r.late).map((r) => r.days_late),
+          0.9,
+        ),
+      ) + " days",
+      "90th percentile among late orders",
+    ) +
+    "</div>" +
+    panel(
+      "Which destinations need a closer look?",
+      chartRows(
+        "Late-order counts by customer state",
+        Analytics.grouped(filtered, (r) => r.customer_state, applied.minimum)
+          .slice(0, 5)
+          .map((x) => ({
+            label: stateName(x.id),
+            value: x.s.k,
+            note: `${pct(x.s.rate)} late · ${fmt(x.s.k)} / ${fmt(x.s.n)} eligible`,
+            action: {
+              label: "Explore destination",
+              spec: { route: "geography", state: x.id },
+            },
+          })),
+      ),
+    ) +
+    detailPanel(
+      "Full summary evidence and recorded merchandise/freight amounts",
+      overviewViewDetails(),
+    )
+  );
+}

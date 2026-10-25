@@ -104,12 +104,12 @@ function segmentTable(list, actions = false) {
   );
 }
 
-function queueView() {
+function queueDetailsView() {
   queue = segments(sellerKey);
   return (
     panel(
       "Investigation queue",
-      '<div class="row"><p>Ranked by observed late-order count. Minimum volume is a disclosed project policy, not an industry standard.</p><button id="exportQueue">Export queue CSV</button></div>' +
+      '<div class="row"><p>Ranked by observed late-order count. Minimum volume is a disclosed project policy, not an industry standard.</p></div>' +
         (!queue.length
           ? '<p class="empty">No segments meet the minimum volume. Adjust the filters or threshold.</p>'
           : segmentTable(queue, true)),
@@ -143,32 +143,41 @@ function matching() {
 }
 function orderView() {
   const list = matching(),
-    total = Math.ceil(list.length / 25);
+    pageSize = 12,
+    total = Math.ceil(list.length / pageSize);
   page = Math.max(0, Math.min(page, total - 1));
   return panel(
     "Order evidence",
-    `<div class="row"><label>Outcome<select id="outcome"><option value="all" ${outcome === "all" ? "selected" : ""}>All outcomes</option><option value="late" ${outcome === "late" ? "selected" : ""}>Late only</option><option value="severe" ${outcome === "severe" ? "selected" : ""}>More than 7 days late</option><option value="on_time" ${outcome === "on_time" ? "selected" : ""}>On time</option><option value="excluded" ${outcome === "excluded" ? "selected" : ""}>Excluded from late rate</option></select></label><label>Search order ID<input id="search" value="${esc(search)}" placeholder="Full or partial order ID"></label><button id="searchOrders">Search orders</button><button id="exportOrders">Export matching orders CSV</button></div><p>${fmt(list.length)} matching ${list.length === 1 ? "order" : "orders"} · Page ${total ? page + 1 : 0} of ${total}</p>` +
+    `<div class="row"><label>Delivery outcome<select id="outcome">${[
+      ["all", "All outcomes"],
+      ["late", "Late only"],
+      ["severe", "More than 7 days late"],
+      ["on_time", "On time"],
+      ["excluded", "Excluded from late rate"],
+    ]
+      .map(
+        ([key, label]) =>
+          `<option value="${key}" ${outcome === key ? "selected" : ""}>${label}</option>`,
+      )
+      .join(
+        "",
+      )}</select></label><label>Find an order by its source ID<input id="search" value="${esc(search)}" placeholder="Paste a full or partial order ID"></label><button id="searchOrders">Search orders</button><button id="exportOrders">Export matching orders CSV</button></div><p>${fmt(list.length)} matching ${list.length === 1 ? "order" : "orders"} · Page ${total ? page + 1 : 0} of ${total}</p>` +
       (list.length
-        ? ""
-        : '<p class="empty">No orders match this search and filter combination. Clear the order ID or broaden the purchase months, state or seller filters.</p>') +
-      table(
-        [
-          "Order / purchase",
-          "Destination / seller",
-          "Outcome",
-          "Quality / evidence",
-        ],
-        list
-          .slice(page * 25, page * 25 + 25)
-          .map(
-            (x) =>
-              `<tr><td><code>${esc(x.order_id)}</code><br>${esc(x.order_purchase_timestamp)}</td><td>${esc(stateName(x.customer_state))}<br><code>${esc(x.seller_id || "Unknown / multiple sellers")}</code></td><td>${x.eligible ? `<span class="${x.late ? "late" : ""}">${x.late ? "Late " + x.days_late + " days" : "On time"}</span>` : esc(x.eligibility_reason)}</td><td>${x.seller_count} seller(s) · ${x.item_count} item(s)<br><button data-order="${x.order_id}">View timeline</button></td></tr>`,
-          ),
-      ) +
+        ? '<div class="evidence-grid">' +
+          list
+            .slice(page * pageSize, page * pageSize + pageSize)
+            .map(
+              (x) =>
+                `<article class="evidence-card"><div class="row"><h3>Purchased ${esc(readableDate(x.order_purchase_timestamp))}</h3><span class="outcome-pill ${x.late ? "pill-late" : ""}">${x.eligible ? (x.late ? x.days_late + " days late" : "On time") : "Excluded"}</span></div><p class="order-place">${esc(stateName(x.customer_state))}</p><p>${esc(pretty(x.category))} · ${x.item_count} item(s) · ${esc(sellerName(x.seller_id))}</p><p>${x.eligible ? "Promised " + esc(readableDate(x.order_estimated_delivery_date)) + " · Delivered " + esc(readableDate(x.order_delivered_customer_date)) : esc(x.eligibility_reason)}</p><div class="row"><strong>${money(x.merchandise_cents / 100)} merchandise</strong><button data-order="${x.order_id}">View delivery timeline</button></div><details><summary>Source identifiers</summary><p>Order: <code>${esc(x.order_id)}</code><br>Seller: <code>${esc(x.seller_id || "No single-seller attribution")}</code></p></details></article>`,
+            )
+            .join("") +
+          "</div>"
+        : empty("No orders match. Clear the search or broaden your filters.")) +
       `<div class="row"><button id="prev" ${page === 0 ? "disabled" : ""}>Previous</button><button id="next" ${page + 1 >= total ? "disabled" : ""}>Next</button></div><div id="timeline" aria-live="polite" tabindex="-1"></div>`,
   );
 }
-function qualityView() {
+
+function qualityDetailsView() {
   let v = validation,
     p = v.priority,
     b = v.volume_baseline;
@@ -222,7 +231,7 @@ function qualityView() {
   );
 }
 
-function validationView() {
+function validationDetailsView() {
   let v = validation,
     p = v.priority,
     b = v.volume_baseline;
@@ -374,6 +383,7 @@ function render() {
       matching().map((r) => ({
         ...r,
         customer_state_name: stateName(r.customer_state),
+        seller_reference: sellerName(r.seller_id),
         seller_state_name: stateName(r.seller_state),
       })),
     ),
@@ -384,6 +394,7 @@ function render() {
       queue.map((x) => ({
         segment: x.id,
         segment_name: segmentLabel(x.id),
+        seller_reference: sellerName(x.rs[0].seller_id),
         late_orders: x.s.k,
         eligible: x.s.n,
         late_rate: x.s.rate,
@@ -412,7 +423,7 @@ function render() {
       (b.onclick = () => {
         const x = filtered.find((r) => r.order_id === b.dataset.order);
         $("#timeline").innerHTML =
-          `<h3>Order ${esc(x.order_id)}</h3><div class="timeline">` +
+          `<h3>Delivery to ${esc(stateName(x.customer_state))} · purchased ${esc(readableDate(x.order_purchase_timestamp))}</h3><details><summary>Source order ID</summary><code>${esc(x.order_id)}</code></details><div class="timeline">` +
           [
             ["Purchased", "order_purchase_timestamp"],
             ["Approved", "order_approved_at"],
@@ -523,7 +534,7 @@ async function apply(options = {}) {
     if (options.updateURL !== false)
       writeRoute(options.route || readRoute().route);
     $("#status").textContent =
-      `${fmt(filtered.length)} orders · Purchase cohorts ${applied.start} through ${applied.end} · ${applied.category ? pretty(applied.category) : "All categories"}${applied.state ? " · Customer state: " + stateName(applied.state) : ""}${applied.seller ? " · Single seller" : ""}`;
+      `${fmt(filtered.length)} orders · Purchase cohorts ${readableMonth(applied.start)} through ${readableMonth(applied.end)} · ${applied.category ? pretty(applied.category) : "All categories"}${applied.state ? " · Customer state: " + stateName(applied.state) : ""}${applied.seller ? " · " + sellerName(applied.seller) : ""}`;
     render();
   } catch (error) {
     if (token === generation) {
@@ -562,9 +573,11 @@ async function apply(options = {}) {
             `<option value="${esc(category)}">${esc(pretty(category))}</option>`,
         )
         .join("");
-    $("#sellers").innerHTML = meta.sellers
-      .map((s) => `<option value="${s}"></option>`)
-      .join("");
+    $("#seller").innerHTML =
+      '<option value="">All sellers</option>' +
+      meta.sellers
+        .map((id) => `<option value="${id}">${esc(sellerName(id))}</option>`)
+        .join("");
     $("#apply").onclick = () => apply({ resetSearch: true });
     $("#reset").onclick = () => {
       syncControls(defaultFilters());

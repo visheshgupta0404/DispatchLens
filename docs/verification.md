@@ -57,3 +57,19 @@ Derived JSON now totals approximately 32.0 MB. Month chunks bound individual req
 ## Full geographic names
 
 The state selector, summary, geography/segment tables and order evidence now use full names. Coverage checks verify every customer state code has a mapped name and that seller identifiers remain unchanged in segment labels. Browser verification selected São Paulo using source key SP: 35,591 filtered orders, with 1,432/34,523 eligible late, and full origin/destination names displayed. CSV evidence retains source codes and adds readable name columns. Both JavaScript analytical-parity and routing suites passed. Name reference: IBGE territorial-division documentation, linked in insights.js.
+
+## Chart-led reading verification
+
+Presentation changed; the SQL facts, source data and frozen validation did not. All three JavaScript suites passed: analytical SQL parity, route/loading regression and visual rendering. The new rendering suite exercises all ten primary views, empty/zero populations, finite/nonnegative chart widths, unique IDs, seller-alias uniqueness, hidden source identifiers in order cards and correct destination-level geography actions. It is included in the one-command rebuild.
+
+Browser evidence:
+
+- Summary presents a monthly line chart and labelled 100% outcome breakdown. Default evidence remains 5,930 late / 83,696 eligible, with 77,766 on time. Month labels and chart typography were checked after reload.
+- Filter controls open through Filter this analysis; Reset restores default scope. Seller options use readable references instead of raw hashes.
+- Geographic bars retain exact written counts/rates. Geographic-pair actions explicitly open destination evidence, rather than claiming unsupported exact-origin filtering.
+- Queue first card: Seller 0367 to Rio de Janeiro, 50 late / 207 eligible. Its action opens late-only dated order cards and a functioning delivery timeline. Source IDs remain available in native disclosures.
+- Downloaded queue/order CSVs include readable seller references and full source keys. The first queue group's 50 late orders reconcile with the order export; every exported order has late=1 and the same seller reference.
+- Summary and Products at 390x844 measured document/client width 375/375 CSS pixels. Charts scroll within their own container where needed; no page-level overflow. Viewport override reset afterward.
+- No captured browser errors in the final verified flow. Updated summary, mobile and order-card screenshots are saved; chart-summary.jpg is a viewport-level reading preview.
+
+These checks do not establish exhaustive browser, device or accessibility coverage. No deployment was attempted.

@@ -33,7 +33,7 @@ const ctx = vm.createContext({
   fetch: (url) => new Promise((resolve) => requests.push({ url, resolve })),
   console,
 });
-for (const name of ["analytics", "insights"])
+for (const name of ["analytics", "insights", "visuals"])
   vm.runInContext(fs.readFileSync("dist/assets/" + name + ".js", "utf8"), ctx);
 let app = fs.readFileSync("dist/assets/app.js", "utf8");
 vm.runInContext(app.slice(0, app.search(/\(async\s*\(\)\s*=>/)), ctx);
@@ -92,6 +92,7 @@ for (const state of sourceStates) {
   });
   await first;
   assert.equal(read("applied").state, "SP");
+  assert(controls["#status"].textContent.includes("Jan 2017"));
   assert.equal(read("filtered")[0].order_id, "a");
   assert.equal(read("filtered").length, 1);
   run("cache.clear()");

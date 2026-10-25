@@ -182,3 +182,10 @@ Prioritise correctness and usability before feature breadth. Put filtered eviden
 Use acquired categories, weights, freight and timestamps with explicit eligibility. Preserve order grain, late-rate definition and frozen priority rules. Evaluate additional sources for provenance, joinability, coverage and historical visibility before use.
 
 Refinement gates: SQL/UI parity, direct-link/reload persistence, outcome-filtered drill-through, useful empty states, category CSV reconciliation, responsive routes and a successful one-command rebuild. Hosting remains deferred at user request.
+
+
+## 14. Visual reading refinement
+
+Use a chart-led reading layer: monthly trend, severity breakdown, stage comparisons, geographic/category volume, review-timing comparisons and fixed validation coverage. Keep exact counts, definitions, uncertainty and source identifiers in expandable evidence. Order cards should prioritise dates, destinations and outcomes; seller references are dataset-specific display aliases, not invented business names. Preserve real IDs in source evidence and exports. Filter controls may be collapsed while the applied scope remains visible.
+
+Charts must use shared analytical definitions, labelled scales/units, visible values/denominators, readable empty states and responsive containers. Do not replace a missing metric with zero. Geographic-pair actions that cannot apply an origin filter must explicitly open destination evidence instead of claiming exact-pair evidence.

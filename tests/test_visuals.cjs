@@ -1,0 +1,91 @@
+const fs = require("node:fs"),
+  vm = require("node:vm"),
+  assert = require("node:assert/strict");
+const meta = JSON.parse(fs.readFileSync("dist/data/metadata.json", "utf8"));
+const records = meta.months.flatMap((m) =>
+  JSON.parse(fs.readFileSync("dist/data/" + m + ".json", "utf8")).map((v) =>
+    Object.fromEntries(meta.fields.map((key, i) => [key, v[i]])),
+  ),
+);
+const ctx = vm.createContext({
+  URLSearchParams,
+  location: { hash: "#overview" },
+  document: { querySelector: () => ({ value: "" }) },
+  console,
+});
+for (const name of ["analytics", "insights", "visuals"])
+  vm.runInContext(fs.readFileSync("dist/assets/" + name + ".js", "utf8"), ctx);
+const app = fs.readFileSync("dist/assets/app.js", "utf8");
+vm.runInContext(app.slice(0, app.search(/\(async\s*\(\)\s*=>/)), ctx);
+Object.assign(ctx, {
+  catalogue: meta,
+  records,
+  qualityData: JSON.parse(fs.readFileSync("dist/data/quality.json", "utf8")),
+  validationData: JSON.parse(
+    fs.readFileSync("dist/data/validation.json", "utf8"),
+  ),
+});
+vm.runInContext(
+  "meta=catalogue;quality=qualityData;validation=validationData;rows=records.filter(r=>r.purchase_month>='2017-01'&&r.purchase_month<='2018-06');filtered=rows",
+  ctx,
+);
+for (const name of [
+  "overviewView",
+  "delayView",
+  "sellerView",
+  "geographyView",
+  "productView",
+  "experienceView",
+  "queueView",
+  "validationView",
+  "qualityView",
+  "orderView",
+]) {
+  const html = vm.runInContext("drilldowns=[];" + name + "()", ctx);
+  assert.equal(typeof html, "string");
+  assert(!/NaN|Infinity|width:-/.test(html), name + " invalid chart values");
+  assert(
+    html.includes("<figure") ||
+      name === "orderView" ||
+      (name === "queueView" && html.includes("priority-card")),
+    name + " has no chart",
+  );
+  const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map((x) => x[1]);
+  assert.equal(new Set(ids).size, ids.length, name + " duplicate element IDs");
+  if (name === "orderView") {
+    assert(!html.includes("<table"));
+    assert(html.includes("Source identifiers"));
+    assert.equal((html.match(/class="evidence-card"/g) || []).length, 12);
+  }
+}
+let entries = vm.runInContext("segmentEntries('geography')", ctx);
+assert(
+  entries.every(
+    (x) => x.action.label === "See destination orders" && !x.action.spec.seller,
+  ),
+);
+const aliases = vm.runInContext("meta.sellers.map(sellerName)", ctx);
+assert.equal(new Set(aliases).size, meta.sellers.length);
+let emptyChart = vm.runInContext(
+  "chartRows('Zero',[{label:'A',value:0}],{})",
+  ctx,
+);
+assert(emptyChart.includes("width:0%"));
+vm.runInContext("rows=[];filtered=[]", ctx);
+for (const name of [
+  "overviewView",
+  "delayView",
+  "sellerView",
+  "geographyView",
+  "productView",
+  "experienceView",
+  "queueView",
+  "qualityView",
+  "orderView",
+]) {
+  const html = vm.runInContext("drilldowns=[];" + name + "()", ctx);
+  assert(!/NaN|Infinity|width:-/.test(html), name + " empty-data failure");
+}
+console.log(
+  "PASS: All chart-led routes render, no invalid/negative chart widths or duplicate IDs, order cards hide IDs, seller aliases are unique, geographic actions are correctly scoped, and empty/zero data stays readable.",
+);

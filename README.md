@@ -25,15 +25,17 @@ See [findings](docs/findings.md), [quality audit](docs/data_quality_report.md) a
 
 ## Investigation workflow
 
-1. **Summary:** main delivery signals, severity and review-timing qualification, with links to supporting evidence.
+1. **Summary:** main takeaways, a monthly line chart and a labelled lateness breakdown, with links to supporting evidence.
 2. **Delay stages, Sellers and Geography:** separate operational comparisons with eligibility, uncertainty and same-destination peers.
 3. **Products & freight and Customer experience:** category evidence, complete recorded weights, freight charges, scores and review timing.
-4. **Queue and Order evidence:** observed late volume, late/severe/excluded outcome filters, source timelines and CSV exports.
+4. **Queue and Order evidence:** readable priority/order cards, late/severe/excluded outcome filters, source timelines and CSV exports.
 5. **Data quality and Validation:** source limitations separately from the fixed later-period evaluation.
 
-Apply month, destination, seller, category and minimum-volume filters. Direct route links retain applied filters across navigation and reload; order links preserve search/outcome. Seller filtering retains external destination/period/category peers. State pairs are geographic segments, not carrier routes. Fixed validation remains independent of interactive filters.
+Open **Filter this analysis** to change months, destination, seller, category or minimum volume. Direct route links retain applied filters across navigation and reload; order links preserve search/outcome. Seller filtering retains external destination/period/category peers. State pairs are geographic segments, not carrier routes. Fixed validation remains independent of interactive filters.
 
 A key refinement: **4,165 / 5,793** selected reviews on late orders predate delivery. On/after-delivery answers give a **20.2% versus 9.4%** low-score comparison, versus **64.2% versus 9.5%** across all selected reviews. These describe different reviewed populations; neither is causal. See [additional data review](docs/data_opportunities.md).
+
+Charts now lead the focused pages: elapsed-day stage comparisons, destination/category late-order counts, review-timing comparisons and fixed validation coverage. Values, units and denominators remain visible. Exact tables and source IDs are available in expandable evidence rather than dominating the page. Seller 0001-style labels are display aliases for this dataset, not actual business names; exports retain both labels and source identifiers.
 
 ## Architecture and reproducibility
 

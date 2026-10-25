@@ -33,3 +33,5 @@
 - Put the main evidence-backed insights first, with focused routes for deeper information. Keep denominators, context and drill-through paths visible.
 - Evaluate additional available data for operational usefulness, provenance, joinability and coverage; add it only when it improves the investigation.
 - Keep the app local until the user explicitly requests hosting again.
+
+- Prefer chart-led explanations and plain-language summaries. Keep large tables and opaque source IDs available on demand rather than leading the reading experience.

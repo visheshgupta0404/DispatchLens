@@ -26,41 +26,44 @@
         </div>
         <a href="#quality">How the evidence works ↗</a>
       </div>
-      <section class="filters" aria-label="Analysis filters">
-        <label
-          >First purchase month<input
-            id="start"
-            type="month"
-            value="2017-01" /></label
-        ><label
-          >Last purchase month<input
-            id="end"
-            type="month"
-            value="2018-06" /></label
-        ><label
-          >Customer state (delivery destination)<select id="state">
-            <option value="">All states</option>
-          </select></label
-        ><label
-          >Seller ID<input
-            id="seller"
-            list="sellers"
-            placeholder="All sellers" /><datalist
-            id="sellers"
-          ></datalist></label
-        ><label
-          >Product category<select id="category">
-            <option value="">All categories</option>
-          </select></label
-        ><label
-          >Minimum segment orders<input
-            id="minimum"
-            type="number"
-            min="1"
-            value="50" /></label
-        ><button id="apply">Apply filters</button
-        ><button id="reset" class="secondary">Reset</button>
-      </section>
+      <details class="filter-disclosure">
+        <summary>
+          Filter this analysis
+          <span>Dates, destination, products and seller</span>
+        </summary>
+        <section class="filters" aria-label="Analysis filters">
+          <label
+            >First purchase month<input
+              id="start"
+              type="month"
+              value="2017-01" /></label
+          ><label
+            >Last purchase month<input
+              id="end"
+              type="month"
+              value="2018-06" /></label
+          ><label
+            >Customer state (delivery destination)<select id="state">
+              <option value="">All states</option>
+            </select></label
+          ><label
+            >Seller reference<select id="seller">
+              <option value="">All sellers</option>
+            </select></label
+          ><label
+            >Product category<select id="category">
+              <option value="">All categories</option>
+            </select></label
+          ><label
+            >Minimum segment orders<input
+              id="minimum"
+              type="number"
+              min="1"
+              value="50" /></label
+          ><button id="apply">Apply filters</button
+          ><button id="reset" class="secondary">Reset</button>
+        </section>
+      </details>
       <p id="status" role="status">Loading data catalogue…</p>
       <nav aria-label="Workspace">
         <a href="#overview" data-route="overview">Summary</a
@@ -91,6 +94,7 @@
     </main>
     <script src="assets/analytics.js"></script>
     <script src="assets/insights.js"></script>
+    <script src="assets/visuals.js"></script>
     <script src="assets/app.js"></script>
   </body>
 </html>
