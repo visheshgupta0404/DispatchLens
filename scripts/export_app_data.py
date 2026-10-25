@@ -89,6 +89,12 @@ def temporal(db):
             }
             for k in keys
         ]
+        for record in details:
+            record["earlier_rate"] = record["earlier_late"] / record["earlier_n"]
+            record["later_rate"] = (
+                record["later_late"] / record["later_n"] if record["later_n"] else None
+            )
+            record["later_interval"] = wilson(record["later_late"], record["later_n"])
         return {
             "segments": details,
             "supported_later": sum(x["later_n"] >= 50 for x in details),

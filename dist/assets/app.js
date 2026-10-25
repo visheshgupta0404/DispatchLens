@@ -257,6 +257,7 @@ function orderView() {
   return panel(
     "Order evidence",
     `<div class="row"><label>Search order ID<input id="search" value="${esc(search)}" placeholder="Full or partial order ID"></label><button id="searchOrders">Search orders</button><button id="exportOrders">Export matching orders CSV</button></div><p>${fmt(list.length)} matching orders · Page ${total ? page + 1 : 0} of ${total}</p>` +
+      (list.length ? "" : '<p class="empty">No orders match this search and filter combination. Clear the order ID or broaden the purchase months, state or seller filters.</p>') +
       table(
         [
           "Order / purchase",
@@ -360,7 +361,7 @@ function qualityView() {
             ["Earlier order volume", b],
           ].map(
             ([label, r]) =>
-              `<tr><td>${label}</td><td>${r.supported_later} / 10</td><td>${pct(r.later_late_share)}</td><td>${fmt(r.later_late_covered)} / ${fmt(r.later_eligible)}</td><td>${pct(r.later_interval[0])}–${pct(r.later_interval[1])}</td></tr>`,
+              `<tr><td>${label}</td><td>${r.supported_later} / 10</td><td>${pct(r.later_late_share)}</td><td>${fmt(r.later_late_covered)} / ${fmt(r.later_eligible)} (${pct(r.later_eligible ? r.later_late_covered/r.later_eligible : null)})</td><td>${pct(r.later_interval[0])}–${pct(r.later_interval[1])}</td></tr>`,
           ),
         ) +
         `<p>Selection overlap: ${v.selection_overlap}/10. Earlier orders unresolved or not delivered by cutoff: ${fmt(v.earlier_unresolved_or_not_delivered_by_cutoff)}. Reviews do not influence selection. Current-status data cannot reconstruct all historical status transitions. Intervals are descriptive and do not adjust for seller dependence or selection.</p><h3>Maturity-buffer sensitivity</h3>` +
@@ -378,10 +379,10 @@ function qualityView() {
         ) +
         "<p>The nominal observation boundary is 1 September 2018; the source extraction timestamp is undocumented. Buffers omit complete closing purchase months. Persistence is not evidence that an intervention would work.</p><details><summary>Individual frozen seller results</summary>" +
         table(
-          ["Seller", "Earlier late / n", "Later late / n"],
+          ["Seller", "Earlier late / n", "Later late / n", "Later late rate · 95% Wilson"],
           p.segments.map(
             (x) =>
-              `<tr><td><code>${x.seller_id}</code></td><td>${x.earlier_late} / ${x.earlier_n}</td><td>${x.later_late} / ${x.later_n}</td></tr>`,
+              `<tr><td><code>${x.seller_id}</code></td><td>${x.earlier_late} / ${x.earlier_n}</td><td>${x.later_late} / ${x.later_n}</td><td>${pct(x.later_rate)} · ${pct(x.later_interval[0])}–${pct(x.later_interval[1])}</td></tr>`,
           ),
         ) +
         "</details>",

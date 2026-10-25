@@ -1,7 +1,8 @@
 # Data handling
 
-- `raw/`: immutable source downloads, excluded from Git.
-- `processed/`: generated local database and intermediate files, excluded from Git.
-- Record source URLs, acquisition date, license and SHA-256 hashes when files are acquired.
-- Do not commit source data or deploy derived records until redistribution conditions are checked.
-- No dataset has been downloaded yet.
+- `raw/`: official Olist version-2 archive and immutable extracted CSVs, excluded from Git.
+- `processed/`: generated SQLite database and local intermediate files, excluded from Git.
+- Provenance, retrieval date, license, sizes and SHA-256 checksums: `docs/source_manifest.json`.
+- Seven source tables are analysed; payments and geolocation remain outside the model.
+- Rebuild verifies source checksums before ingestion. Raw inputs are never committed or deployed.
+- Adapted monthly order facts are in `dist/data/` under the source CC BY-NC-SA 4.0 license, with attribution and change notice in `dist/data/LICENSE.md`.

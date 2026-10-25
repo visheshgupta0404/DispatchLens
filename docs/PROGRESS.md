@@ -18,3 +18,7 @@
 Default January 2017–June 2018 analysis: 83,696 eligible completed orders, 5,930 late (7.09%), median lateness seven calendar days. Findings are descriptive associations. Fixed seller-level priorities covered 12.6% of later single-seller late orders versus 9.7% for prior-volume selection; all ten priorities met later n>=50 support.
 
 Repository visibility was verified private through GitHub. First acquisition/model milestone pushed to codex/olist-implementation. No raw CSVs or local database are tracked. Hosting status will be recorded only after an actual successful deployment and browser check.
+
+## Hosting access required
+
+Vercel's connected account lists existing projects but rejected project creation under team_LnSUmoPsabCfOnOVqJM8jwhs with HTTP 403: missing target-team authorization. A team-consent link was supplied to the user. Two local CLI fallback attempts failed during npm setup with a cache-lock error before authentication could be checked. No deployment URL or hosted verification is claimed. The local app remains usable and all completed milestones are on private main.

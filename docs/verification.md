@@ -30,3 +30,7 @@ Screenshots: screenshots/overview.jpg, screenshots/order-evidence.jpg, screensho
 ## Practical limits
 
 Browser checks are recorded manual agent interactions, not a committed automated browser runner. Screen-reader and device-lab testing were not performed. The 28.8 MB derived JSON distribution is month-chunked but broad date selections still load most of it. Wilson intervals do not adjust for selection or within-seller dependence. Hosted verification is recorded separately after deployment.
+
+## Deployment attempt
+
+Private repository main contains the verified implementation. Vercel project creation returned 403 because the connection lacks a grant for the target team. Local CLI fallback could not initialise (npm lock error). User action is needed through the supplied Vercel consent link. No project or public deployment was created by the failed request; hosted verification remains pending.
