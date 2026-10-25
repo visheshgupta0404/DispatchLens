@@ -15,3 +15,13 @@ Delivery timestamps are order-level. Aggregate items before joining them to orde
 ## 2026-10-25: Private source repository
 
 The user requested a private GitHub repository named DispatchLens with ongoing updates. Push verified milestones and keep documentation aligned with actual implementation. Publishing source or changing repository visibility requires explicit user instruction.
+
+## 2026-10-25: Official acquisition and timestamp exceptions
+
+Kaggle's official version-2 archive was accessible without authentication. CC BY-NC-SA 4.0 requires attribution, noncommercial use and ShareAlike for adapted data. Derived app records carry that license; the private repository remains private. Raw payments and coordinates are not used. UTF-8 BOM handling is necessary for the translation header.
+
+Handoff-before-approval exceptions invalidate pre-handoff duration without invalidating usable delivery-date comparisons. Item amounts are converted to integer cents before aggregation. Exact review ordering ties use score/title/message as deterministic fallback after the planned timestamp/ID keys.
+
+## 2026-10-25: Fixed retrospective validation policy
+
+Use January–December 2017 exploration, freeze at 1 February 2018, and validate February–June 2018. January 2018 is a maturation gap. Top ten single-seller sellers with at least 50 eligible visible outcomes are ranked by late count, seller ID tie break. Compare with prior-volume top ten. No reviews influence selection. Treat 1 September 2018 as a nominal observation boundary rather than claiming a documented snapshot date; publish 30/60/90-day buffer sensitivity.
