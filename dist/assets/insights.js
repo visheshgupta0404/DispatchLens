@@ -61,6 +61,39 @@ const routeInfo = {
       "Review the fixed historical holdout, volume baseline and maturity-buffer sensitivity.",
   },
 };
+// IBGE federation units: https://educa.ibge.gov.br/jovens/conheca-o-brasil/territorio/19637-divisao-territorial.html
+// Codes remain source keys; visible geographic labels use full names.
+const stateNames = Object.freeze({
+  AC: "Acre",
+  AL: "Alagoas",
+  AP: "Amapá",
+  AM: "Amazonas",
+  BA: "Bahia",
+  CE: "Ceará",
+  DF: "Distrito Federal",
+  ES: "Espírito Santo",
+  GO: "Goiás",
+  MA: "Maranhão",
+  MT: "Mato Grosso",
+  MS: "Mato Grosso do Sul",
+  MG: "Minas Gerais",
+  PA: "Pará",
+  PB: "Paraíba",
+  PR: "Paraná",
+  PE: "Pernambuco",
+  PI: "Piauí",
+  RJ: "Rio de Janeiro",
+  RN: "Rio Grande do Norte",
+  RS: "Rio Grande do Sul",
+  RO: "Rondônia",
+  RR: "Roraima",
+  SC: "Santa Catarina",
+  SP: "São Paulo",
+  SE: "Sergipe",
+  TO: "Tocantins",
+});
+const stateName = (code) => stateNames[code] || String(code ?? "Unknown");
+const segmentLabel = (id) => String(id).split(" → ").map(stateName).join(" → ");
 const pretty = (value) => String(value ?? "Unknown").replaceAll("_", " ");
 const money = (n) =>
   n == null
@@ -252,7 +285,7 @@ function overviewView() {
     panel(
       "Where to focus next",
       (e.destination
-        ? `<p><strong>${esc(e.destination.id)}</strong> contributes ${fmt(e.destination.s.k)} late orders (${pct(Analytics.ratio(e.destination.s.k, s.k))} of filtered late orders), from ${fmt(e.destination.s.n)} eligible completed orders.</p>` +
+        ? `<p><strong>${esc(stateName(e.destination.id))}</strong> contributes ${fmt(e.destination.s.k)} late orders (${pct(Analytics.ratio(e.destination.s.k, s.k))} of filtered late orders), from ${fmt(e.destination.s.n)} eligible completed orders.</p>` +
           drill("Explore this destination", {
             route: "geography",
             state: e.destination.id,
@@ -387,7 +420,7 @@ function sellerView() {
         ? insight(
             "Largest observed late count",
             fmt(top.s.k) + " late orders",
-            `Seller ${esc(top.rs[0].seller_id)} → ${esc(top.rs[0].customer_state)}. ${fmt(top.s.n)} eligible orders, ${pct(top.s.rate)} late; peer late rate ${pct(top.p.rate)} from ${fmt(top.p.n)} orders.`,
+            `Seller ${esc(top.rs[0].seller_id)} → ${esc(stateName(top.rs[0].customer_state))}. ${fmt(top.s.n)} eligible orders, ${pct(top.s.rate)} late; peer late rate ${pct(top.p.rate)} from ${fmt(top.p.n)} orders.`,
             drill("Inspect these late orders", {
               route: "orders",
               seller: top.rs[0].seller_id,
@@ -422,7 +455,7 @@ function geographyView() {
       top
         ? insight(
             "Largest destination late volume",
-            esc(top.id) + " · " + fmt(top.s.k) + " late",
+            esc(stateName(top.id)) + " · " + fmt(top.s.k) + " late",
             `${fmt(top.s.k)} / ${fmt(top.s.n)} eligible completed orders (${pct(top.s.rate)}). High volume does not establish an unusually high underlying rate.`,
             drill("Inspect destination evidence", {
               route: "orders",
@@ -450,7 +483,7 @@ function geographyView() {
         ],
         destinations.map((x) => {
           const ci = wilson(x.s.k, x.s.n);
-          return `<tr><td>${esc(x.id)}</td><td>${fmt(x.s.k)} / ${fmt(x.s.n)}</td><td>${pct(x.s.rate)} · ${pct(ci[0])}–${pct(ci[1])}</td><td>${fmt(
+          return `<tr><td>${esc(stateName(x.id))}</td><td>${fmt(x.s.k)} / ${fmt(x.s.n)}</td><td>${pct(x.s.rate)} · ${pct(ci[0])}–${pct(ci[1])}</td><td>${fmt(
             q(
               x.rs.filter((r) => r.eligible).map((r) => r.promised_days),
               0.5,

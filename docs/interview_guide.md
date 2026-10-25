@@ -34,3 +34,12 @@ Use the project walkthrough live and inspect sql/03_order_facts.sql when discuss
 
 
 **What improved during refinement?** Main findings now lead into focused routes. Freight/product/timestamp fields are used more fully, blank categories are normalised and tests cover the wiring as well as formulas: late-only evidence, category peers, direct links, stale responses and retries. Additional data is evaluated for operational usefulness rather than volume alone.
+
+
+## Why use Brazilian data for an Indian internship portfolio?
+
+I chose Olist because it supports the operational question I wanted to investigate: delivery delays. It includes purchase, promised delivery, actual delivery and handoff timestamps, alongside items, sellers and reviews. That lets me demonstrate SQL joins, metric eligibility, data-quality checks and later-period validation using real records.
+
+The investigation workflow is relevant to Indian e-commerce, but the Brazilian delay rates, geography and customer patterns are not findings about India. For an Indian company, I would apply the workflow to its own data and validate local definitions and results.
+
+Do not claim that suitable Indian datasets do not exist or that an exhaustive comparison was performed. Dataset selection here is justified by verified fitness for the analytical question, not a claim that Olist is universally better.

@@ -38,3 +38,7 @@ The user selected “Keep the app local for now” after the Vercel access reque
 - Important interpretation: 4,165/5,793 selected reviews on late orders predate delivery. Show unrestricted and timing-restricted comparisons together; neither is causal.
 
 Hosting remains deliberately deferred. The private repository receives verified milestones; no raw source CSVs or local database are tracked.
+
+## Readable geographic labels
+
+Replaced state-code display with full Brazilian state names in filters, summaries, segment tables and order evidence. The filter label is Customer state (delivery destination). Internal state keys and metric definitions stay unchanged; CSV evidence includes readable name columns alongside source keys. Added mapping coverage checks and a defensible dataset-choice answer to the interview guide.

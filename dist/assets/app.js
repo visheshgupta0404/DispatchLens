@@ -99,7 +99,7 @@ function segmentTable(list, actions = false) {
       .slice(0, 100)
       .map(
         (x, i) =>
-          `<tr><td><code>${esc(x.id)}</code></td><td>${fmt(x.s.k)} / ${fmt(x.s.n)}</td><td>${pct(x.s.rate)}<br>${pct(x.ci[0])}–${pct(x.ci[1])}</td><td>${fmt(x.p.k)} / ${fmt(x.p.n)}</td><td>${x.diff == null ? "—" : (100 * x.diff).toFixed(1) + " pp"}</td><td>${x.s.n < 50 ? "Small focal sample · " : ""}${x.p.n < 50 ? "Weak peer support" : "Same-destination peers"}${actions ? `<br><button data-segment="${i}">Inspect orders</button>` : ""}</td></tr>`,
+          `<tr><td><code>${esc(segmentLabel(x.id))}</code></td><td>${fmt(x.s.k)} / ${fmt(x.s.n)}</td><td>${pct(x.s.rate)}<br>${pct(x.ci[0])}–${pct(x.ci[1])}</td><td>${fmt(x.p.k)} / ${fmt(x.p.n)}</td><td>${x.diff == null ? "—" : (100 * x.diff).toFixed(1) + " pp"}</td><td>${x.s.n < 50 ? "Small focal sample · " : ""}${x.p.n < 50 ? "Weak peer support" : "Same-destination peers"}${actions ? `<br><button data-segment="${i}">Inspect orders</button>` : ""}</td></tr>`,
       ),
   );
 }
@@ -128,7 +128,7 @@ function queueView() {
               late.map((r) => r.post_days),
               0.5,
             );
-          return `<p><strong>${esc(x.id)}</strong>: median pre-handoff ${fmt(pre)} days, post-handoff ${fmt(post)} days among ${fmt(late.length)} late orders (pre n=${fmt(late.filter((r) => r.pre_days != null).length)}, post n=${fmt(late.filter((r) => r.post_days != null).length)}), with independent eligibility. Review processing/handoff practices and transport timing/promises alongside the order evidence. ${x.p.n < 50 ? "Collect more peer evidence before drawing comparisons." : ""}</p>`;
+          return `<p><strong>${esc(segmentLabel(x.id))}</strong>: median pre-handoff ${fmt(pre)} days, post-handoff ${fmt(post)} days among ${fmt(late.length)} late orders (pre n=${fmt(late.filter((r) => r.pre_days != null).length)}, post n=${fmt(late.filter((r) => r.post_days != null).length)}), with independent eligibility. Review processing/handoff practices and transport timing/promises alongside the order evidence. ${x.p.n < 50 ? "Collect more peer evidence before drawing comparisons." : ""}</p>`;
         })
         .join("") +
         '<p class="note">These are investigation proposals. Ranking does not prove excess risk, fault, avoidable delays or financial benefit.</p>',
@@ -162,7 +162,7 @@ function orderView() {
           .slice(page * 25, page * 25 + 25)
           .map(
             (x) =>
-              `<tr><td><code>${esc(x.order_id)}</code><br>${esc(x.order_purchase_timestamp)}</td><td>${esc(x.customer_state)}<br><code>${esc(x.seller_id || "Unknown / multiple sellers")}</code></td><td>${x.eligible ? `<span class="${x.late ? "late" : ""}">${x.late ? "Late " + x.days_late + " days" : "On time"}</span>` : esc(x.eligibility_reason)}</td><td>${x.seller_count} seller(s) · ${x.item_count} item(s)<br><button data-order="${x.order_id}">View timeline</button></td></tr>`,
+              `<tr><td><code>${esc(x.order_id)}</code><br>${esc(x.order_purchase_timestamp)}</td><td>${esc(stateName(x.customer_state))}<br><code>${esc(x.seller_id || "Unknown / multiple sellers")}</code></td><td>${x.eligible ? `<span class="${x.late ? "late" : ""}">${x.late ? "Late " + x.days_late + " days" : "On time"}</span>` : esc(x.eligibility_reason)}</td><td>${x.seller_count} seller(s) · ${x.item_count} item(s)<br><button data-order="${x.order_id}">View timeline</button></td></tr>`,
           ),
       ) +
       `<div class="row"><button id="prev" ${page === 0 ? "disabled" : ""}>Previous</button><button id="next" ${page + 1 >= total ? "disabled" : ""}>Next</button></div><div id="timeline" aria-live="polite" tabindex="-1"></div>`,
@@ -369,13 +369,21 @@ function render() {
     render();
   });
   $("#exportOrders")?.addEventListener("click", () =>
-    csv("dispatchlens-orders.csv", matching()),
+    csv(
+      "dispatchlens-orders.csv",
+      matching().map((r) => ({
+        ...r,
+        customer_state_name: stateName(r.customer_state),
+        seller_state_name: stateName(r.seller_state),
+      })),
+    ),
   );
   $("#exportQueue")?.addEventListener("click", () =>
     csv(
       "dispatchlens-queue.csv",
       queue.map((x) => ({
         segment: x.id,
+        segment_name: segmentLabel(x.id),
         late_orders: x.s.k,
         eligible: x.s.n,
         late_rate: x.s.rate,
@@ -515,7 +523,7 @@ async function apply(options = {}) {
     if (options.updateURL !== false)
       writeRoute(options.route || readRoute().route);
     $("#status").textContent =
-      `${fmt(filtered.length)} orders · Purchase cohorts ${applied.start} through ${applied.end} · ${applied.category ? pretty(applied.category) : "All categories"}${applied.state ? " · Destination " + applied.state : ""}${applied.seller ? " · Single seller" : ""}`;
+      `${fmt(filtered.length)} orders · Purchase cohorts ${applied.start} through ${applied.end} · ${applied.category ? pretty(applied.category) : "All categories"}${applied.state ? " · Customer state: " + stateName(applied.state) : ""}${applied.seller ? " · Single seller" : ""}`;
     render();
   } catch (error) {
     if (token === generation) {
@@ -538,7 +546,14 @@ async function apply(options = {}) {
       throw Error("Rebuild required: incompatible data catalogue.");
     $("#state").innerHTML =
       '<option value="">All states</option>' +
-      meta.states.map((state) => `<option>${esc(state)}</option>`).join("");
+      meta.states
+        .slice()
+        .sort((a, b) => stateName(a).localeCompare(stateName(b)))
+        .map(
+          (state) =>
+            `<option value="${esc(state)}">${esc(stateName(state))}</option>`,
+        )
+        .join("");
     $("#category").innerHTML =
       '<option value="">All categories</option>' +
       meta.categories

@@ -53,3 +53,7 @@ Verified in the browser:
 - No captured browser JavaScript errors in the final checked flow. Updated screenshots include summary, order evidence, mobile and customer experience.
 
 Derived JSON now totals approximately 32.0 MB. Month chunks bound individual requests; broad periods still load most of the distribution. Browser checks are recorded interactions rather than a committed browser automation runner. They do not establish exhaustive device, accessibility or defect coverage. No hosted deployment was attempted during refinement.
+
+## Full geographic names
+
+The state selector, summary, geography/segment tables and order evidence now use full names. Coverage checks verify every customer state code has a mapped name and that seller identifiers remain unchanged in segment labels. Browser verification selected São Paulo using source key SP: 35,591 filtered orders, with 1,432/34,523 eligible late, and full origin/destination names displayed. CSV evidence retains source codes and adds readable name columns. Both JavaScript analytical-parity and routing suites passed. Name reference: IBGE territorial-division documentation, linked in insights.js.

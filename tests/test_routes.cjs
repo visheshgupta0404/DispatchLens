@@ -63,6 +63,21 @@ assert.throws(() =>
 assert.throws(() =>
   run(`validateFilters({...defaultFilters(),category:'invented'})`),
 );
+assert.equal(run("stateName('SP')"), "São Paulo");
+assert.equal(run("stateName('RJ')"), "Rio de Janeiro");
+assert.equal(run("segmentLabel('SP → RJ')"), "São Paulo → Rio de Janeiro");
+assert.equal(run("segmentLabel('seller123 → SP')"), "seller123 → São Paulo");
+assert.equal(run("stateName('Unknown')"), "Unknown");
+const sourceStates = JSON.parse(
+  fs.readFileSync("dist/data/metadata.json", "utf8"),
+).states;
+for (const state of sourceStates) {
+  assert.notEqual(
+    run(`stateName(${JSON.stringify(state)})`),
+    state,
+    "Full label missing for " + state,
+  );
+}
 (async () => {
   let first = run(
     `apply({filters:{...defaultFilters(),start:'2017-01',end:'2017-01',state:'SP'},updateURL:false})`,
