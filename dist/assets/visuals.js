@@ -51,7 +51,7 @@ function chartRows(
     max = maximum ?? Math.max(0, ...valid.map((e) => e.value));
   if (!valid.length)
     return empty("No usable data for this chart under the current filters.");
-  return `<figure class="data-chart" aria-label="${esc(title)}"><figcaption>${esc(title)}</figcaption><p class="chart-scale">Common scale: 0–${esc(format(max))} ${esc(unit)}. Values and sample sizes are written beside every bar.</p><div class="chart-axis"><span>0</span><span>${esc(format(max))}</span></div>${entries
+  return `<figure class="data-chart" aria-label="${esc(title)}"><figcaption>${esc(title)}</figcaption><p class="chart-scale">Common scale: 0–${esc(format(max))}${unit ? " " + esc(unit) : ""}. Values and sample sizes are written beside every bar.</p><div class="chart-axis"><span>0</span><span>${esc(format(max))}</span></div>${entries
     .map((e) => {
       const has = e.value != null && Number.isFinite(e.value) && e.value >= 0,
         width = has && max > 0 ? Math.min(100, (100 * e.value) / max) : 0;
@@ -382,7 +382,7 @@ function qualityView() {
   const reasons = [
     ...Analytics.group(filtered, (r) => r.eligibility_reason),
   ].map(([label, rs]) => ({
-    label,
+    label: pretty(label),
     value: rs.length,
     note: `${fmt(rs.length)} of ${fmt(filtered.length)} filtered orders`,
   }));
@@ -409,7 +409,7 @@ function overviewView() {
       insight(
         "Orders that missed the promise",
         pct(s.rate),
-        `${fmt(s.k)} late out of ${fmt(s.n)} eligible completed orders. ${pct(Analytics.ratio(s.severe, s.k))} of late orders were more than a week late.`,
+        `${fmt(s.k)} late out of ${fmt(s.n)} eligible completed orders. Median lateness: ${fmt(s.median)} days. ${pct(Analytics.ratio(s.severe, s.k))} of late orders were more than a week late.`,
         drill("See late orders", { route: "orders", outcome: "late" }),
       ) +
         (e.peak

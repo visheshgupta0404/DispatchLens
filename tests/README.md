@@ -5,3 +5,5 @@ Run the full suite with python scripts/rebuild.py. Python validation runs 20 bou
 Individual commands: python scripts/validate.py; node tests/test_js_parity.cjs; node tests/test_routes.cjs. Browser evidence: docs/verification.md.
 
 The presentation layer adds node tests/test_visuals.cjs, included in the rebuild command. It renders all primary views, checks empty/zero states, unique IDs and seller labels, invalid chart widths, honest geographic action scope and expandable identifiers. Browser checks provide layout/interaction evidence beyond these rendering checks.
+
+The release route suite also checks push/replace history semantics and that drill-through requests a new history entry and page focus. Final browser observations, including all-route mobile/desktop checks and downloaded CSV reconciliation, are recorded in docs/browser_release_checks.json and docs/verification.md. These records are not a committed automated browser runner.

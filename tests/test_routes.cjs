@@ -19,6 +19,7 @@ for (const id of [
     disabled: false,
     setAttribute() {},
   };
+let historyWrites = [];
 let requests = [],
   location = { hash: "" };
 const ctx = vm.createContext({
@@ -26,6 +27,11 @@ const ctx = vm.createContext({
   location,
   history: {
     replaceState(_, __, hash) {
+      historyWrites.push("replace");
+      location.hash = hash;
+    },
+    pushState(_, __, hash) {
+      historyWrites.push("push");
       location.hash = hash;
     },
   },
@@ -95,6 +101,21 @@ for (const state of sourceStates) {
   assert(controls["#status"].textContent.includes("Jan 2017"));
   assert.equal(read("filtered")[0].order_id, "a");
   assert.equal(read("filtered").length, 1);
+  let capturedDrill;
+  const realApply = run("apply");
+  ctx.captureDrill = (options) => { capturedDrill = options; };
+  run("apply=captureDrill;applyDrill({route:'orders',state:'RJ',outcome:'late'});");
+  assert.equal(capturedDrill.pushHistory, true);
+  assert.equal(capturedDrill.focusPage, true);
+  assert.equal(capturedDrill.filters.state, "RJ");
+  assert.equal(run("outcome"), "late");
+  ctx.realApply = realApply;
+  run("apply=realApply");
+  historyWrites = [];
+  run("writeRoute('orders',true)");
+  assert.deepEqual(historyWrites, ["push"]);
+  run("writeRoute('orders')");
+  assert.deepEqual(historyWrites, ["push", "replace"]);
   run("cache.clear()");
   requests = [];
   const a = run(
@@ -139,7 +160,7 @@ for (const state of sourceStates) {
   });
   await retry;
   console.log(
-    "PASS: Deep-link round trip, invalid filters, immutable in-flight filters, stale response protection, request deduplication and schema-error retry.",
+    "PASS: Deep-link round trip, push/replace history semantics, invalid filters, immutable in-flight filters, stale response protection, request deduplication and schema-error retry.",
   );
 })().catch((error) => {
   console.error(error);

@@ -177,8 +177,8 @@ function routeURL(route, filters = applied, extra = {}) {
   }
   return "#" + route + "?" + p.toString();
 }
-function writeRoute(route) {
-  history.replaceState(null, "", routeURL(route));
+function writeRoute(route, push = false) {
+  history[push ? "pushState" : "replaceState"](null, "", routeURL(route));
 }
 function applyDrill(spec) {
   const next = { ...applied };
@@ -186,7 +186,7 @@ function applyDrill(spec) {
     if (key in spec) next[key] = spec[key];
   search = spec.q || "";
   outcome = spec.outcome || "all";
-  apply({ filters: next, route: spec.route || "orders" });
+  return apply({ filters: next, route: spec.route || "orders", pushHistory: true, focusPage: true });
 }
 function drill(label, spec) {
   const index = drilldowns.push(spec) - 1;

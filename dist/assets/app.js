@@ -488,6 +488,11 @@ function render() {
       }),
   );
 }
+function focusPage() {
+  document.querySelector("#navigation-toggle")?.setAttribute("aria-expanded", "false");
+  document.querySelector("h1")?.focus({ preventScroll: true });
+  window.scrollTo({ top: 0, behavior: "instant" });
+}
 async function loadMonth(month) {
   if (!cache.has(month)) {
     const task = fetchJSON(month + ".json")
@@ -532,10 +537,11 @@ async function apply(options = {}) {
     syncControls(applied);
     loading = false;
     if (options.updateURL !== false)
-      writeRoute(options.route || readRoute().route);
+      writeRoute(options.route || readRoute().route, options.pushHistory);
     $("#status").textContent =
       `${fmt(filtered.length)} orders · Purchase cohorts ${readableMonth(applied.start)} through ${readableMonth(applied.end)} · ${applied.category ? pretty(applied.category) : "All categories"}${applied.state ? " · Customer state: " + stateName(applied.state) : ""}${applied.seller ? " · " + sellerName(applied.seller) : ""}`;
     render();
+    if (options.focusPage) focusPage();
   } catch (error) {
     if (token === generation) {
       loading = false;
@@ -549,6 +555,13 @@ async function apply(options = {}) {
   }
 }
 (async () => {
+  const menu = document.querySelector("#navigation-toggle");
+  menu.onclick = () => menu.setAttribute("aria-expanded", String(menu.getAttribute("aria-expanded") !== "true"));
+  document.querySelector(".skip-link").onclick = (event) => {
+    event.preventDefault();
+    document.querySelector("main").focus();
+    document.querySelector("main").scrollIntoView();
+  };
   try {
     [meta, quality, validation] = await Promise.all(
       ["metadata.json", "quality.json", "validation.json"].map(fetchJSON),
@@ -598,7 +611,7 @@ async function apply(options = {}) {
       search = location.search;
       outcome = location.outcome;
       syncControls(location.filters);
-      await apply({ filters: location.filters, updateURL: false });
+      await apply({ filters: location.filters, updateURL: false, focusPage: true });
     });
     const initial = readRoute();
     search = initial.search;
