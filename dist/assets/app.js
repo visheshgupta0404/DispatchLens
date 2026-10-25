@@ -26,43 +26,24 @@ let meta,
   page = 0,
   search = "",
   queue = [],
-  generation = 0;
+  generation = 0,
+  loading = false,
+  outcome = "all",
+  drilldowns = [],
+  applied = {
+    start: "2017-01",
+    end: "2018-06",
+    state: "",
+    seller: "",
+    category: "",
+    minimum: 50,
+  };
 const fetchJSON = async (p) => {
   const r = await fetch("data/" + p);
   if (!r.ok) throw Error("Could not load " + p);
   return r.json();
 };
-function q(v, p) {
-  v = v.filter((x) => x != null).sort((a, b) => a - b);
-  if (!v.length) return null;
-  let i = (v.length - 1) * p,
-    l = Math.floor(i);
-  return v[l] + (v[Math.min(l + 1, v.length - 1)] - v[l]) * (i - l);
-}
-function wilson(k, n) {
-  if (!n) return [null, null];
-  const z = 1.95996398454,
-    p = k / n,
-    d = 1 + (z * z) / n,
-    m = (p + (z * z) / (2 * n)) / d,
-    h = (z * Math.sqrt((p * (1 - p)) / n + (z * z) / (4 * n * n))) / d;
-  return [m - h, m + h];
-}
-function stats(rs) {
-  const e = rs.filter((x) => x.eligible),
-    l = e.filter((x) => x.late);
-  return {
-    n: e.length,
-    k: l.length,
-    rate: e.length ? l.length / e.length : null,
-    median: q(
-      l.map((x) => x.days_late),
-      0.5,
-    ),
-    excluded: rs.length - e.length,
-    cents: l.reduce((a, x) => a + x.merchandise_cents, 0),
-  };
-}
+const { q, wilson, stats } = Analytics;
 function table(headers, body) {
   return (
     '<div class="table-wrap"><table><thead><tr>' +
@@ -72,15 +53,8 @@ function table(headers, body) {
     "</tbody></table></div>"
   );
 }
-function groups(rs, key) {
-  const m = new Map();
-  rs.forEach((r) => {
-    const k = key(r);
-    if (!m.has(k)) m.set(k, []);
-    m.get(k).push(r);
-  });
-  return m;
-}
+const groups = Analytics.group;
+
 function card(label, value, note) {
   return `<div class="card"><small>${label}</small><div class="value">${value}</div><small>${note}</small></div>`;
 }
@@ -97,77 +71,18 @@ function duration(rs) {
   );
 }
 function overview() {
-  const s = stats(filtered);
-  let m = groups(filtered, (x) => x.purchase_month);
-  return (
-    '<div class="cards">' +
-    card(
-      "Eligible completed orders",
-      fmt(s.n),
-      `${fmt(s.excluded)} excluded of ${fmt(filtered.length)} orders`,
-    ) +
-    card("Late rate", pct(s.rate), `${fmt(s.k)} late / ${fmt(s.n)} eligible`) +
-    card(
-      "Median lateness",
-      fmt(s.median) + " days",
-      "Among late eligible orders · calendar days",
-    ) +
-    card(
-      "Merchandise on late orders",
-      "BRL " + fmt(s.cents / 100),
-      "Item prices only · not lost revenue",
-    ) +
-    "</div>" +
-    panel(
-      "Delivery promises over time",
-      "<p>Late rate by purchase month. Each bar uses its own eligible completed-order denominator.</p>" +
-        [...m]
-          .sort()
-          .map(([month, rs]) => {
-            let t = stats(rs);
-            return `<div class="bar-row"><span>${month}</span><div class="bar-track"><div class="bar" style="width:${Math.min(100, (t.rate || 0) * 400)}%"></div></div><span>${pct(t.rate)} · ${fmt(t.k)}/${fmt(t.n)}</span></div>`;
-          })
-          .join("") +
-        '<p class="note">Bar scale: full width = 25% late. Promise-day delivery is on time. Historical closing cohorts may be immature; default analysis ends June 2018.</p>',
-    ) +
-    panel("Where elapsed time accumulates", duration(filtered))
+  return overviewView();
+}
+
+function segments(key) {
+  return Analytics.peerSegments(
+    filtered,
+    Analytics.filterRows(rows, applied, { ignoreSeller: true }),
+    key === sellerKey ? "seller" : "geography",
+    applied.minimum,
   );
 }
-function segments(key) {
-  const e = filtered.filter((x) => x.eligible && x.seller_count === 1),
-    peerRows = rows.filter(
-      (x) =>
-        x.eligible &&
-        x.seller_count === 1 &&
-        (!$("#state").value || x.customer_state === $("#state").value),
-    ),
-    min = Math.max(1, Number($("#minimum").value) || 50),
-    dest = new Map(),
-    origin = new Map();
-  for (const r of peerRows) {
-    for (const [map, k] of [
-      [dest, r.customer_state],
-      [origin, r.seller_state + " → " + r.customer_state],
-    ]) {
-      if (!map.has(k)) map.set(k, { n: 0, k: 0 });
-      map.get(k).n++;
-      map.get(k).k += r.late;
-    }
-  }
-  return [...groups(e, key)]
-    .map(([id, rs]) => {
-      const s = stats(rs),
-        state = rs[0].customer_state,
-        all = dest.get(state),
-        exclude = key === sellerKey ? s : origin.get(id),
-        p = { n: all.n - exclude.n, k: all.k - exclude.k };
-      p.rate = p.n ? p.k / p.n : null;
-      const ci = wilson(s.k, s.n);
-      return { id, rs, s, p, ci, diff: p.n ? s.rate - p.rate : null };
-    })
-    .filter((x) => x.s.n >= min)
-    .sort((a, b) => b.s.k - a.s.k || a.id.localeCompare(b.id));
-}
+
 const sellerKey = (x) => x.seller_id + " → " + x.customer_state,
   geoKey = (x) => x.seller_state + " → " + x.customer_state;
 function segmentTable(list, actions = false) {
@@ -188,31 +103,7 @@ function segmentTable(list, actions = false) {
       ),
   );
 }
-function investigate() {
-  const e = filtered.filter((x) => x.eligible);
-  return (
-    panel(
-      "Before and after carrier handoff",
-      '<p>Each duration has independent timestamp and chronology eligibility. Durations do not identify responsibility.</p><div class="grid2"><div><h3>Late orders</h3>' +
-        duration(e.filter((x) => x.late)) +
-        "</div><div><h3>On-time orders</h3>" +
-        duration(e.filter((x) => !x.late)) +
-        "</div></div>",
-    ) +
-    panel(
-      "Seller → destination comparisons",
-      "<p>Single-seller eligible orders only. Peers share destination and filtered period, excluding the focal seller. Category mix and purchase-month mix may differ. " +
-        fmt(filtered.filter((x) => x.seller_count > 1).length) +
-        " multi-seller orders excluded. Showing up to 100 qualifying segments.</p>" +
-        segmentTable(segments(sellerKey)),
-    ) +
-    panel(
-      "Seller-state → customer-state segments",
-      "<p>State pairs are geographic segments, not observed carrier routes. Peers exclude the focal origin state.</p>" +
-        segmentTable(segments(geoKey)),
-    )
-  );
-}
+
 function queueView() {
   queue = segments(sellerKey);
   return (
@@ -246,7 +137,7 @@ function queueView() {
 }
 function matching() {
   const term = search.trim().toLowerCase();
-  return filtered.filter(
+  return Analytics.outcomeRows(filtered, outcome).filter(
     (x) => !term || x.order_id.toLowerCase().includes(term),
   );
 }
@@ -256,8 +147,10 @@ function orderView() {
   page = Math.max(0, Math.min(page, total - 1));
   return panel(
     "Order evidence",
-    `<div class="row"><label>Search order ID<input id="search" value="${esc(search)}" placeholder="Full or partial order ID"></label><button id="searchOrders">Search orders</button><button id="exportOrders">Export matching orders CSV</button></div><p>${fmt(list.length)} matching orders · Page ${total ? page + 1 : 0} of ${total}</p>` +
-      (list.length ? "" : '<p class="empty">No orders match this search and filter combination. Clear the order ID or broaden the purchase months, state or seller filters.</p>') +
+    `<div class="row"><label>Outcome<select id="outcome"><option value="all" ${outcome === "all" ? "selected" : ""}>All outcomes</option><option value="late" ${outcome === "late" ? "selected" : ""}>Late only</option><option value="severe" ${outcome === "severe" ? "selected" : ""}>More than 7 days late</option><option value="on_time" ${outcome === "on_time" ? "selected" : ""}>On time</option><option value="excluded" ${outcome === "excluded" ? "selected" : ""}>Excluded from late rate</option></select></label><label>Search order ID<input id="search" value="${esc(search)}" placeholder="Full or partial order ID"></label><button id="searchOrders">Search orders</button><button id="exportOrders">Export matching orders CSV</button></div><p>${fmt(list.length)} matching ${list.length === 1 ? "order" : "orders"} · Page ${total ? page + 1 : 0} of ${total}</p>` +
+      (list.length
+        ? ""
+        : '<p class="empty">No orders match this search and filter combination. Clear the order ID or broaden the purchase months, state or seller filters.</p>') +
       table(
         [
           "Order / purchase",
@@ -272,7 +165,7 @@ function orderView() {
               `<tr><td><code>${esc(x.order_id)}</code><br>${esc(x.order_purchase_timestamp)}</td><td>${esc(x.customer_state)}<br><code>${esc(x.seller_id || "Unknown / multiple sellers")}</code></td><td>${x.eligible ? `<span class="${x.late ? "late" : ""}">${x.late ? "Late " + x.days_late + " days" : "On time"}</span>` : esc(x.eligibility_reason)}</td><td>${x.seller_count} seller(s) · ${x.item_count} item(s)<br><button data-order="${x.order_id}">View timeline</button></td></tr>`,
           ),
       ) +
-      `<div class="row"><button id="prev" ${page === 0 ? "disabled" : ""}>Previous</button><button id="next" ${page + 1 >= total ? "disabled" : ""}>Next</button></div><div id="timeline"></div>`,
+      `<div class="row"><button id="prev" ${page === 0 ? "disabled" : ""}>Previous</button><button id="next" ${page + 1 >= total ? "disabled" : ""}>Next</button></div><div id="timeline" aria-live="polite" tabindex="-1"></div>`,
   );
 }
 function qualityView() {
@@ -325,68 +218,60 @@ function qualityView() {
           ),
         ) +
         `<p>Filtered attribution: ${fmt(filtered.filter((r) => r.seller_count > 1).length)} multi-seller orders; ${fmt(filtered.filter((r) => r.seller_count === 0).length)} orders without items; ${fmt(filtered.filter((r) => r.category_count > 1).length)} multi-category orders. These remain in overall metrics where eligible.</p>`,
-    ) +
-    panel(
-      "Review association",
+    )
+  );
+}
+
+function validationView() {
+  let v = validation,
+    p = v.priority,
+    b = v.volume_baseline;
+  return panel(
+    "Frozen later-period validation",
+    `<p class="note">This fixed validation report is independent of the current screen filters. Exploration: 2017; outcome cutoff: 1 February 2018; validation: February–June 2018. Top ten single-seller sellers, minimum 50 earlier eligible visible outcomes. This seller-level study is separate from the interactive seller–destination queue.</p><p>Later evaluation population: ${fmt(v.validation_population.late)} late / ${fmt(v.validation_population.eligible)} eligible single-seller completed orders. Coverage uses all ${fmt(v.validation_population.late)} later late orders as denominator.</p>` +
       table(
         [
-          "Outcome",
-          "Low scores (1–2) / valid selected reviews",
-          "Low review rate",
-          "Review coverage",
+          "Selection",
+          "Supported later (n ≥ 50)",
+          "Later late coverage",
+          "Later late / eligible",
+          "Later late-rate 95% Wilson interval",
         ],
-        [true, false].map((late) => {
-          const rs = filtered.filter(
-              (x) => x.eligible && Boolean(x.late) === late,
-            ),
-            reviews = rs.filter((x) => x.review_score != null),
-            low = reviews.filter((x) => x.review_score <= 2);
-          return `<tr><td>${late ? "Late" : "On time"}</td><td>${fmt(low.length)} / ${fmt(reviews.length)}</td><td>${pct(reviews.length ? low.length / reviews.length : null)}</td><td>${fmt(reviews.length)} / ${fmt(rs.length)}</td></tr>`;
-        }),
-      ),
-    ) +
-    panel(
-      "Frozen later-period validation",
-      `<p class="note">This fixed validation report is independent of the current screen filters. Exploration: 2017; outcome cutoff: 1 February 2018; validation: February–June 2018. Top ten single-seller sellers, minimum 50 earlier eligible visible outcomes. This seller-level study is separate from the interactive seller–destination queue.</p><p>Later evaluation population: ${fmt(v.validation_population.late)} late / ${fmt(v.validation_population.eligible)} eligible single-seller completed orders. Coverage uses all ${fmt(v.validation_population.late)} later late orders as denominator.</p>` +
-        table(
-          [
-            "Selection",
-            "Supported later (n ≥ 50)",
-            "Later late coverage",
-            "Later late / eligible",
-            "Later late-rate 95% Wilson interval",
-          ],
-          [
-            ["Earlier late count", p],
-            ["Earlier order volume", b],
-          ].map(
-            ([label, r]) =>
-              `<tr><td>${label}</td><td>${r.supported_later} / 10</td><td>${pct(r.later_late_share)}</td><td>${fmt(r.later_late_covered)} / ${fmt(r.later_eligible)} (${pct(r.later_eligible ? r.later_late_covered/r.later_eligible : null)})</td><td>${pct(r.later_interval[0])}–${pct(r.later_interval[1])}</td></tr>`,
-          ),
-        ) +
-        `<p>Selection overlap: ${v.selection_overlap}/10. Earlier orders unresolved or not delivered by cutoff: ${fmt(v.earlier_unresolved_or_not_delivered_by_cutoff)}. Reviews do not influence selection. Current-status data cannot reconstruct all historical status transitions. Intervals are descriptive and do not adjust for seller dependence or selection.</p><h3>Maturity-buffer sensitivity</h3>` +
-        table(
-          [
-            "Nominal buffer",
-            "Final purchase month",
-            "Late / eligible",
-            "Late rate",
-          ],
-          v.buffer_sensitivity.map(
-            (x) =>
-              `<tr><td>${x.buffer_days} days</td><td>${x.last_purchase_month}</td><td>${fmt(x.late)} / ${fmt(x.eligible)}</td><td>${pct(x.late_rate)}</td></tr>`,
-          ),
-        ) +
-        "<p>The nominal observation boundary is 1 September 2018; the source extraction timestamp is undocumented. Buffers omit complete closing purchase months. Persistence is not evidence that an intervention would work.</p><details><summary>Individual frozen seller results</summary>" +
-        table(
-          ["Seller", "Earlier late / n", "Later late / n", "Later late rate · 95% Wilson"],
-          p.segments.map(
-            (x) =>
-              `<tr><td><code>${x.seller_id}</code></td><td>${x.earlier_late} / ${x.earlier_n}</td><td>${x.later_late} / ${x.later_n}</td><td>${pct(x.later_rate)} · ${pct(x.later_interval[0])}–${pct(x.later_interval[1])}</td></tr>`,
-          ),
-        ) +
-        "</details>",
-    )
+        [
+          ["Earlier late count", p],
+          ["Earlier order volume", b],
+        ].map(
+          ([label, r]) =>
+            `<tr><td>${label}</td><td>${r.supported_later} / 10</td><td>${pct(r.later_late_share)}</td><td>${fmt(r.later_late_covered)} / ${fmt(r.later_eligible)} (${pct(r.later_eligible ? r.later_late_covered / r.later_eligible : null)})</td><td>${pct(r.later_interval[0])}–${pct(r.later_interval[1])}</td></tr>`,
+        ),
+      ) +
+      `<p>Selection overlap: ${v.selection_overlap}/10. Earlier orders unresolved or not delivered by cutoff: ${fmt(v.earlier_unresolved_or_not_delivered_by_cutoff)}. Reviews do not influence selection. Current-status data cannot reconstruct all historical status transitions. Intervals are descriptive and do not adjust for seller dependence or selection.</p><h3>Maturity-buffer sensitivity</h3>` +
+      table(
+        [
+          "Nominal buffer",
+          "Final purchase month",
+          "Late / eligible",
+          "Late rate",
+        ],
+        v.buffer_sensitivity.map(
+          (x) =>
+            `<tr><td>${x.buffer_days} days</td><td>${x.last_purchase_month}</td><td>${fmt(x.late)} / ${fmt(x.eligible)}</td><td>${pct(x.late_rate)}</td></tr>`,
+        ),
+      ) +
+      "<p>The nominal observation boundary is 1 September 2018; the source extraction timestamp is undocumented. Buffers omit complete closing purchase months. Persistence is not evidence that an intervention would work.</p><details><summary>Individual frozen seller results</summary>" +
+      table(
+        [
+          "Seller",
+          "Earlier late / n",
+          "Later late / n",
+          "Later late rate · 95% Wilson",
+        ],
+        p.segments.map(
+          (x) =>
+            `<tr><td><code>${x.seller_id}</code></td><td>${x.earlier_late} / ${x.earlier_n}</td><td>${x.later_late} / ${x.later_n}</td><td>${pct(x.later_rate)} · ${pct(x.later_interval[0])}–${pct(x.later_interval[1])}</td></tr>`,
+        ),
+      ) +
+      "</details>",
   );
 }
 function csv(name, data) {
@@ -412,28 +297,63 @@ function csv(name, data) {
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
 function render() {
-  if (!meta) return;
-  const route = location.hash.slice(1) || "overview";
-  document
-    .querySelectorAll("nav a")
-    .forEach((a) => a.classList.toggle("active", a.hash === "#" + route));
+  if (!meta || loading) return;
+  const route = readRoute().route;
+  const descriptor = routeInfo[route] || routeInfo.overview;
+  document.querySelector("h1").textContent = descriptor.title;
+  document.querySelector(".intro-description").textContent =
+    descriptor.description;
+  document.title = descriptor.label + " · DispatchLens";
+  document.querySelectorAll("nav a").forEach((a) => {
+    const selected = a.dataset.route === route;
+    a.classList.toggle("active", selected);
+    if (selected) a.setAttribute("aria-current", "page");
+    else a.removeAttribute("aria-current");
+    a.href = routeURL(a.dataset.route);
+  });
+  document.querySelector(".intro a").href = routeURL("quality");
+  drilldowns = [];
   $("#content").innerHTML = (
     {
       overview,
-      investigate,
+      investigate: delayView,
+      sellers: sellerView,
+      geography: geographyView,
+      products: productView,
+      experience: experienceView,
       queue: queueView,
       orders: orderView,
       quality: qualityView,
+      validation: validationView,
     }[route] || overview
   )();
-  $("#search")?.addEventListener("change", (e) => {
-    search = e.target.value;
+  $("#outcome")?.addEventListener("change", (e) => {
+    outcome = e.target.value;
     page = 0;
+    writeRoute("orders");
     render();
   });
+  document.querySelectorAll("[data-drill]").forEach(
+    (b) =>
+      (b.onclick = () => {
+        const spec = drilldowns[Number(b.dataset.drill)];
+        applyDrill(spec);
+      }),
+  );
+  document
+    .querySelectorAll("[data-export-context]")
+    .forEach(
+      (b) =>
+        (b.onclick = () =>
+          csv(
+            "dispatchlens-" + b.dataset.exportContext + ".csv",
+            contextExport(b.dataset.exportContext),
+          )),
+    );
   const runSearch = () => {
     search = $("#search").value;
     page = 0;
+    writeRoute("orders");
     render();
   };
   $("#searchOrders")?.addEventListener("click", runSearch);
@@ -471,10 +391,12 @@ function render() {
     (b) =>
       (b.onclick = () => {
         const x = queue[+b.dataset.segment];
-        $("#seller").value = x.rs[0].seller_id;
-        $("#state").value = x.rs[0].customer_state;
-        location.hash = "orders";
-        apply();
+        applyDrill({
+          route: "orders",
+          seller: x.rs[0].seller_id,
+          state: x.rs[0].customer_state,
+          outcome: "late",
+        });
       }),
   );
   document.querySelectorAll("[data-order]").forEach(
@@ -496,48 +418,115 @@ function render() {
             )
             .join("") +
           `</div><p>${esc(x.eligibility_reason)}. ${x.eligible ? `Calendar-date lateness: ${x.days_late} days.` : ""} Pre-handoff: ${fmt(x.pre_days)} days; post-handoff: ${fmt(x.post_days)} days. Null durations indicate missing or reversed chronology. ${x.seller_count} seller(s); ${x.category_count} category/categories; ${x.review_count} review record(s).</p>`;
+        $("#timeline").innerHTML +=
+          panel(
+            "Order context",
+            table(
+              ["Recorded measure", "Value"],
+              [
+                ["Product category", pretty(x.category)],
+                ["Merchandise value", money(x.merchandise_cents / 100)],
+                ["Freight charge", money(x.freight_cents / 100)],
+                [
+                  "Recorded item weight",
+                  x.total_weight_kg == null
+                    ? "Unavailable: one or more items lack positive weight"
+                    : fmt(x.total_weight_kg) +
+                      " kg across " +
+                      x.item_count +
+                      " item(s)",
+                ],
+                [
+                  "Purchase-to-promise lead time",
+                  fmt(x.promised_days) + " calendar days",
+                ],
+                [
+                  "Selected review score",
+                  x.review_score == null
+                    ? "No valid selected review"
+                    : x.review_score + " / 5",
+                ],
+                [
+                  "Review answer timing",
+                  x.review_after_delivery_days == null
+                    ? "Unknown"
+                    : fmt(Math.abs(x.review_after_delivery_days)) +
+                      " elapsed days " +
+                      (x.review_after_delivery_days < 0
+                        ? "before"
+                        : "after/on") +
+                      " delivery",
+                ],
+              ].map(
+                ([label, value]) =>
+                  `<tr><td>${esc(label)}</td><td>${esc(value)}</td></tr>`,
+              ),
+            ),
+          ) +
+          '<p class="note">Recorded charges are not profit or logistics cost. Product weight is a source attribute, not measured shipment weight. Review timing does not identify the cause of a score.</p>';
+        $("#timeline").focus({ preventScroll: true });
         $("#timeline").scrollIntoView({ behavior: "smooth" });
       }),
   );
 }
-async function apply() {
+async function loadMonth(month) {
+  if (!cache.has(month)) {
+    const task = fetchJSON(month + ".json")
+      .then((data) => {
+        if (
+          !Array.isArray(data) ||
+          data.some((record) => record.length !== meta.fields.length)
+        )
+          throw Error("Data schema mismatch. Rebuild the app data and reload.");
+        return data.map((values) =>
+          Object.fromEntries(meta.fields.map((f, i) => [f, values[i]])),
+        );
+      })
+      .catch((error) => {
+        cache.delete(month);
+        throw error;
+      });
+    cache.set(month, task);
+  }
+  return cache.get(month);
+}
+async function apply(options = {}) {
   const token = ++generation;
   try {
-    const start = $("#start").value,
-      end = $("#end").value;
-    if (!start || !end || start > end)
-      throw Error("Choose a valid month range.");
-    $("#status").textContent = "Loading selected purchase cohorts…";
+    const next = options.filters || readControls();
+    validateFilters(next);
+    loading = true;
     $("#apply").disabled = true;
-    const months = meta.months.filter((m) => m >= start && m <= end);
-    await Promise.all(
-      months.map(async (m) => {
-        if (!cache.has(m)) {
-          const a = await fetchJSON(m + ".json");
-          cache.set(
-            m,
-            a.map((values) =>
-              Object.fromEntries(meta.fields.map((f, i) => [f, values[i]])),
-            ),
-          );
-        }
-      }),
-    );
+    $("#content").setAttribute("aria-busy", "true");
+    $("#status").textContent = "Loading selected purchase cohorts…";
+    const months = meta.months.filter((m) => m >= next.start && m <= next.end);
+    const loaded = await Promise.all(months.map(loadMonth));
     if (token !== generation) return;
-    rows = months.flatMap((m) => cache.get(m));
-    filtered = rows.filter(
-      (x) =>
-        (!$("#state").value || x.customer_state === $("#state").value) &&
-        (!$("#seller").value || x.seller_id === $("#seller").value),
-    );
+    rows = loaded.flat();
+    applied = Object.freeze({ ...next });
+    filtered = Analytics.filterRows(rows, applied);
     page = 0;
+    if (options.resetSearch) {
+      search = "";
+      outcome = "all";
+    }
+    syncControls(applied);
+    loading = false;
+    if (options.updateURL !== false)
+      writeRoute(options.route || readRoute().route);
     $("#status").textContent =
-      `${fmt(filtered.length)} orders · Purchase cohorts ${start} through ${end} · Single-seller attribution when a seller is selected`;
+      `${fmt(filtered.length)} orders · Purchase cohorts ${applied.start} through ${applied.end} · ${applied.category ? pretty(applied.category) : "All categories"}${applied.state ? " · Destination " + applied.state : ""}${applied.seller ? " · Single seller" : ""}`;
     render();
-  } catch (e) {
-    $("#status").textContent = e.message;
+  } catch (error) {
+    if (token === generation) {
+      loading = false;
+      $("#status").textContent = error.message;
+    }
   } finally {
-    if (token === generation) $("#apply").disabled = false;
+    if (token === generation) {
+      $("#apply").disabled = false;
+      $("#content").setAttribute("aria-busy", "false");
+    }
   }
 }
 (async () => {
@@ -545,17 +534,52 @@ async function apply() {
     [meta, quality, validation] = await Promise.all(
       ["metadata.json", "quality.json", "validation.json"].map(fetchJSON),
     );
-    $("#state").innerHTML +=
-      "<option>" + meta.states.join("</option><option>") + "</option>";
+    if (meta.schema_version !== 2)
+      throw Error("Rebuild required: incompatible data catalogue.");
+    $("#state").innerHTML =
+      '<option value="">All states</option>' +
+      meta.states.map((state) => `<option>${esc(state)}</option>`).join("");
+    $("#category").innerHTML =
+      '<option value="">All categories</option>' +
+      meta.categories
+        .map(
+          (category) =>
+            `<option value="${esc(category)}">${esc(pretty(category))}</option>`,
+        )
+        .join("");
     $("#sellers").innerHTML = meta.sellers
       .map((s) => `<option value="${s}"></option>`)
       .join("");
-    $("#apply").onclick = apply;
-    window.addEventListener("hashchange", render);
-    await apply();
-  } catch (e) {
+    $("#apply").onclick = () => apply({ resetSearch: true });
+    $("#reset").onclick = () => {
+      syncControls(defaultFilters());
+      apply({ resetSearch: true, route: readRoute().route });
+    };
+    document.querySelector(".filters").addEventListener("change", () => {
+      $("#status").textContent =
+        "Filters changed. Apply filters to update the analysis.";
+    });
+    document.querySelector(".filters").addEventListener("keydown", (event) => {
+      if (event.key === "Enter") {
+        event.preventDefault();
+        apply({ resetSearch: true });
+      }
+    });
+    window.addEventListener("hashchange", async () => {
+      const location = readRoute();
+      search = location.search;
+      outcome = location.outcome;
+      syncControls(location.filters);
+      await apply({ filters: location.filters, updateURL: false });
+    });
+    const initial = readRoute();
+    search = initial.search;
+    outcome = initial.outcome;
+    syncControls(initial.filters);
+    await apply({ filters: initial.filters, updateURL: false });
+  } catch (error) {
     $("#status").textContent =
       "Data unavailable. Serve the dist folder over HTTP after rebuilding. " +
-      e.message;
+      error.message;
   }
 })();

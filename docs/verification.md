@@ -1,6 +1,6 @@
 # Verification record — 2026-10-25
 
-## Automated evidence
+## Initial implementation: automated evidence
 
 A clean `python scripts/rebuild.py` completed successfully: source hashes verified, database regenerated, audit and web data exported, 15 Python tests passed and JavaScript parity checks passed. No third-party Python packages are required. Node syntax validation passed.
 
@@ -34,3 +34,22 @@ Browser checks are recorded manual agent interactions, not a committed automated
 ## Deployment attempt
 
 Private repository main contains the verified implementation. Vercel project creation returned 403 because the connection lacks a grant for the target team. Local CLI fallback could not initialise (npm lock error). User action is needed through the supplied Vercel consent link. No project or public deployment was created by the failed request; hosted verification remains pending.
+
+## Refinement verification
+
+The full updated rebuild completed successfully: 20 Python boundary/reconciliation checks, expanded JavaScript/SQL analytical parity and a separate route/loading regression suite. New fixtures cover blank categories, integer-cent freight, complete/missing weights, promise lead time and review timing. SQL references cover category filters, review timing groups and seller peers. Direct-link parsing, late-only evidence wiring, invalid filters, immutable in-flight state, stale responses, request deduplication and schema-error retry are checked against the actual application functions.
+
+Verified in the browser:
+
+- Summary leads with 5,930/83,696 late, 2,737 delays over seven days, March 2018's 1,328/7,003 observed peak and the 4,165/5,793 pre-delivery review qualification.
+- Cohort insight opens Delay stages with March 2018 filters; focused navigation retains applied filters.
+- March 2018/SP/bed_bath_table: category evidence shows 27 late/294 eligible from 300 orders. Downloaded category CSV matches SQL.
+- Category drill-through uses Late only; 27 matching records and two pages remain correct after reload. A wiring defect caught during this check was fixed and added to the route regression suite.
+- All focused route headings loaded; Quality and Validation are separate. The fixed temporal-validation JSON is unchanged from the prior verified milestone.
+- Customer experience shows all-selected low scores 64.2% vs 9.5%, alongside on/after-delivery sensitivity 329/1,628 (20.2%) vs 7,286/77,147 (9.4%).
+- Known order 172fec73f3614b511c8ae819916ae54a: one result, six calendar days late; context shows BRL 86.90 merchandise, BRL 16.24 freight, 1.4kg recorded weight, 18-day promise lead time and review answered 3.3 elapsed days before delivery. Timeline context receives keyboard focus.
+- Empty 2025 cohorts show a useful no-eligible-orders message and an evidence path; Reset restores the default summary.
+- At 390x844, both Summary and Products pages measured document/client width 375/375 CSS pixels. No horizontal page overflow; the viewport was reset afterward.
+- No captured browser JavaScript errors in the final checked flow. Updated screenshots include summary, order evidence, mobile and customer experience.
+
+Derived JSON now totals approximately 32.0 MB. Month chunks bound individual requests; broad periods still load most of the distribution. Browser checks are recorded interactions rather than a committed browser automation runner. They do not establish exhaustive device, accessibility or defect coverage. No hosted deployment was attempted during refinement.

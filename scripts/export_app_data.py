@@ -1,7 +1,33 @@
-import json, math, sqlite3, statistics
+import json, math, sqlite3, os, time, tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def atomic_text(path, content, encoding="utf-8"):
+    """Never serve a partially rewritten JSON file to the running local app."""
+    path = Path(path)
+    with tempfile.NamedTemporaryFile(
+        mode="w",
+        encoding=encoding,
+        dir=path.parent,
+        prefix=".export-",
+        suffix=".tmp",
+        delete=False,
+    ) as stream:
+        stream.write(content)
+        temp = Path(stream.name)
+    try:
+        for attempt in range(8):
+            try:
+                os.replace(temp, path)
+                break
+            except OSError:
+                if attempt == 7:
+                    raise
+                time.sleep(0.1)
+    finally:
+        temp.unlink(missing_ok=True)
 
 
 def quantile(values, p):
@@ -177,6 +203,12 @@ def main():
         "order_delivered_carrier_date",
         "order_estimated_delivery_date",
         "order_delivered_customer_date",
+        "freight_cents",
+        "total_weight_kg",
+        "weight_known_items",
+        "promised_days",
+        "approval_days",
+        "review_after_delivery_days",
     ]
     months = sorted(set(x["purchase_month"] for x in rows))
     for month in months:
@@ -185,32 +217,98 @@ def main():
             for x in rows
             if x["purchase_month"] == month
         ]
-        (out / (month + ".json")).write_text(
-            json.dumps(data, separators=(",", ":")), encoding="utf-8"
+        atomic_text(
+            out / (month + ".json"),
+            json.dumps(data, separators=(",", ":")),
+            encoding="utf-8",
         )
     validation = temporal(db)
-    (out / "validation.json").write_text(
-        json.dumps(validation, separators=(",", ":")), encoding="utf-8"
+    atomic_text(
+        out / "validation.json",
+        json.dumps(validation, separators=(",", ":")),
+        encoding="utf-8",
     )
     audit = json.loads((ROOT / "docs/audit.json").read_text(encoding="utf-8"))
-    (out / "quality.json").write_text(
-        json.dumps(audit, separators=(",", ":")), encoding="utf-8"
+    atomic_text(
+        out / "quality.json", json.dumps(audit, separators=(",", ":")), encoding="utf-8"
     )
     scope = [x for x in rows if "2017-01" <= x["purchase_month"] <= "2018-06"]
     metadata = {
+        "schema_version": 2,
         "fields": fields,
         "months": months,
         "default_start": "2017-01",
         "default_end": "2018-06",
         "states": sorted(set(x["customer_state"] for x in rows)),
+        "categories": sorted(set(x["category"] for x in rows)),
         "sellers": sorted(set(x["seller_id"] for x in rows if x["seller_id"])),
         "sql_reference": summary(scope),
         "source": "https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce",
         "license": "CC BY-NC-SA 4.0",
         "changes": "Aggregated and filtered analytical records; comments, customer identifiers, addresses and coordinates omitted.",
     }
-    (out / "metadata.json").write_text(
-        json.dumps(metadata, separators=(",", ":")), encoding="utf-8"
+    atomic_text(
+        out / "metadata.json",
+        json.dumps(metadata, separators=(",", ":")),
+        encoding="utf-8",
+    )
+    context_refs = []
+    for spec in [
+        dict(start="2017-01", end="2018-06", state=None, seller=None, category=None),
+        dict(
+            start="2018-02",
+            end="2018-03",
+            state="SP",
+            seller=None,
+            category="bed_bath_table",
+        ),
+        dict(
+            start="2017-01", end="2018-06", state=None, seller=None, category="Unknown"
+        ),
+        dict(start="2025-01", end="2025-02", state=None, seller=None, category=None),
+    ]:
+        result = dict(
+            db.execute(
+                (ROOT / "sql/08_context_metrics.sql").read_text(encoding="utf-8"), spec
+            ).fetchone()
+        )
+        context_refs.append(
+            {
+                "filters": spec,
+                "sql": result,
+                "reviews": [
+                    dict(row)
+                    for row in db.execute(
+                        (ROOT / "sql/10_review_experience.sql").read_text(
+                            encoding="utf-8"
+                        ),
+                        spec,
+                    )
+                ],
+                "categories": [
+                    dict(row)
+                    for row in db.execute(
+                        (ROOT / "sql/09_category_evidence.sql").read_text(
+                            encoding="utf-8"
+                        ),
+                        {**spec, "minimum": 50},
+                    )
+                ],
+                "peers": [
+                    dict(row)
+                    for row in db.execute(
+                        (ROOT / "sql/07_peer_comparisons.sql").read_text(
+                            encoding="utf-8"
+                        ),
+                        {**spec, "minimum": 50},
+                    )
+                ][:5],
+            }
+        )
+    atomic_text(
+        out / "context_reference.json",
+        json.dumps(context_refs, indent=2),
+        encoding="utf-8",
     )
     # Persist SQL reference for exact filter reconciliation.
     refs = []
@@ -232,11 +330,13 @@ def main():
                 "sql": dict(db.execute(q, args).fetchone()),
             }
         )
-    (out / "filter_reference.json").write_text(
-        json.dumps(refs, indent=2), encoding="utf-8"
+    atomic_text(
+        out / "filter_reference.json", json.dumps(refs, indent=2), encoding="utf-8"
     )
-    (ROOT / "docs/temporal_validation.json").write_text(
-        json.dumps(validation, indent=2), encoding="utf-8"
+    atomic_text(
+        ROOT / "docs/temporal_validation.json",
+        json.dumps(validation, indent=2),
+        encoding="utf-8",
     )
     s = summary(scope)
     rv = s["reviews"]
@@ -262,7 +362,19 @@ def main():
         "",
         "See temporal_validation.json for frozen rules, individual segments, support and intervals, unresolved orders and 30/60/90-day buffer sensitivity. Current statuses lack status-change histories. Seller/category mix and seasonal changes confound comparisons. The nominal observation boundary is a cohort policy, not a documented extraction timestamp. January 2018 is a maturation gap. Reviews never influence priority selection.",
     ]
-    (ROOT / "docs/findings.md").write_text("\n".join(text) + "\n", encoding="utf-8")
+    timing = context_refs[0]["reviews"]
+    on_time, late_timing = timing
+    text += [
+        "",
+        "## Review timing changes the interpretation",
+        "",
+        f"{late_timing['before_delivery']:,} of {late_timing['valid_reviews']:,} selected reviews on late orders ({late_timing['before_delivery']/late_timing['valid_reviews']:.1%}) were answered before the recorded delivery timestamp. Restricting to selected reviews answered on or after delivery gives {late_timing['after_delivery_low']:,}/{late_timing['after_delivery_reviews']:,} low scores ({late_timing['after_delivery_low']/late_timing['after_delivery_reviews']:.1%}) for late orders versus {on_time['after_delivery_low']:,}/{on_time['after_delivery_reviews']:,} ({on_time['after_delivery_low']/on_time['after_delivery_reviews']:.1%}) for on-time orders.",
+        "",
+        "Both comparisons are descriptive. The timing restriction changes the reviewed population and is not a causal correction. The official Olist data card says surveys can be sent once an order is received or its estimated delivery date is due. A pre-delivery review may describe an unresolved delay rather than the completed delivery experience.",
+        "",
+        "Reproduce timing counts with sql/10_review_experience.sql; review text remains excluded.",
+    ]
+    atomic_text(ROOT / "docs/findings.md", "\n".join(text) + "\n", encoding="utf-8")
     db.close()
     print(
         json.dumps(

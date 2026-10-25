@@ -28,3 +28,13 @@ Source row counts and exact original column names: source_manifest.json. Full mi
 - `review_score`: selected valid integer 1–5 or NULL; `review_count`: records available for the order.
 
 Dates are source-local strings without an assumed timezone conversion. Source keys and timestamps allow evidence traceability; personal free text is never exported. Monthly JSON uses positional records with a versioned-by-commit field list in metadata.json to reduce repeated field-name overhead.
+
+## Refinement: context and timing metrics
+
+- freight_cents: sum item freight charges in integer cents before joining orders; reconcile against source item charges. Orders without items are excluded from freight/merchandise ratios.
+- weight_known_items: items whose matched product has positive recorded weight. total_weight_kg requires complete positive item coverage. Weights are source product attributes, not measured parcel weight. Raw products include two blank and four non-positive weights; the default cohort has complete weight for 83,680 / 83,696 eligible orders.
+- promised_days: promise calendar date minus purchase calendar date, with valid promise timestamp >= purchase. approval_days: elapsed purchase-to-approval days with valid chronology.
+- review_after_delivery_days: answer minus delivery timestamp in elapsed days. Negative values intentionally mean answered before delivery. Zero enters the on/after-delivery subset; unavailable dates give NULL.
+- Blank category names become Unknown before grouping. Category comparisons require category_count=1 and disclose other orders separately.
+
+Export schema_version=2 defines field ordering. Monthly records are checked against that field count before use; incompatible data produces a rebuild message instead of undefined metrics.

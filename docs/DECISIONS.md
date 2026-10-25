@@ -37,3 +37,17 @@ Monthly positional JSON records bound requests and avoid browser joins. Broad hi
 ## 2026-10-25: Local delivery; hosting deferred
 
 The user explicitly chose to keep DispatchLens local for now. Do not resume deployment or request hosting access unless the user later asks. Keep the private repository and reproducible local workflow maintained. Hosted availability remains unverified and is not claimed.
+
+## 2026-10-25: Insight-first refinement using existing data
+
+The user asked to prioritise refinement and bug prevention, show main insights first and use focused routes for deeper information. Official metadata still reports version 2. Reuse freight, categories, positive product weights, promise lead times and review dates from the verified source. Additional datasets are reviewed for operational usefulness; see data_opportunities.md.
+
+Use an executive summary and focused delay-stage, seller, geography, product/freight, customer-experience, queue, evidence, quality and validation routes. Static hash links encode applied filters and support reload. The fixed retrospective validation stays separate and unchanged. Hosting remains deferred.
+
+## 2026-10-25: Review timing changes interpretation
+
+4,165 of 5,793 selected reviews on late default-cohort orders predate actual delivery. Preserve review selection, expose timing coverage and show an on/after-delivery sensitivity. The source describes surveys issued at receipt or when the promise date is due. Neither comparison is causal; the restricted subset is not a causal correction.
+
+## 2026-10-25: Regression prevention and safer rebuilds
+
+Shared pure analytical helpers are checked against SQL. New checks cover category peers, freight reconciliation, complete weights, severity boundaries, review timing, direct-link/outcome wiring, immutable applied filters, stale responses, request deduplication and schema-error retries. Generated files use atomic replacement to avoid serving partially rewritten JSON. Blank categories become Unknown explicitly.

@@ -25,13 +25,15 @@ See [findings](docs/findings.md), [quality audit](docs/data_quality_report.md) a
 
 ## Investigation workflow
 
-1. **Overview:** choose purchase cohorts, destination and optional single seller; inspect late counts, rates and monthly changes.
-2. **Delay investigation:** compare eligible pre/post-handoff durations and seller/geographic segments with same-destination peers.
-3. **Investigation queue:** rank by observed late-order count, inspect intervals and peer support, export CSV, drill into matching orders.
-4. **Order evidence:** search a complete or partial order ID, paginate, inspect timestamps and quality flags, export matching records.
-5. **Quality & validation:** inspect exceptions, review coverage, fixed later-period results and maturity sensitivity.
+1. **Summary:** main delivery signals, severity and review-timing qualification, with links to supporting evidence.
+2. **Delay stages, Sellers and Geography:** separate operational comparisons with eligibility, uncertainty and same-destination peers.
+3. **Products & freight and Customer experience:** category evidence, complete recorded weights, freight charges, scores and review timing.
+4. **Queue and Order evidence:** observed late volume, late/severe/excluded outcome filters, source timelines and CSV exports.
+5. **Data quality and Validation:** source limitations separately from the fixed later-period evaluation.
 
-A seller filter changes focal metrics while preserving other sellers in the destination/period peer population. State pairs represent geographic segments, not observed carrier routes. The fixed validation report is labelled independently of interactive filters.
+Apply month, destination, seller, category and minimum-volume filters. Direct route links retain applied filters across navigation and reload; order links preserve search/outcome. Seller filtering retains external destination/period/category peers. State pairs are geographic segments, not carrier routes. Fixed validation remains independent of interactive filters.
+
+A key refinement: **4,165 / 5,793** selected reviews on late orders predate delivery. On/after-delivery answers give a **20.2% versus 9.4%** low-score comparison, versus **64.2% versus 9.5%** across all selected reviews. These describe different reviewed populations; neither is causal. See [additional data review](docs/data_opportunities.md).
 
 ## Architecture and reproducibility
 
@@ -45,11 +47,11 @@ A seller filter changes focal metrics while preserving other sellers in the dest
 | `sql/04_segment_analysis.sql`, `sql/07_peer_comparisons.sql` | Segment ranking and peer denominators |
 | `sql/05_temporal_validation.sql` | Frozen historical visibility and cohort definitions |
 | `scripts/export_app_data.py` | Quantiles, Wilson intervals, frozen evaluation and bounded exports |
-| `tests/` | Boundary fixtures, source-to-fact reconciliation, SQL/export/JavaScript parity |
+| `tests/` | 20 Python checks, SQL/UI parity and route/loading regression checks |
 | `docs/` | Definitions, findings, interview guide and walkthrough |
 | `dist/` | Deployable light-theme interface and adapted analytical data |
 
-The SQLite database is local and ignored. The browser performs no raw-table joins. It fetches only selected month files; the largest month is bounded by actual source cohort size. Broad ranges still transfer tens of megabytes, a documented static-site tradeoff. Order IDs and seller IDs are opaque source identifiers; customer IDs, review text and addresses are omitted.
+The SQLite database is local and ignored. Shared analytical helpers keep definitions consistent across routes. The browser performs no raw-table joins. It fetches only selected month files; the largest month is bounded by actual source cohort size. Broad ranges still transfer tens of megabytes, a documented static-site tradeoff. Order IDs and seller IDs are opaque source identifiers; customer IDs, review text and addresses are omitted.
 
 ## Source, licensing and privacy
 

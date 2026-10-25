@@ -7,8 +7,8 @@
 - [x] SQL order-grain facts with independent metric eligibility and integer-cent reconciliation
 - [x] Findings and transparent segment/peer rules
 - [x] Frozen retrospective validation and 30/60/90-day maturity sensitivity
-- [x] Five-screen light interface, month/state/seller filters, order search, timeline and CSV exports
-- [x] Fifteen Python tests plus JavaScript/SQL filter parity and seller-peer regression checks
+- [x] Insight-led summary and ten focused routes, category/outcome filters, evidence timelines and CSV exports
+- [x] Twenty Python checks, expanded JavaScript/SQL parity and route/loading regressions
 - [x] Clean one-command local rebuild completed successfully
 - [x] Browser checks: default/filtered metrics, queue export/drill-through, order search/timeline, evidence export and empty search
 - [x] Findings, definitions, data dictionary, walkthrough and interview guide
@@ -26,3 +26,15 @@ Vercel's connected account lists existing projects but rejected project creation
 ## User decision: keep local
 
 The user selected “Keep the app local for now” after the Vercel access request. Hosting is deliberately deferred; no further deployment or team-access attempts are authorised by this continuation. All implemented local workflows remain available through the documented run command.
+
+## Refinement milestone completed locally
+
+- Main insights lead the summary; each focused analytical route has contextual signals and evidence links.
+- Added products/freight and customer-experience views; split seller, geography, quality and fixed validation into focused routes.
+- Added source freight, complete positive product weights, promise/approval timing and selected-review timing. Official source metadata still reports version 2; additional source decisions are in data_opportunities.md.
+- Blank categories now become Unknown. Late-only evidence wiring is verified. Applied filters are immutable during loading; route links preserve filters/search/outcome; stale responses and schema/retry behavior have regression checks. Generated JSON uses atomic replacement.
+- A full rebuild passed 20 Python checks and both JavaScript suites. Frozen validation JSON remains unchanged.
+- Browser checks passed for route navigation, category CSV/SQL reconciliation, late-only drill-through and reload, enriched order context, empty cohorts, reset and 390px responsive summary/products without page overflow. No captured browser errors in the final checked flow.
+- Important interpretation: 4,165/5,793 selected reviews on late orders predate delivery. Show unrestricted and timing-restricted comparisons together; neither is causal.
+
+Hosting remains deliberately deferred. The private repository receives verified milestones; no raw source CSVs or local database are tracked.

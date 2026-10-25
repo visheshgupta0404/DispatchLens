@@ -62,6 +62,10 @@ class BoundaryTests(unittest.TestCase):
         order("reverse_handoff", handoff="2017-01-01 13:00:00")
         order("future", "2018-02-02 00:00:00")
         order("multi")
+        # A real product with a blank category must display Unknown, not an empty label.
+        self.db.execute(
+            "INSERT INTO products VALUES ('blank_category','','','','','250','','','')"
+        )
         itemcols = [x[1] for x in self.db.execute("pragma table_info(items)")]
         for orderid, itemid, seller, price in [
             ("same_day", "1", "s1", "10.01"),
@@ -73,11 +77,11 @@ class BoundaryTests(unittest.TestCase):
             row = {
                 "order_id": orderid,
                 "order_item_id": itemid,
-                "product_id": "missing",
+                "product_id": "blank_category" if orderid == "same_day" else "missing",
                 "seller_id": seller,
                 "shipping_limit_date": "",
                 "price": price,
-                "freight_value": "0",
+                "freight_value": "1.25" if orderid == "same_day" else "0",
             }
             self.db.execute(
                 "INSERT INTO items VALUES (" + ",".join("?" for _ in itemcols) + ")",
@@ -133,6 +137,23 @@ class BoundaryTests(unittest.TestCase):
         self.assertEqual(r["seller_count"], 2)
         self.assertIsNone(r["seller_id"])
 
+    def test_unknown_category_is_not_blank(self):
+        self.assertEqual(self.fact("same_day")["category"], "Unknown")
+        self.assertEqual(self.fact("same_day")["category_count"], 1)
+
+    def test_freight_and_complete_weight(self):
+        fact = self.fact("same_day")
+        self.assertEqual(fact["freight_cents"], 250)
+        self.assertEqual(fact["weight_known_items"], 2)
+        self.assertEqual(fact["total_weight_kg"], 0.5)
+        self.assertIsNone(self.fact("multi")["total_weight_kg"])
+
+    def test_promise_and_review_timing(self):
+        fact = self.fact("same_day")
+        self.assertEqual(fact["promised_days"], 9)
+        self.assertGreater(fact["review_after_delivery_days"], 0)
+        self.assertEqual(fact["approval_days"], 0.5)
+
     def test_review_latest(self):
         self.assertEqual(self.fact("same_day")["review_score"], 5)
 
@@ -187,6 +208,23 @@ class ReconciliationTests(unittest.TestCase):
             ).fetchone()[0],
         )
 
+    def test_freight_reconciles_after_joins(self):
+        source = self.db.execute(
+            "SELECT sum(CAST(round(CAST(freight_value AS REAL)*100) AS INTEGER)) FROM items"
+        ).fetchone()[0]
+        self.assertEqual(
+            source,
+            self.db.execute("SELECT sum(freight_cents) FROM order_facts").fetchone()[0],
+        )
+
+    def test_no_blank_category_or_partial_weight(self):
+        self.assertEqual(
+            self.db.execute(
+                "SELECT count(*) FROM order_facts WHERE category='' OR (total_weight_kg IS NOT NULL AND weight_known_items<>item_count)"
+            ).fetchone()[0],
+            0,
+        )
+
     def test_all_exported_rows_unique(self):
         self.assertEqual(len(self.rows), 99441)
         self.assertEqual(len(set(r["order_id"] for r in self.rows)), len(self.rows))
@@ -214,7 +252,14 @@ class ReconciliationTests(unittest.TestCase):
         query = (ROOT / "sql/07_peer_comparisons.sql").read_text()
         result = self.db.execute(
             query,
-            dict(start="2017-01", end="2018-06", state="SP", seller=None, minimum=50),
+            dict(
+                start="2017-01",
+                end="2018-06",
+                state="SP",
+                seller=None,
+                category=None,
+                minimum=50,
+            ),
         ).fetchall()
         for r in result[:10]:
             p = self.db.execute(

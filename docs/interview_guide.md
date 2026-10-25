@@ -20,7 +20,7 @@ I built DispatchLens to help an operations manager decide which historical deliv
 
 **Did it persist?** The late-count top ten covered 12.6% of later single-seller late orders versus 9.7% for volume ranking. Seven sellers overlap; all ten priorities have at least 50 later eligible orders. This indicates some later concentration, not proven intervention effectiveness or a statistically established uplift over baseline.
 
-**What does the review association establish?** Low scores were more frequent among reviewed late orders (64.2% versus 9.5%). Missing reviews, review timing, product problems and selection bias prevent a causal claim.
+**What does the review association establish?** Low scores were more frequent among all reviewed late orders (64.2% versus 9.5%). Refinement revealed that 4,165 / 5,793 selected reviews on late orders predate delivery. Surveys can be issued when the promise date is due. On/after-delivery answers give 20.2% versus 9.4%; this is a different selected population, not a causal correction. Showing both avoids calling every score a completed-delivery satisfaction measure.
 
 **Why a static app?** It keeps SQL and the rebuild inspectable and avoids an API without an operational need. Month files bound individual requests. Broad filters still load tens of megabytes; a larger production dataset would justify server-side queries or pre-aggregates plus sharded evidence. This is a disclosed tradeoff.
 
@@ -28,6 +28,9 @@ I built DispatchLens to help an operations manager decide which historical deliv
 
 ## Defensible resume bullet
 
-Built a reproducible Python/SQLite delivery-investigation workspace using 99,441 Olist orders, with order-grain reconciliation, independent timestamp eligibility, later-period priority validation and a five-screen web interface with order evidence and CSV exports.
+Built a reproducible Python/SQLite delivery-investigation workspace using 99,441 Olist orders, with order-grain reconciliation, independent timestamp eligibility, later-period priority validation and a focused web interface with order evidence and CSV exports.
 
 Use the project walkthrough live and inspect sql/03_order_facts.sql when discussing joins and metric logic. Avoid claiming revenue savings, prediction accuracy, live monitoring or causal root causes.
+
+
+**What improved during refinement?** Main findings now lead into focused routes. Freight/product/timestamp fields are used more fully, blank categories are normalised and tests cover the wiring as well as formulas: late-only evidence, category peers, direct links, stale responses and retries. Additional data is evaluated for operational usefulness rather than volume alone.

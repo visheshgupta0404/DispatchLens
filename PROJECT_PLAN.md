@@ -174,3 +174,11 @@ At each stage write a brief explanation of what changed, why it matters and how 
 ## 12. Scope boundaries
 
 Initial release excludes live tracking, machine-learning prediction, login, carrier rankings, maps, chatbots, arbitrary CSV ingestion, and claimed business savings. These features are unnecessary for the selected analyst decision and would weaken focus.
+
+## 13. Authorised refinement
+
+Prioritise correctness and usability before feature breadth. Put filtered evidence-backed conclusions first, with paths to supporting orders. Separate delay stages, sellers, geography, products/freight, customer experience, quality and fixed validation into focused routes while retaining queue and evidence.
+
+Use acquired categories, weights, freight and timestamps with explicit eligibility. Preserve order grain, late-rate definition and frozen priority rules. Evaluate additional sources for provenance, joinability, coverage and historical visibility before use.
+
+Refinement gates: SQL/UI parity, direct-link/reload persistence, outcome-filtered drill-through, useful empty states, category CSV reconciliation, responsive routes and a successful one-command rebuild. Hosting remains deferred at user request.

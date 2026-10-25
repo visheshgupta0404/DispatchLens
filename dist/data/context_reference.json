@@ -1,0 +1,627 @@
+[
+  {
+    "filters": {
+      "start": "2017-01",
+      "end": "2018-06",
+      "state": null,
+      "seller": null,
+      "category": null
+    },
+    "sql": {
+      "orders": 86288,
+      "eligible": 83696,
+      "late": 5930,
+      "severe": 2737,
+      "freight_late_cents": 15207069,
+      "single_category_eligible": 83039,
+      "multi_category_eligible": 657,
+      "weight_known": 83680,
+      "reviews_before_delivery": 4337
+    },
+    "reviews": [
+      {
+        "late": 0,
+        "eligible": 77766,
+        "valid_reviews": 77319,
+        "low_reviews": 7315,
+        "before_delivery": 172,
+        "after_delivery_reviews": 77147,
+        "after_delivery_low": 7286
+      },
+      {
+        "late": 1,
+        "eligible": 5930,
+        "valid_reviews": 5793,
+        "low_reviews": 3717,
+        "before_delivery": 4165,
+        "after_delivery_reviews": 1628,
+        "after_delivery_low": 329
+      }
+    ],
+    "categories": [
+      {
+        "category": "bed_bath_table",
+        "eligible": 8025,
+        "late": 648,
+        "freight_cents": 17017191,
+        "weight_known_orders": 8025
+      },
+      {
+        "category": "health_beauty",
+        "eligible": 7090,
+        "late": 535,
+        "freight_cents": 14413425,
+        "weight_known_orders": 7090
+      },
+      {
+        "category": "sports_leisure",
+        "eligible": 6614,
+        "late": 463,
+        "freight_cents": 14264028,
+        "weight_known_orders": 6614
+      },
+      {
+        "category": "furniture_decor",
+        "eligible": 5406,
+        "late": 413,
+        "freight_cents": 14065341,
+        "weight_known_orders": 5406
+      },
+      {
+        "category": "computers_accessories",
+        "eligible": 5709,
+        "late": 383,
+        "freight_cents": 12590737,
+        "weight_known_orders": 5709
+      },
+      {
+        "category": "watches_gifts",
+        "eligible": 4565,
+        "late": 367,
+        "freight_cents": 8083259,
+        "weight_known_orders": 4565
+      },
+      {
+        "category": "telephony",
+        "eligible": 3618,
+        "late": 273,
+        "freight_cents": 6003037,
+        "weight_known_orders": 3618
+      },
+      {
+        "category": "housewares",
+        "eligible": 4627,
+        "late": 266,
+        "freight_cents": 11213556,
+        "weight_known_orders": 4627
+      },
+      {
+        "category": "auto",
+        "eligible": 3105,
+        "late": 250,
+        "freight_cents": 7472925,
+        "weight_known_orders": 3105
+      },
+      {
+        "category": "toys",
+        "eligible": 3442,
+        "late": 224,
+        "freight_cents": 6786256,
+        "weight_known_orders": 3442
+      },
+      {
+        "category": "garden_tools",
+        "eligible": 3112,
+        "late": 219,
+        "freight_cents": 8582331,
+        "weight_known_orders": 3112
+      },
+      {
+        "category": "baby",
+        "eligible": 2314,
+        "late": 196,
+        "freight_cents": 5462016,
+        "weight_known_orders": 2313
+      },
+      {
+        "category": "cool_stuff",
+        "eligible": 3260,
+        "late": 193,
+        "freight_cents": 7423391,
+        "weight_known_orders": 3260
+      },
+      {
+        "category": "electronics",
+        "eligible": 2242,
+        "late": 185,
+        "freight_cents": 4076060,
+        "weight_known_orders": 2242
+      },
+      {
+        "category": "perfumery",
+        "eligible": 2665,
+        "late": 184,
+        "freight_cents": 4532642,
+        "weight_known_orders": 2665
+      },
+      {
+        "category": "stationery",
+        "eligible": 1908,
+        "late": 130,
+        "freight_cents": 3759030,
+        "weight_known_orders": 1908
+      },
+      {
+        "category": "fashion_bags_accessories",
+        "eligible": 1598,
+        "late": 96,
+        "freight_cents": 2707496,
+        "weight_known_orders": 1598
+      },
+      {
+        "category": "Unknown",
+        "eligible": 1265,
+        "late": 94,
+        "freight_cents": 2412377,
+        "weight_known_orders": 1250
+      },
+      {
+        "category": "office_furniture",
+        "eligible": 1147,
+        "late": 92,
+        "freight_cents": 6085059,
+        "weight_known_orders": 1147
+      },
+      {
+        "category": "pet_shop",
+        "eligible": 1366,
+        "late": 72,
+        "freight_cents": 3111211,
+        "weight_known_orders": 1366
+      },
+      {
+        "category": "consoles_games",
+        "eligible": 901,
+        "late": 61,
+        "freight_cents": 1682573,
+        "weight_known_orders": 901
+      },
+      {
+        "category": "musical_instruments",
+        "eligible": 533,
+        "late": 42,
+        "freight_cents": 1511869,
+        "weight_known_orders": 533
+      },
+      {
+        "category": "audio",
+        "eligible": 296,
+        "late": 41,
+        "freight_cents": 484208,
+        "weight_known_orders": 296
+      },
+      {
+        "category": "luggage_accessories",
+        "eligible": 892,
+        "late": 40,
+        "freight_cents": 2701884,
+        "weight_known_orders": 892
+      },
+      {
+        "category": "construction_tools_construction",
+        "eligible": 501,
+        "late": 38,
+        "freight_cents": 1470580,
+        "weight_known_orders": 501
+      },
+      {
+        "category": "home_confort",
+        "eligible": 305,
+        "late": 33,
+        "freight_cents": 673987,
+        "weight_known_orders": 305
+      },
+      {
+        "category": "small_appliances",
+        "eligible": 546,
+        "late": 27,
+        "freight_cents": 1356100,
+        "weight_known_orders": 546
+      },
+      {
+        "category": "home_appliances",
+        "eligible": 607,
+        "late": 26,
+        "freight_cents": 1193509,
+        "weight_known_orders": 607
+      },
+      {
+        "category": "books_general_interest",
+        "eligible": 432,
+        "late": 25,
+        "freight_cents": 791815,
+        "weight_known_orders": 432
+      },
+      {
+        "category": "home_construction",
+        "eligible": 365,
+        "late": 25,
+        "freight_cents": 1008284,
+        "weight_known_orders": 365
+      },
+      {
+        "category": "furniture_living_room",
+        "eligible": 319,
+        "late": 22,
+        "freight_cents": 1369460,
+        "weight_known_orders": 319
+      },
+      {
+        "category": "food",
+        "eligible": 274,
+        "late": 20,
+        "freight_cents": 452952,
+        "weight_known_orders": 274
+      },
+      {
+        "category": "books_technical",
+        "eligible": 198,
+        "late": 18,
+        "freight_cents": 328118,
+        "weight_known_orders": 198
+      },
+      {
+        "category": "industry_commerce_and_business",
+        "eligible": 202,
+        "late": 15,
+        "freight_cents": 609030,
+        "weight_known_orders": 202
+      },
+      {
+        "category": "drinks",
+        "eligible": 242,
+        "late": 14,
+        "freight_cents": 463501,
+        "weight_known_orders": 242
+      },
+      {
+        "category": "home_appliances_2",
+        "eligible": 190,
+        "late": 12,
+        "freight_cents": 831284,
+        "weight_known_orders": 190
+      },
+      {
+        "category": "fashion_shoes",
+        "eligible": 224,
+        "late": 11,
+        "freight_cents": 450110,
+        "weight_known_orders": 224
+      },
+      {
+        "category": "kitchen_dining_laundry_garden_furniture",
+        "eligible": 198,
+        "late": 11,
+        "freight_cents": 1003031,
+        "weight_known_orders": 198
+      },
+      {
+        "category": "air_conditioning",
+        "eligible": 208,
+        "late": 10,
+        "freight_cents": 541329,
+        "weight_known_orders": 208
+      },
+      {
+        "category": "construction_tools_lights",
+        "eligible": 139,
+        "late": 10,
+        "freight_cents": 431398,
+        "weight_known_orders": 139
+      },
+      {
+        "category": "fashion_underwear_beach",
+        "eligible": 114,
+        "late": 10,
+        "freight_cents": 180876,
+        "weight_known_orders": 114
+      },
+      {
+        "category": "market_place",
+        "eligible": 245,
+        "late": 10,
+        "freight_cents": 462453,
+        "weight_known_orders": 245
+      },
+      {
+        "category": "christmas_supplies",
+        "eligible": 106,
+        "late": 9,
+        "freight_cents": 281866,
+        "weight_known_orders": 106
+      },
+      {
+        "category": "fixed_telephony",
+        "eligible": 187,
+        "late": 9,
+        "freight_cents": 388056,
+        "weight_known_orders": 187
+      },
+      {
+        "category": "computers",
+        "eligible": 159,
+        "late": 8,
+        "freight_cents": 844039,
+        "weight_known_orders": 159
+      },
+      {
+        "category": "costruction_tools_garden",
+        "eligible": 143,
+        "late": 8,
+        "freight_cents": 374824,
+        "weight_known_orders": 143
+      },
+      {
+        "category": "food_drink",
+        "eligible": 187,
+        "late": 8,
+        "freight_cents": 369123,
+        "weight_known_orders": 187
+      },
+      {
+        "category": "agro_industry_and_commerce",
+        "eligible": 137,
+        "late": 7,
+        "freight_cents": 426404,
+        "weight_known_orders": 137
+      },
+      {
+        "category": "art",
+        "eligible": 152,
+        "late": 7,
+        "freight_cents": 304344,
+        "weight_known_orders": 152
+      },
+      {
+        "category": "signaling_and_security",
+        "eligible": 102,
+        "late": 6,
+        "freight_cents": 377214,
+        "weight_known_orders": 102
+      },
+      {
+        "category": "fashion_male_clothing",
+        "eligible": 97,
+        "late": 5,
+        "freight_cents": 187939,
+        "weight_known_orders": 97
+      },
+      {
+        "category": "furniture_bedroom",
+        "eligible": 70,
+        "late": 5,
+        "freight_cents": 313407,
+        "weight_known_orders": 70
+      },
+      {
+        "category": "construction_tools_safety",
+        "eligible": 117,
+        "late": 4,
+        "freight_cents": 285214,
+        "weight_known_orders": 117
+      },
+      {
+        "category": "costruction_tools_tools",
+        "eligible": 73,
+        "late": 4,
+        "freight_cents": 151070,
+        "weight_known_orders": 73
+      },
+      {
+        "category": "tablets_printing_image",
+        "eligible": 76,
+        "late": 4,
+        "freight_cents": 120820,
+        "weight_known_orders": 76
+      },
+      {
+        "category": "dvds_blu_ray",
+        "eligible": 52,
+        "late": 3,
+        "freight_cents": 116011,
+        "weight_known_orders": 52
+      }
+    ],
+    "peers": [
+      {
+        "seller_id": "1f50f920176fa81dab994f9023523100",
+        "customer_state": "RJ",
+        "n": 207,
+        "k": 50,
+        "peer_n": 10549,
+        "peer_late": 1381
+      },
+      {
+        "seller_id": "4a3ca9315b744ce9f8e9374361493884",
+        "customer_state": "SP",
+        "n": 696,
+        "k": 48,
+        "peer_n": 33362,
+        "peer_late": 1381
+      },
+      {
+        "seller_id": "4a3ca9315b744ce9f8e9374361493884",
+        "customer_state": "RJ",
+        "n": 231,
+        "k": 39,
+        "peer_n": 10525,
+        "peer_late": 1392
+      },
+      {
+        "seller_id": "4869f7a5dfa277a7dca6462dcf3b52b2",
+        "customer_state": "RJ",
+        "n": 178,
+        "k": 37,
+        "peer_n": 10578,
+        "peer_late": 1394
+      },
+      {
+        "seller_id": "8b321bb669392f5163d04c59e235e066",
+        "customer_state": "RJ",
+        "n": 131,
+        "k": 31,
+        "peer_n": 10625,
+        "peer_late": 1400
+      }
+    ]
+  },
+  {
+    "filters": {
+      "start": "2018-02",
+      "end": "2018-03",
+      "state": "SP",
+      "seller": null,
+      "category": "bed_bath_table"
+    },
+    "sql": {
+      "orders": 574,
+      "eligible": 566,
+      "late": 49,
+      "severe": 18,
+      "freight_late_cents": 80563,
+      "single_category_eligible": 566,
+      "multi_category_eligible": 0,
+      "weight_known": 566,
+      "reviews_before_delivery": 36
+    },
+    "reviews": [
+      {
+        "late": 0,
+        "eligible": 517,
+        "valid_reviews": 514,
+        "low_reviews": 65,
+        "before_delivery": 1,
+        "after_delivery_reviews": 513,
+        "after_delivery_low": 65
+      },
+      {
+        "late": 1,
+        "eligible": 49,
+        "valid_reviews": 48,
+        "low_reviews": 29,
+        "before_delivery": 35,
+        "after_delivery_reviews": 13,
+        "after_delivery_low": 3
+      }
+    ],
+    "categories": [
+      {
+        "category": "bed_bath_table",
+        "eligible": 566,
+        "late": 49,
+        "freight_cents": 953343,
+        "weight_known_orders": 566
+      }
+    ],
+    "peers": [
+      {
+        "seller_id": "4a3ca9315b744ce9f8e9374361493884",
+        "customer_state": "SP",
+        "n": 80,
+        "k": 12,
+        "peer_n": 472,
+        "peer_late": 37
+      },
+      {
+        "seller_id": "da8622b14eb17ae2831f4ac5b9dab84a",
+        "customer_state": "SP",
+        "n": 72,
+        "k": 3,
+        "peer_n": 480,
+        "peer_late": 46
+      }
+    ]
+  },
+  {
+    "filters": {
+      "start": "2017-01",
+      "end": "2018-06",
+      "state": null,
+      "seller": null,
+      "category": "Unknown"
+    },
+    "sql": {
+      "orders": 1981,
+      "eligible": 1265,
+      "late": 94,
+      "severe": 41,
+      "freight_late_cents": 212089,
+      "single_category_eligible": 1265,
+      "multi_category_eligible": 0,
+      "weight_known": 1250,
+      "reviews_before_delivery": 73
+    },
+    "reviews": [
+      {
+        "late": 0,
+        "eligible": 1171,
+        "valid_reviews": 1165,
+        "low_reviews": 141,
+        "before_delivery": 2,
+        "after_delivery_reviews": 1163,
+        "after_delivery_low": 141
+      },
+      {
+        "late": 1,
+        "eligible": 94,
+        "valid_reviews": 93,
+        "low_reviews": 64,
+        "before_delivery": 71,
+        "after_delivery_reviews": 22,
+        "after_delivery_low": 5
+      }
+    ],
+    "categories": [
+      {
+        "category": "Unknown",
+        "eligible": 1265,
+        "late": 94,
+        "freight_cents": 2412377,
+        "weight_known_orders": 1250
+      }
+    ],
+    "peers": [
+      {
+        "seller_id": "c826c40d7b19f62a09e2d7c5e7295ee2",
+        "customer_state": "SP",
+        "n": 106,
+        "k": 4,
+        "peer_n": 405,
+        "peer_late": 28
+      }
+    ]
+  },
+  {
+    "filters": {
+      "start": "2025-01",
+      "end": "2025-02",
+      "state": null,
+      "seller": null,
+      "category": null
+    },
+    "sql": {
+      "orders": 0,
+      "eligible": null,
+      "late": null,
+      "severe": null,
+      "freight_late_cents": null,
+      "single_category_eligible": null,
+      "multi_category_eligible": null,
+      "weight_known": null,
+      "reviews_before_delivery": null
+    },
+    "reviews": [],
+    "categories": [],
+    "peers": []
+  }
+]

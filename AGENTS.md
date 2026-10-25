@@ -26,3 +26,10 @@
 
 - Default to light backgrounds, readable dark text and professional colour accents. Avoid dark slides or dark header bands unless explicitly requested.
 - Edit existing presentations and only requested slides/elements; create a separate presentation file only on explicit request.
+
+## Refinement priority
+
+- Prioritise refining the existing project, investigating defects and regression prevention before feature expansion.
+- Put the main evidence-backed insights first, with focused routes for deeper information. Keep denominators, context and drill-through paths visible.
+- Evaluate additional available data for operational usefulness, provenance, joinability and coverage; add it only when it improves the investigation.
+- Keep the app local until the user explicitly requests hosting again.

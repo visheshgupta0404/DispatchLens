@@ -19,7 +19,7 @@
         <div>
           <p class="eyebrow">OPERATIONS / EVIDENCE WORKSPACE</p>
           <h1>Find the delays worth investigating.</h1>
-          <p>
+          <p class="intro-description">
             Follow recurring delivery problems from a portfolio view to the
             underlying orders.
           </p>
@@ -49,20 +49,30 @@
             id="sellers"
           ></datalist></label
         ><label
+          >Product category<select id="category">
+            <option value="">All categories</option>
+          </select></label
+        ><label
           >Minimum segment orders<input
             id="minimum"
             type="number"
             min="1"
             value="50" /></label
-        ><button id="apply">Apply filters</button>
+        ><button id="apply">Apply filters</button
+        ><button id="reset" class="secondary">Reset</button>
       </section>
       <p id="status" role="status">Loading data catalogue…</p>
       <nav aria-label="Workspace">
-        <a href="#overview">Overview</a
-        ><a href="#investigate">Delay investigation</a
-        ><a href="#queue">Investigation queue</a
-        ><a href="#orders">Order evidence</a
-        ><a href="#quality">Quality & validation</a>
+        <a href="#overview" data-route="overview">Summary</a
+        ><a href="#investigate" data-route="investigate">Delay stages</a
+        ><a href="#sellers" data-route="sellers">Sellers</a
+        ><a href="#geography" data-route="geography">Geography</a
+        ><a href="#products" data-route="products">Products & freight</a
+        ><a href="#experience" data-route="experience">Customer experience</a
+        ><a href="#queue" data-route="queue">Queue</a
+        ><a href="#orders" data-route="orders">Order evidence</a
+        ><a href="#quality" data-route="quality">Data quality</a
+        ><a href="#validation" data-route="validation">Validation</a>
       </nav>
       <div id="content"></div>
       <footer>
@@ -79,6 +89,8 @@
         effectiveness.
       </footer>
     </main>
+    <script src="assets/analytics.js"></script>
+    <script src="assets/insights.js"></script>
     <script src="assets/app.js"></script>
   </body>
 </html>
