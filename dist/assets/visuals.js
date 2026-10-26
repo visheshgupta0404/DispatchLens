@@ -81,7 +81,7 @@ function trendView() {
   const w = 900,
     h = 300,
     pad = 65,
-    max = Math.max(0.1, ...data.map((x) => x.s.rate || 0)),
+    max = Math.max(0.1, Math.ceil(Math.max(...data.map((x) => x.s.rate || 0)) / 0.05) * 0.05),
     x = (i) => pad + (i * (w - 2 * pad)) / Math.max(1, data.length - 1),
     y = (r) => h - pad - (r / max) * (h - 2 * pad),
     points = data.map((r, i) =>
@@ -96,7 +96,10 @@ function trendView() {
     } else current.push(point);
   }
   if (current.length) paths.push(current);
-  const svg = `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Monthly late rate by purchase month"><title>Monthly late rate. Higher points mean a larger share of eligible orders arrived late.</title>${[0, 0.5, 1].map((t) => `<line x1="${pad}" x2="${w - pad}" y1="${y(t * max)}" y2="${y(t * max)}" stroke="#dce5e7"/><text x="${pad - 6}" y="${y(t * max) + 4}" text-anchor="end">${pct(t * max)}</text>`).join("")}${paths.map((path) => `<polyline points="${path.map((p) => p.x + "," + p.y).join(" ")}" fill="none" stroke="#08766d" stroke-width="3"/>`).join("")}${points
+  const peak = points.filter((p) => p && p.s.n >= applied.minimum).sort((a,b) => b.s.rate - a.s.rate || a.id.localeCompare(b.id))[0];
+  const peakLabel = peak ? `<line x1="${peak.x}" x2="${peak.x}" y1="${peak.y}" y2="${h-pad}" stroke="#b97c20" stroke-dasharray="5 5"/><circle cx="${peak.x}" cy="${peak.y}" r="7" fill="#b87916"/><text x="${peak.x}" y="${peak.y-18}" text-anchor="${peak.x > w/2 ? "end" : "start"}" class="peak-label">${esc(readableMonth(peak.id))} · ${pct(peak.s.rate)}</text>` : "";
+  const takeaway = peak ? `<p class="trend-takeaway"><strong>Highest observed late rate: ${esc(readableMonth(peak.id))}.</strong> About ${fmt(100*peak.s.rate)} out of every 100 eligible orders arrived late (${fmt(peak.s.k)} / ${fmt(peak.s.n)} orders).</p>` : '<p>No month meets the selected minimum for a highest-month comparison.</p>';
+  const svg = `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Monthly late rate by purchase month"><title>Monthly late rate. Higher points mean a larger share of eligible orders arrived late.</title>${[0, 0.25, 0.5, 0.75, 1].map((t) => `<line x1="${pad}" x2="${w - pad}" y1="${y(t * max)}" y2="${y(t * max)}" stroke="#dce5e7"/><text x="${pad - 6}" y="${y(t * max) + 4}" text-anchor="end">${pct(t * max)}</text>`).join("")}${paths.map((path) => `<polyline points="${path.map((p) => p.x + "," + p.y).join(" ")}" fill="none" stroke="#08766d" stroke-width="3"/>`).join("")}${points
     .filter(Boolean)
     .map(
       (p) =>
@@ -104,12 +107,13 @@ function trendView() {
     )
     .join(
       "",
-    )}${data.map((r, i) => (i % Math.max(1, Math.ceil(data.length / 6)) === 0 || i === data.length - 1 ? `<text x="${x(i)}" y="${h - 10}" text-anchor="middle">${esc(readableMonth(r.id))}</text>` : "")).join("")}</svg>`;
+    )}${peakLabel}${data.map((r, i) => (i % Math.max(1, Math.ceil(data.length / 6)) === 0 || i === data.length - 1 ? `<text x="${x(i)}" y="${h - 10}" text-anchor="middle">${esc(readableMonth(r.id))}</text>` : "")).join("")}</svg>`;
   return panel(
-    "How delivery performance changed",
-    '<p>Each point is the share of eligible orders that missed their promised date in that purchase month. Higher means more late deliveries.</p><div class="line-chart" tabindex="0" role="region" aria-label="Scrollable monthly late-rate chart">' +
+    "Late deliveries by purchase month",
+    takeaway + '<p class="chart-reading-key">Higher line = more orders arriving late. Orders are grouped by purchase month.</p><p class="chart-axis-label">Eligible orders delivered late (%)</p><div class="line-chart" tabindex="0" role="region" aria-label="Scrollable monthly late-rate chart">' +
       svg +
       "</div>" +
+      `<p class="chart-scale">${peak ? "Highlighted month meets" : "No month meets"} the minimum of ${fmt(applied.minimum)} eligible orders. This is an observed comparison, not proof of a cause.</p>` +
       detailPanel("Read every month and denominator", trendViewDetails()),
   );
 }

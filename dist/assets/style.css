@@ -856,3 +856,9 @@ h1, main { scroll-margin-top: 104px; }
 .investigation-brief dd { margin: 4px 0 0; font-size: 13px; font-weight: 600; }
 .investigation-brief p { font-size: 12px; }
 @media(max-width:600px) { .delivery-journey { grid-template-columns: repeat(2,minmax(0,1fr)); } .delivery-journey li:nth-child(2)::after { display: none; } }
+
+.trend-takeaway { background: #f0f7f5; border-radius: 6px; padding: 12px 14px; font-size: 13px; }
+.trend-takeaway strong { color: #1d4b45; }
+.chart-reading-key { font-size: 13px; }
+.chart-axis-label { font-size: 12px; font-weight: 650; margin-bottom: 0; }
+.line-chart svg text.peak-label { fill: #885409; font-weight: 700; }

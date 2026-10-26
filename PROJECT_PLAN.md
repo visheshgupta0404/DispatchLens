@@ -205,3 +205,7 @@ Complete the agreed scope with a full rebuild, all-route desktop/mobile verifica
 ## 18. Final investigation context
 
 Add only context that improves the existing workflow: a code-native delivery milestone flow, fixed promise-window late-rate comparisons from existing verified timestamps, and expandable priority-group investigation briefs. Keep the overview compact. Show band coverage/uncertainty and stage eligibility; no claim that changing promises or stage timing causes an outcome. Reference SQL and regression checks are required. No new source or hosting is introduced.
+
+## 19. Plain-language trend reading
+
+State the chart question directly, explain higher means more late orders, label the highest qualifying month and show its numerator/denominator in a short takeaway. Retain exact monthly evidence and minimum-volume context.

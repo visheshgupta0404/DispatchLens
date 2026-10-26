@@ -57,6 +57,11 @@ for (const name of [
     assert(html.includes("Source identifiers"));
     assert.equal((html.match(/class="evidence-card"/g) || []).length, 12);
   }
+  if (name === "overviewView") {
+    assert(html.includes("Late deliveries by purchase month"));
+    assert(html.includes("About 19 out of every 100"));
+    assert(html.includes("Mar 2018 · 19.0%"));
+  }
   if (name === "delayView") {
     assert(html.includes('aria-label="Recorded delivery milestones"'));
     assert(html.includes("How do promise windows compare?"));
