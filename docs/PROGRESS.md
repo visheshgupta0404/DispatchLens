@@ -101,3 +101,9 @@ Removed inherited content-details margins from navigation groups, replaced tiny 
 ## Geography rate bars — 26 October 2026
 
 Added an amber state late-rate chart alongside the existing teal late-count chart. Both retain full names, applied filters, minimum eligible volume and late-order drill-through. Rate bars include Wilson intervals and a mix/causality qualification. Default highest rate matches SQL: Alagoas81/358 (22.6%); the action opens81 late orders with stateAL. Browser checked narrow width343/343, state drill-through and Back. Three JavaScript suites passed, including empty rendering. Refreshed Geography screenshot and added geography-rate.png.
+
+## Paired comparison charts — 26 October 2026
+
+Added a shared paired-bar presentation on Sellers, Geography and Products. Seller peers retain the original single-seller/same-destination contract. Destination peers omit the focal state filter; category peers omit the focal category filter and restrict both sides to single-category orders. All other applied filters stay in scope, with focal groups excluded from peers. Counts, 95% intervals, a common percentage scale and limited-sample labels are visible. Geography replaces the redundant standalone rate ranking instead of adding another section. Existing Delay stages, Customer experience and Validation already compare groups directly.
+
+SQL12 checks reproduce Alagoas81/358 versus5849/83338 and bed/bath/table648/8025 versus5265/75014. Rendering tests cover these counts, nonnegative peer populations and a state/category-filtered universe. Three JavaScript suites passed. Browser checked all three paired-chart pages at width343/343 with no page overflow and no captured warnings/errors. Current screenshots refreshed. Data and frozen validation unchanged.

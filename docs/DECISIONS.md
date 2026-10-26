@@ -79,3 +79,7 @@ The user authorised final enhancements where they improve clarity or extract mor
 ## 2026-10-26: Isolate navigation disclosure spacing
 
 Content details margins must not affect sidebar topic groups. Use explicit navigation spacing, readable title-case topic labels and native single-open accordion behavior to reduce clutter. Keep the keyboard focus indicator visible and constrain expanded navigation on short mobile screens.
+
+## 2026-10-26: Paired bars answer the requested comparison
+
+The user clarified that comparisons should appear across main routes. Use a shared paired late-rate chart on seller, destination and category pages, retaining explicit benchmark populations and denominators. Do not add unrelated charts to evidence records or change frozen validation. Omit the focal dimension filter only for its external benchmark and exclude the focal group from peers; disclose pooled-population limitations.

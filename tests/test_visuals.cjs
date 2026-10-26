@@ -63,9 +63,9 @@ for (const name of [
     assert(html.includes("Mar 2018 · 19.0%"));
   }
   if (name === "geographyView") {
-    assert(html.includes("Late-delivery rate by customer state"));
+    assert(html.includes("Destination versus other destinations"));
     assert(html.includes("81 late / 358 eligible"));
-    assert(html.includes("95% Wilson"));
+    assert(html.includes("95% interval"));
   }
   if (name === "delayView") {
     assert(html.includes('aria-label="Recorded delivery milestones"'));
@@ -78,6 +78,21 @@ for (const name of [
     assert(html.includes("Request carrier/service records before assigning responsibility"));
   }
 }
+const destination = vm.runInContext("dimensionComparisons('customer_state',stateName)",ctx)[0];
+assert.equal(destination.label,"Alagoas");
+assert.equal(destination.focal.n,358);
+assert.equal(destination.focal.k,81);
+assert.equal(destination.peer.n,83338);
+assert.equal(destination.peer.k,5849);
+for (const key of ["customer_state","category"]) {
+  const groups=vm.runInContext(`dimensionComparisons('${key}',String)`,ctx);
+  for (const g of groups) assert(g.peer.n >= 0 && g.peer.k >= 0 && g.peer.k <= g.peer.n);
+}
+vm.runInContext("applied={...applied,state:'AL',category:'bed_bath_table',minimum:1};filtered=Analytics.filterRows(rows,applied)",ctx);
+const limited = vm.runInContext("dimensionComparisons('customer_state',stateName)",ctx);
+assert.equal(limited.length,1);
+for (const g of limited) assert(g.peer.n > 0);
+vm.runInContext("applied=defaultFilters();filtered=rows",ctx);
 let entries = vm.runInContext("segmentEntries('geography')", ctx);
 assert(
   entries.every(

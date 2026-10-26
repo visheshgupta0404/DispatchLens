@@ -215,9 +215,9 @@ function segmentEntries(kind) {
 function sellerView() {
   return (
     panel(
-      "Which seller groups have the most late orders?",
-      `<p>Top eight seller–destination groups with at least ${fmt(applied.minimum)} usable completed orders, ranked by late-order count. A large bar means more affected orders, not proof of seller fault.</p>` +
-        chartRows("Late orders by seller group", segmentEntries("seller")) +
+      "How do priority seller groups compare?",
+      `<p>Six seller–destination groups with at least ${fmt(applied.minimum)} eligible orders, selected by late-order count. Compare each group’s late rate with other sellers serving the same destination.</p>` +
+        comparisonChart("Seller groups versus destination peers", segments(sellerKey).slice(0,6).map((x) => ({ label: sellerName(x.rs[0].seller_id) + " → " + stateName(x.rs[0].customer_state), focal: x.s, peer: x.p })), "Seller group", "Other sellers to the same destination") +
         '<p class="note">Seller references are stable display labels, not business names. Full source IDs, confidence intervals and comparison details are available below.</p>',
     ) +
     detailPanel(
@@ -226,13 +226,28 @@ function sellerView() {
     )
   );
 }
+function comparisonChart(title, comparisons, focalLabel, peerLabel) {
+  if (!comparisons.length) return empty("No groups meet the selected minimum volume.");
+  return `<figure class="comparison-chart" aria-label="${esc(title)}"><figcaption>${esc(title)}</figcaption><p class="chart-scale">Late-delivery rate · common scale 0–100%. Amber: ${esc(focalLabel)}. Teal: ${esc(peerLabel)}.</p>${comparisons.map((g) => `<section class="comparison-pair"><h3>${esc(g.label)}</h3>${[[focalLabel,g.focal,"amber"],[peerLabel,g.peer,"teal"]].map(([label,s,color]) => `<div class="comparison-series"><div><span>${esc(label)}</span><strong>${s.rate == null ? "Unavailable" : pct(s.rate)}</strong></div><div class="chart-track" aria-hidden="true"><span class="chart-fill ${color}" style="width:${s.rate == null ? 0 : Math.max(0,Math.min(100,100*s.rate))}%"></span></div><small>${fmt(s.k)} late / ${fmt(s.n)} eligible · 95% interval: ${pct(Analytics.wilson(s.k,s.n)[0])}–${pct(Analytics.wilson(s.k,s.n)[1])}${s.n < 50 ? " · Limited sample" : ""}</small></div>`).join("")}</section>`).join("")}<p class="note">Different order mixes can affect comparisons. Bars show observed rates, not causes. Missing peer rates remain unavailable.</p></figure>`;
+}
+function dimensionComparisons(key, label) {
+  const scope = { ...applied, [key === "customer_state" ? "state" : "category"]: "" },
+    universe = Analytics.filterRows(rows, scope).filter((r) => r.eligible && (key !== "category" || r.category_count === 1)),
+    total = Analytics.stats(universe),
+    all = new Map(Analytics.grouped(universe, (r) => r[key], 0).map((g) => [g.id,g.s]));
+  const focalGroups = Analytics.grouped(filtered.filter((r) => key !== "category" || r.category_count === 1), (r) => r[key], applied.minimum);
+  if (key === "customer_state") focalGroups.sort((a,b) => b.s.rate-a.s.rate || b.s.n-a.s.n || a.id.localeCompare(b.id));
+  return focalGroups.slice(0,6).map((g) => {
+    const excluded = all.get(g.id) || { k:0,n:0 }, n = total.n-excluded.n, k=total.k-excluded.k;
+    return { label: label(g.id), focal:g.s, peer:{n,k,rate:Analytics.ratio(k,n)} };
+  });
+}
 function geographyView() {
   const list = Analytics.grouped(
     filtered,
     (r) => r.customer_state,
     applied.minimum,
   );
-  const byRate = list.map((x) => ({ ...x, ci: Analytics.wilson(x.s.k, x.s.n) })).sort((a,b) => b.s.rate - a.s.rate || b.s.n - a.s.n || a.id.localeCompare(b.id));
   return (
     '<div class="geography-comparisons">' + panel(
       "Where are late orders concentrated?",
@@ -250,18 +265,7 @@ function geographyView() {
           })),
         ),
     ) +
-    panel(
-      "Where is the late-delivery rate highest?",
-      `<p>Top ten states by late rate, each with at least ${fmt(applied.minimum)} eligible orders. A high rate means a larger share missed the promise; a high count means more affected orders.</p>` +
-      chartRows("Late-delivery rate by customer state", byRate.slice(0,10).map((x) => ({
-        label: stateName(x.id),
-        value: x.s.rate,
-        color: "amber",
-        note: `${fmt(x.s.k)} late / ${fmt(x.s.n)} eligible · 95% Wilson: ${pct(x.ci[0])}–${pct(x.ci[1])}`,
-        action: { label: "See affected orders", spec: { route: "orders", state: x.id, outcome: "late" } },
-      })), { unit: "", format: pct }) +
-      '<p class="note">Small samples have greater uncertainty. Destination, seller, category and period mix can affect rates; this is not proof of a geographic cause.</p>',
-    ) + '</div>' +
+    panel("Compare destination late rates", `<p>Six states with the highest observed late rates and at least ${fmt(applied.minimum)} eligible orders. Compare each with orders going to other states.</p>` + comparisonChart("Destination versus other destinations", dimensionComparisons("customer_state", stateName), "This destination", "Other destinations") + '<p>Other destinations retain the period, seller and category filters, excluding the focal state. This is not a matched geographic comparison.</p>') + '</div>' +
     panel(
       "Compare origin and destination states",
       chartRows("Late orders by geographic pair", segmentEntries("geography")) +
@@ -292,6 +296,7 @@ function productView() {
           })),
         ),
     ) +
+    panel("Compare categories directly", comparisonChart("Category versus other categories", dimensionComparisons("category", pretty), "This category", "Other single-category orders") + '<p>Other categories retain period, destination and seller filters, excluding the focal category. Multi-category orders are excluded from both sides.</p>') +
     panel(
       "What freight charges were recorded?",
       chartRows(

@@ -120,3 +120,7 @@ Removed inherited content-details margins from navigation groups, replaced tiny 
 ## Geography rate bars — 26 October 2026
 
 Added an amber state late-rate chart alongside the existing teal late-count chart. Both retain full names, applied filters, minimum eligible volume and late-order drill-through. Rate bars include Wilson intervals and a mix/causality qualification. Default highest rate matches SQL: Alagoas81/358 (22.6%); the action opens81 late orders with stateAL. Browser checked narrow width343/343, state drill-through and Back. Three JavaScript suites passed, including empty rendering. Refreshed Geography screenshot and added geography-rate.png.
+
+## Paired comparison verification — 26 October 2026
+
+SQL12 reproduces default Alagoas81/358 versus5849/83338 for other destinations, and bed_bath_table648/8025 versus5265/75014 for other single-category orders. Browser shows the same values plus seller first group50/207 versus1381/10549. Rendering checks include full/empty views, invalid widths and nonnegative peer counts, with a filtered AL/category scope retaining outside-state peers. Routing, SQL/UI parity and rendering suites passed. All three changed pages measured343/343 document/client width in the checked narrow layout; no captured browser warnings/errors. Existing stage/review/validation comparisons remain unchanged.

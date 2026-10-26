@@ -890,3 +890,12 @@ h1, main { scroll-margin-top: 104px; }
 
 .geography-comparisons { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px; align-items: start; }
 @media(max-width:1200px) { .geography-comparisons { grid-template-columns: 1fr; gap: 0; } }
+
+.comparison-chart { margin: 18px 0; }
+.comparison-chart figcaption { font-size: 15px; font-weight: 650; }
+.comparison-pair { margin: 20px 0; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+.comparison-pair h3 { font-size: 14px; margin: 0 0 12px; }
+.comparison-series { margin: 10px 0; }
+.comparison-series > div:first-child { display: flex; justify-content: space-between; gap: 16px; font-size: 12px; margin-bottom: 5px; }
+.comparison-series small { display: block; color: var(--muted); font-size: 11px; margin-top: 5px; }
+.comparison-series .chart-track { height: 10px; }
