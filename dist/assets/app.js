@@ -316,7 +316,11 @@ function render() {
   document.querySelectorAll("nav a").forEach((a) => {
     const selected = a.dataset.route === route;
     a.classList.toggle("active", selected);
-    if (selected) a.setAttribute("aria-current", "page");
+    if (selected) {
+      a.setAttribute("aria-current", "page");
+      const group = a.closest("details.nav-group");
+      if (group) group.open = true;
+    }
     else a.removeAttribute("aria-current");
     a.href = routeURL(a.dataset.route);
   });

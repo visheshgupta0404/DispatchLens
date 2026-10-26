@@ -209,3 +209,7 @@ Add only context that improves the existing workflow: a code-native delivery mil
 ## 19. Plain-language trend reading
 
 State the chart question directly, explain higher means more late orders, label the highest qualifying month and show its numerator/denominator in a short takeaway. Retain exact monthly evidence and minimum-volume context.
+
+## 20. Expandable sidebar topics
+
+Use keyboard-accessible topic disclosures in the sidebar. Open the current route group when rendering and preserve independently expandable groups. Keep mobile menu behavior and filter-preserving links.

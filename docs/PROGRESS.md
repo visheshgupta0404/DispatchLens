@@ -89,3 +89,7 @@ SQL/UI parity now checks promise bands for all context-reference scopes, includi
 ## Clearer monthly chart — 26 October 2026
 
 Renamed the trend to Late deliveries by purchase month, added a dynamic plain-language highest-month takeaway and an amber labelled marker, and rounded the percentage scale to readable steps. Default message: March 2018, about 19 of every 100 eligible orders late (1,328/7,003). Qualification respects the applied minimum. Exact monthly evidence remains expandable. Rendering/routing/SQL-parity checks passed; browser confirmed the annotation and narrow-layout width288/288. Updated overview screenshot and focused trend preview. Also repaired incorrectly encoded static header symbols. Analytical definitions and data remain unchanged.
+
+## Sidebar topic dropdowns — 26 October 2026
+
+Converted Overview, Analysis, Investigation and Methodology into native expandable topic groups. Selecting a page opens its containing group; users can expand or collapse groups with pointer or keyboard. Existing mobile Browse pages menu remains available. Browser checks confirmed Analysis expands, Sellers navigation works and Enter collapses its child links. Routing and rendering suites passed. No data or metric changes.
