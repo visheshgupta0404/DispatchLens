@@ -66,8 +66,8 @@ for (const name of [
     assert(html.includes("paired vertical bars"));
     const key={sellerView:'seller_id',geographyView:'customer_state',productView:'category'}[name];
     const expected=vm.runInContext(`allComparisonGroups('${key}').length`,ctx);
-    assert.equal((html.match(/<rect /g)||[]).length,12+expected);
-    assert(html.includes('Every qualifying group is included.'));
+    assert.equal((html.match(/<rect /g)||[]).length,12+Math.min(15,expected));
+    assert(html.includes('data-comparison-count'));
     assert(!/height="-/.test(html));
   }
   if (name === "geographyView") {
@@ -87,6 +87,13 @@ for (const name of [
   }
 }
 const destination = vm.runInContext("dimensionComparisons('customer_state',stateName)",ctx)[0];
+for (const requested of [1,15,26,9999]) {
+  const html=vm.runInContext(`allGroupChart('customer_state',stateName,'States',${requested})`,ctx);
+  const available=vm.runInContext("allComparisonGroups('customer_state').length",ctx);
+  assert.equal((html.match(/<rect /g)||[]).length,Math.min(requested,available));
+  assert(!html.includes('max-width:none'));
+  assert(!/NaN|Infinity|height="-/.test(html));
+}
 assert.equal(destination.label,"Alagoas");
 assert.equal(destination.focal.n,358);
 assert.equal(destination.focal.k,81);

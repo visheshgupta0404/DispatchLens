@@ -22,3 +22,5 @@ Cleanup rebuild passed 20 Python tests and all three JavaScript suites. Document
 
 ## All-group comparisons — 26 October 2026
 Added leading side-by-side charts for every qualifying state, seller and category, sorted by observed late rate. The focal dimension filter is cleared explicitly; other filters remain applied. Single-seller/category attribution and the selected minimum are preserved. Exact counts and Wilson intervals remain available. All three JavaScript suites passed, including group completeness under a state filter. Local geography browser check showed 26 qualifying states with readable scrolling columns.
+
+Comparison refinement: count sliders default to 15 qualifying groups (or the available count when fewer). Columns compact within the container; the scale remains fixed across count changes. Chart horizontal scrolling removed. JavaScript suites passed; browser verified 2 and 26 state bars and no chart overflow at the narrow viewport.

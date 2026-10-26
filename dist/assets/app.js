@@ -340,6 +340,17 @@ function render() {
       validation: validationView,
     }[route] || overview
   )();
+  document.querySelectorAll('[data-comparison-count]').forEach(input => {
+    input.addEventListener('input', () => {
+      const key=input.dataset.comparisonCount, figure=input.closest('figure');
+      comparisonCounts[key]=Number(input.value);
+      const config={customer_state:[stateName,'States'],seller_id:[sellerName,'Sellers'],category:[pretty,'Categories']}[key];
+      const template=document.createElement('template');
+      template.innerHTML=allGroupChart(key,...config);
+      figure.querySelector('[data-comparison-body]').innerHTML=template.content.querySelector('[data-comparison-body]').innerHTML;
+      figure.querySelector('output').textContent=input.value;
+    });
+  });
   $("#outcome")?.addEventListener("change", (e) => {
     outcome = e.target.value;
     page = 0;

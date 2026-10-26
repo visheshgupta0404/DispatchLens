@@ -567,12 +567,11 @@ table th {
 }
 .line-chart {
   width: 100%;
-  overflow-x: auto;
   padding: 10px 0;
 }
 .line-chart svg {
   width: 100%;
-  min-width: 720px;
+  min-width: 0;
   display: block;
 }
 .line-chart svg text {
@@ -725,7 +724,7 @@ table th {
   gap: 18px;
 }
 .summary-charts .line-chart svg {
-  min-width: 600px;
+  min-width: 0;
 }
 .intro {
   margin-bottom: 14px;
@@ -903,8 +902,10 @@ h1, main { scroll-margin-top: 104px; }
 .column-legend { display: flex; flex-wrap: wrap; gap: 12px 24px; margin: 18px 0 8px; font-size: 12px; }
 .column-legend span { display: flex; align-items: center; gap: 8px; }
 .column-legend i { width: 10px; height: 10px; border-radius: 2px; flex-shrink: 0; }
-.column-scroll { overflow-x: auto; width: 100%; }
-.column-scroll svg { display: block; width: 100%; min-width: 760px; }
+.column-scroll { width: 100%; min-width: 0; }
+.column-scroll svg { display: block; width: 100%; min-width: 0; height: auto; }
+.comparison-control { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 18px 0; font-weight: 600; }
+.comparison-control input { flex: 1 1 180px; min-width: 0; accent-color: #08766b; }
 .column-scroll svg text { font: 14px 'Segoe UI',Arial,sans-serif; fill: #526774; }
 .column-scroll svg .column-value { font-size: 13px; font-weight: 700; fill: #263e48; }
 .column-scroll svg .column-sample { font-size: 12px; fill: #647784; }

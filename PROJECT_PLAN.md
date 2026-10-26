@@ -52,3 +52,5 @@ Keep runtime artifacts in dist, preparation in scripts, analytical SQL in sql an
 Excluded: live tracking, login, carrier rankings, machine-learning prediction, unrelated datasets and unsupported business-benefit claims.
 
 Latest refinement: all qualifying states, sellers and categories can be compared together in shared-scale charts; exact counts and uncertainty are retained.
+
+Comparison refinement: count sliders default to 15 qualifying groups (or the available count when fewer). Columns compact within the container; the scale remains fixed across count changes. Chart horizontal scrolling removed. JavaScript suites passed; browser verified 2 and 26 state bars and no chart overflow at the narrow viewport.
