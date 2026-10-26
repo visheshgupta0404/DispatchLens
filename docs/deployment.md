@@ -8,7 +8,7 @@ The user authorised public hosting on 26 October 2026. The source repository sta
 
 The workflow in .github/workflows/pages.yml runs on main changes to dist, tests or the workflow, and supports manual dispatch. It checks analytical SQL reference parity, routing/loading behavior and visual rendering, then uploads only dist and deploys to the github-pages environment. Documentation-only commits do not redeploy the site.
 
-Raw CSVs, the local SQLite database, credentials and private project documentation are outside the artifact. The adapted data license and attribution are included. Relative asset/data paths and hash routes support the /DispatchLens/ project subpath and direct-link reloads.
+Raw CSVs, the local SQLite database, credentials and private project documentation and tests/fixtures are outside the artifact. The adapted data license and attribution are included. Relative asset/data paths and hash routes support the /DispatchLens/ project subpath and direct-link reloads.
 
 ## Verification
 
@@ -29,4 +29,4 @@ Rebuild and verify locally when changing analytical data. Push reviewed dashboar
 
 This is a historical portfolio dashboard, not a live shipment service. Static data volume and the documented analytical/source limitations still apply.
 
-Final publishing workflow verification: run https://github.com/visheshgupta0404/DispatchLens/actions/runs/40276552547 succeeded for commit5aba9c3 with no annotations. This run uses Node.js24-compatible official action releases and Ubuntu24.04. All five public scripts/styles match the source after Git line-ending normalization.
+Final publishing workflow verification: run https://github.com/visheshgupta0404/DispatchLens/actions/runs/40276552547 succeeded for commit 5aba9c3 with no annotations. This run uses Node.js 24 compatible official action releases and Ubuntu 24.04. All five public scripts/styles match the source after Git line-ending normalization.

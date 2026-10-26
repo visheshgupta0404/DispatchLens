@@ -1,19 +1,51 @@
-data/raw/
-data/processed/
-__pycache__/
-*.pyc
-.venv/
-.env
-.env.*
-!.env.example
-node_modules/
+# Private inputs and local analytical outputs
+/data/raw/
+/data/processed/
+/.local/
+/exports/
+/docs/screenshots/
+/tmp/
+/temp/
 *.sqlite
 *.sqlite3
 *.db
-*.log
+
+# Secrets (a sanitised example may be committed)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
 .pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.coverage
+htmlcov/
+
+# Dependencies, local hosting and editor state
+node_modules/
+.vercel/
+.openai/local/
+.vscode/
+.idea/
+
+# Logs, temporary exports and operating-system files
+*.log
+*.tmp
+*.bak
+.export-*
+*.zip
+*.7z
 .DS_Store
 Thumbs.db
-.openai/local/
+Desktop.ini
 
-.vercel/
+# dist/ is intentionally tracked: GitHub Pages serves its verified static files.
+# tests/fixtures/ is intentionally tracked: CI checks exported metrics against SQL.

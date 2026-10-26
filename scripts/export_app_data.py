@@ -176,6 +176,8 @@ def main():
     db.row_factory = sqlite3.Row
     out = ROOT / "dist/data"
     out.mkdir(parents=True, exist_ok=True)
+    fixtures = ROOT / "tests/fixtures"
+    fixtures.mkdir(parents=True, exist_ok=True)
     rows = [dict(x) for x in db.execute("SELECT * FROM order_facts ORDER BY order_id")]
     fields = [
         "order_id",
@@ -313,7 +315,7 @@ def main():
             }
         )
     atomic_text(
-        out / "context_reference.json",
+        fixtures / "context_reference.json",
         json.dumps(context_refs, indent=2),
         encoding="utf-8",
     )
@@ -338,7 +340,7 @@ def main():
             }
         )
     atomic_text(
-        out / "filter_reference.json", json.dumps(refs, indent=2), encoding="utf-8"
+        fixtures / "filter_reference.json", json.dumps(refs, indent=2), encoding="utf-8"
     )
     atomic_text(
         ROOT / "docs/temporal_validation.json",

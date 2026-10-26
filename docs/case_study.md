@@ -6,7 +6,7 @@ Which recurring delivery problems should an e-commerce operations team investiga
 
 ## Data and scope
 
-Official Olist Brazilian E-Commerce dataset, version 2: 99,441 orders, 112,650 item rows and 99,224 review records. Main reporting cohorts are January 2017–June 2018. The source is Brazilian; these rates are not estimates for India. Olist supplies the promised and actual dates, handoff milestones, sellers and reviews needed for this question. See the [Indian alternatives review](india_dataset_review.md) and [source manifest](source_manifest.json).
+Official Olist Brazilian E-Commerce dataset, version 2: 99,441 orders, 112,650 item rows and 99,224 review records. Main reporting cohorts are January 2017–June 2018. The source is Brazilian; these rates are not estimates for India. Olist supplies the promised and actual dates, handoff milestones, sellers and reviews needed for this question. For an Indian employer, the workflow would need its own operational data and validated definitions. See the [source manifest](source_manifest.json).
 
 ## Analytical approach
 
@@ -37,7 +37,7 @@ The unrestricted low-score comparison is 64.2% for reviewed late orders versus 9
 
 ## Validation and quality
 
-Twenty Python tests check chronology boundaries, join grain, integer-cent reconciliation, export privacy and cutoff visibility. Three JavaScript suites check SQL/UI parity, route/loading behavior and chart rendering. The final browser pass covers all ten routes on desktop/mobile, drill-through, reload, Back, timelines and downloaded CSV reconciliation. See the [release checklist](showcase_checklist.md) and [verification record](verification.md).
+Twenty Python tests check chronology boundaries, join grain, integer-cent reconciliation, export privacy and cutoff visibility. Three JavaScript suites check SQL/UI parity, route/loading behavior and chart rendering. The final browser pass covers all ten routes on desktop/mobile, drill-through, reload, Back, timelines and downloaded CSV reconciliation. See the [verification record](verification.md).
 
 The frozen study selects sellers using 2017 outcomes visible before 1 February 2018 and evaluates February–June 2018; January is a maturation gap. Reviews do not influence selection. Rules and results are [inspectable](temporal_validation.json).
 

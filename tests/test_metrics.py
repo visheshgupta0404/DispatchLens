@@ -230,7 +230,7 @@ class ReconciliationTests(unittest.TestCase):
         self.assertEqual(len(set(r["order_id"] for r in self.rows)), len(self.rows))
 
     def test_filter_sql_parity(self):
-        for ref in json.loads((ROOT / "dist/data/filter_reference.json").read_text()):
+        for ref in json.loads((ROOT / "tests/fixtures/filter_reference.json").read_text()):
             rows = [
                 r
                 for r in self.rows
@@ -280,6 +280,12 @@ class ReconciliationTests(unittest.TestCase):
         )
 
     def test_no_private_fields_exported(self):
+        runtime_files = {month + ".json" for month in self.meta["months"]} | {
+            "metadata.json", "quality.json", "validation.json", "LICENSE.md"
+        }
+        self.assertEqual(
+            {path.name for path in (ROOT / "dist/data").iterdir()}, runtime_files
+        )
         for key in [
             "customer_id",
             "customer_unique_id",

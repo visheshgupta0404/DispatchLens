@@ -16,7 +16,7 @@ const scope = (f) =>
     (r) => r.purchase_month >= f.start && r.purchase_month <= f.end,
   );
 for (const ref of JSON.parse(
-  fs.readFileSync("dist/data/filter_reference.json", "utf8"),
+  fs.readFileSync("tests/fixtures/filter_reference.json", "utf8"),
 )) {
   const s = A.stats(A.filterRows(scope(ref), { state: ref.state }));
   assert.equal(s.n, ref.sql.eligible);
@@ -24,7 +24,7 @@ for (const ref of JSON.parse(
   assert.equal(s.cents, ref.sql.cents);
 }
 for (const ref of JSON.parse(
-  fs.readFileSync("dist/data/context_reference.json", "utf8"),
+  fs.readFileSync("tests/fixtures/context_reference.json", "utf8"),
 )) {
   const rows = A.filterRows(scope(ref.filters), ref.filters),
     s = A.stats(rows),
@@ -61,7 +61,7 @@ for (const ref of JSON.parse(
     );
 }
 for (const ref of JSON.parse(
-  fs.readFileSync("dist/data/context_reference.json", "utf8"),
+  fs.readFileSync("tests/fixtures/context_reference.json", "utf8"),
 )) {
   const rows = A.filterRows(scope(ref.filters), ref.filters),
     reviews = A.reviews(rows);
