@@ -1,8 +1,8 @@
 # DispatchLens progress
 
-## Current status — local showcase complete, 2026-10-26
+## Current status — live GitHub Pages showcase, 2026-10-26
 
-The agreed local portfolio scope is complete. Full rebuild passed 20 Python tests and all three JavaScript suites. All ten routes were browser-checked on desktop and mobile; navigation, reload/Back, timelines, filter boundaries and downloaded CSV reconciliation were verified. Current screenshots, case study, README, demo and interview materials are delivered. See [release checklist](showcase_checklist.md) and [verification](verification.md). Hosting remains explicitly deferred; there is no public demo URL or zero-defect/production-service claim.
+The agreed local portfolio scope is complete. Full rebuild passed 20 Python tests and all three JavaScript suites. All ten routes were browser-checked on desktop and mobile; navigation, reload/Back, timelines, filter boundaries and downloaded CSV reconciliation were verified. Current screenshots, case study, README, demo and interview materials are delivered. See [release checklist](showcase_checklist.md) and [verification](verification.md). The user subsequently authorised hosting; the public website is https://visheshgupta0404.github.io/DispatchLens/ and the source repository remains private. There is no zero-defect/production-service claim.
 
 ## 2026-10-25 — analytical workflow implemented and verified locally
 
@@ -115,3 +115,7 @@ User clarified vertical side-by-side comparison bars. Converted the shared Selle
 ## GitHub Pages deployment authorised — 26 October 2026
 
 The user explicitly requested a live GitHub Pages website, superseding the earlier local-only hosting preference. GitHub settings confirmed Actions-based Pages is available with the repository private. Source set to GitHub Actions. Added a workflow that runs three JavaScript checks and uploads only dist; raw data, database and private documentation are not website artifacts. Live publication remains pending until workflow and browser verification succeed.
+
+## Public deployment verified — 26 October 2026
+
+GitHub Actions run 40276030786 succeeded and published https://visheshgupta0404.github.io/DispatchLens/. Public HTTP checks passed for the root, app JavaScript, metadata, March 2018 data and license. All ten routes loaded with populated content and width1265/1265. Summary shows 5,930/83,696 late; filtered product example 300/294/27 matches. Queue drill-through, reload, timeline and CSV download work; all 50 downloaded order IDs reconcile to SQL. No captured browser warnings/errors. AGENTS.md, docs/source_manifest.json and raw-data paths returned 404 from the site. GitHub metadata reconfirmed repository private. Updated guides and public screenshot. Official action releases updated to Node.js 24 compatible versions and Ubuntu 24.04 pinned to avoid runtime/migration warnings.

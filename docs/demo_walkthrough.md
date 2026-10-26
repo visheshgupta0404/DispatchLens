@@ -2,6 +2,8 @@
 
 Start the local server from the repository root: `python -m http.server 8765 --bind 127.0.0.1 --directory dist`. Open http://127.0.0.1:8765/#overview. Use the existing server if it is already running. Reset filters and close the filter panel before presenting; do not rebuild during the demo. On mobile, open **Browse pages** to navigate.
 
+For the hosted demo, open https://visheshgupta0404.github.io/DispatchLens/. Local serving remains optional.
+
 First, open **Filter this analysis** whenever changing filters. Exact tables and IDs are available under expandable evidence.
 
 1. Open Summary with January 2017-June 2018, all states/sellers/categories. Start with 5,930/83,696 late (7.09%), seven-day median lateness and 2,737 late orders over seven days. Explain exclusions.
@@ -12,7 +14,7 @@ First, open **Filter this analysis** whenever changing filters. Exact tables and
 6. Open Sellers/Geography or Queue to review observed volume, Wilson intervals and external peers. Explain that minimum 50 is a disclosed project policy.
 7. Open Validation separately: fixed 2017 selection, February-June 2018 evaluation, 12.6% late coverage versus 9.7% for volume ranking. Quality shows independent timestamp exceptions and coverage.
 
-Close with an investigation proposal, not a fault or savings claim. Source code and SQL remain private; hosting is deferred by choice.
+Close with an investigation proposal, not a fault or savings claim. Source code and SQL remain private; the dashboard is publicly hosted through GitHub Pages.
 
 Explain a chart before opening its detailed table: its scale, denominator and operational question. Seller references are display labels rather than actual company names.
 
@@ -24,6 +26,6 @@ The default first queue card is Seller 0367 to Rio de Janeiro: 50 late / 207 eli
 
 Close with: “The project demonstrates a reproducible investigation workflow, from audited source data and SQL definitions to priority groups and individual order evidence. The next operational step would be collecting carrier and process evidence; the current data does not establish causes or financial savings.”
 
-Do not present the localhost URL as a public link. A recording is an optional way to share the walkthrough; no recording has been produced as part of this release.
+Use https://visheshgupta0404.github.io/DispatchLens/ as the public link; localhost remains local-only. A recording is an optional way to share the walkthrough; no recording has been produced as part of this release.
 
 Optional final refinements: use the delivery journey to explain purchase, approval, carrier handoff and delivery; the promised date is a separate benchmark. The promise-window chart below compares late rates, not the causal effect of giving longer promises. In Priority queue, expand Investigation brief to explain severity, independently eligible stage medians and the proposed next investigation before opening orders.

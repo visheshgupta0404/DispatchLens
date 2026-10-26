@@ -2,9 +2,9 @@
 
 A historical delivery-delay investigation workspace built with Python, SQLite and a static web interface. It helps an operations manager prioritise recurring problems, inspect the supporting orders and export an investigation list.
 
-**Local showcase release — 26 October 2026.** The agreed local scope is complete; hosting remains deferred. See the [release checklist](docs/showcase_checklist.md) for verified checks and limits.
+**Live showcase — 26 October 2026.** [Open DispatchLens](https://visheshgupta0404.github.io/DispatchLens/). Published through GitHub Pages; the source repository remains private. See the [release checklist](docs/showcase_checklist.md) for verified checks and limits.
 
-![DispatchLens overview](docs/screenshots/release/overview.png)
+![DispatchLens overview](docs/screenshots/release/live-overview.png)
 
 Start with the [case study](docs/case_study.md), [five-minute demo](docs/demo_walkthrough.md), or [interview guide](docs/interview_guide.md). [All current screenshots](docs/screenshots/release/README.md) are available for a portfolio walkthrough.
 
@@ -66,7 +66,7 @@ The SQLite database is local and ignored. Shared analytical helpers keep definit
 
 [Olist Brazilian E-Commerce Public Dataset](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce), official version 2, [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). [Manifest](docs/source_manifest.json) records retrieval, file sizes and SHA-256 hashes. [Adapted data notice](dist/data/LICENSE.md) describes changes and licensing. Payments and geolocation are outside the analysis.
 
-The GitHub repository remains **private**. Source access for recruiters must be granted explicitly by the owner. There is no hosted public demo in this release; present locally or use the screenshot walkthrough. Raw source files, credentials and local databases are ignored.
+The GitHub repository remains **private**. Source access for recruiters must be granted explicitly by the owner. The public dashboard is hosted on GitHub Pages; only the dist artifact is published. Raw source files, credentials and local databases are ignored.
 
 ## Limitations
 

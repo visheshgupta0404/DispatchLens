@@ -1,6 +1,6 @@
-# Local showcase release checklist
+# Showcase release checklist
 
-Release review: 26 October 2026. Status: complete for the agreed local portfolio scope. Hosting is excluded by the user's explicit preference. This checklist records verification, not a guarantee of zero defects or production readiness.
+Release review: 26 October 2026. Status: complete for the agreed local portfolio scope. The user subsequently authorised GitHub Pages; hosted verification is complete. This checklist records verification, not a guarantee of zero defects or production readiness.
 
 | Gate | Result | Evidence |
 | --- | --- | --- |
@@ -19,7 +19,7 @@ Release review: 26 October 2026. Status: complete for the agreed local portfolio
 | Keyboard navigation | Checked flow passed | Skip link focuses main content without changing route/filter URL; route transitions focus heading |
 | Browser error log | Clear in checked flow | No captured warnings/errors in the final browser checks |
 | Portfolio handoff | Complete | Current screenshots, README, case study, demo walkthrough and interview guide |
-| Hosting | Deliberately deferred | Local demo is the delivery scope; no public availability claimed |
+| Hosting | Verified | https://visheshgupta0404.github.io/DispatchLens/; GitHub Actions success and public browser checks |
 
 ## Showcase materials
 
@@ -38,3 +38,7 @@ Before an interview, the owner should rehearse the walkthrough and explain the S
 ## Final context refinement, 26 October 2026
 
 Delivery journey, fixed promise-window comparisons and expandable priority briefs were added after the initial release checklist. Full rebuild passed again. Promise-band counts/rates match SQL for default, filtered, Unknown-category and empty scopes; integer boundaries, invalid values and empty denominators have checks. The default brief matches SQL (27/50 severe, median lateness 9.5, pre 3.8/post 29.3 elapsed days). Changed pages and expanded brief were checked on desktop/mobile without page overflow; late-order drill-through and empty-cohort behavior remain correct. No captured browser warnings/errors in this flow. The overview and fixed validation remain unchanged.
+
+## Public hosting verification
+
+User authorised GitHub Pages on 26 October 2026. First deployment succeeded in run 40276030786. Public root/assets/data/license returned 200, all ten routes loaded, filtered example and timeline matched, and downloaded order IDs reconciled to SQL. Repository remains private; only dist is the publishing artifact. See [deployment notes](deployment.md).

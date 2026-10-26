@@ -1,6 +1,6 @@
 # DispatchLens — Delivery Delay Investigator
 
-Status: agreed local portfolio scope completed and release-checked on 2026-10-26. Source audit, SQL model, findings, fixed validation, focused interface, automated checks, browser verification and showcase materials are delivered. Hosting is explicitly deferred by the user. See docs/showcase_checklist.md for completion evidence and limitations.
+Status: agreed local portfolio scope completed and release-checked on 2026-10-26. Source audit, SQL model, findings, fixed validation, focused interface, automated checks, browser verification and showcase materials are delivered. The user subsequently authorised GitHub Pages; public deployment is verified. See docs/showcase_checklist.md for completion evidence and limitations.
 
 ## 1. Purpose and user
 
@@ -168,7 +168,7 @@ At each stage write a brief explanation of what changed, why it matters and how 
 - Filters, search, navigation and exports work with actual data; empty states are readable.
 - A later-period validation report exists whether or not the findings persist.
 - Three substantive findings are written only if supported by the data; recommendations are labelled as proposals.
-- The local app loads successfully and the underlying source is organised for a recruiter to inspect. Hosted verification is deferred under the user's explicit local-only delivery preference.
+- The local app loads successfully and the underlying source is organised for a recruiter to inspect. GitHub Pages publication is now explicitly authorised and verified.
 - Interview documentation explains joins, grain, eligibility, confounding, validation and limitations using this project's actual examples.
 
 ## 12. Scope boundaries
@@ -221,3 +221,7 @@ Show distinct bar charts for affected-order volume and late-delivery rate. Rank 
 ## 22. Direct comparisons across analytical routes
 
 Use paired vertical bars on a shared zero-based percentage scale for priority sellers versus destination peers, destinations versus other destinations, and categories versus other single-category orders. Preserve volume charts where useful. Existing late/on-time stage and review comparisons and frozen validation baseline remain available. Keep order evidence and quality views focused rather than forcing unsuitable charts.
+
+## 23. Public GitHub Pages delivery
+
+The user authorised public GitHub Pages hosting on 26 October 2026, superseding local-only delivery. Publish only dist after the JavaScript checks, keep the repository private, and verify public assets, routes, filters, evidence and exports. The public URL is https://visheshgupta0404.github.io/DispatchLens/.

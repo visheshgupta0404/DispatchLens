@@ -20,22 +20,22 @@ concurrency:
 
 jobs:
   deploy:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Check out verified dashboard
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7.0.1
       - name: Check analytical parity and interface regressions
         run: |
           node tests/test_js_parity.cjs
           node tests/test_routes.cjs
           node tests/test_visuals.cjs
       - name: Configure GitHub Pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6.0.0
       - name: Upload dashboard only
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5.0.0
         with:
           path: dist
       - name: Publish website

@@ -49,7 +49,7 @@ DispatchLens is a historical delivery-investigation project using 99,441 Olist o
 5. Trace which outcomes were visible at the frozen cutoff and explain the volume baseline.
 6. Describe how you would adapt the definitions to an Indian employer's actual order and shipment data.
 
-Use the [case study](case_study.md), [demo guide](demo_walkthrough.md) and [release checklist](showcase_checklist.md) for evidence. The local release is complete; a production deployment, service monitoring and broader browser/accessibility certification are outside its claims.
+Use the [case study](case_study.md), [demo guide](demo_walkthrough.md) and [release checklist](showcase_checklist.md) for evidence. The public portfolio dashboard is available through GitHub Pages. Production-service monitoring and broad browser/accessibility certification remain outside its claims.
 
 
 **What improved during refinement?** Main findings now lead into focused routes. Freight/product/timestamp fields are used more fully, blank categories are normalised and tests cover the wiring as well as formulas: late-only evidence, category peers, direct links, stale responses and retries. Additional data is evaluated for operational usefulness rather than volume alone.

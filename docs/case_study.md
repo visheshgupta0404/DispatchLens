@@ -43,6 +43,6 @@ The frozen study selects sellers using 2017 outcomes visible before 1 February 2
 
 ## Limits and handoff
 
-This is a local portfolio case study, not a live shipment service. Source extraction time/timezone and status histories are incomplete; carriers are not identified. Rates and durations do not establish responsibility, savings or lost revenue. Broad periods load roughly 32 MB of derived JSON; production-scale use would need a different serving strategy.
+This is a hosted historical portfolio case study, not a live shipment service. Source extraction time/timezone and status histories are incomplete; carriers are not identified. Rates and durations do not establish responsibility, savings or lost revenue. Broad periods load roughly 32 MB of derived JSON; production-scale use would need a different serving strategy.
 
-The repository remains private and hosting is deliberately deferred. A recruiter can inspect a supervised local demo or screenshots, with source access granted separately by the owner. Adapted data retains CC BY-NC-SA 4.0 attribution and noncommercial/ShareAlike conditions.
+The [public dashboard](https://visheshgupta0404.github.io/DispatchLens/) is hosted on GitHub Pages. The repository remains private; source access is granted separately by the owner. Adapted data retains CC BY-NC-SA 4.0 attribution and noncommercial/ShareAlike conditions.
