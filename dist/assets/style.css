@@ -956,3 +956,6 @@ h1, main { scroll-margin-top: 104px; }
 
 .comparison-readout { min-height:40px; padding:12px 14px; border:1px solid #e2ebef; border-radius:8px; background:#f7fafb; color:#355a69; font-size:13px; line-height:1.5; }
 .explorer-chart .explorer-axis-name { fill:#496370; }
+h1[tabindex="-1"]:focus {
+  outline: none;
+}
