@@ -134,3 +134,5 @@ Browser checked all three default vertical plots: twelve bars each and document/
 ## Public GitHub Pages verification — 26 October 2026
 
 Published https://visheshgupta0404.github.io/DispatchLens/ through Actions run40276030786 (success). All ten routes loaded with populated content and document/client width1265/1265. Public default summary5930/83696; filtered March2018/SP/bed_bath_table300/294/27. Queue-to-late-orders, reload, CSV download and known six-day-late timeline passed. All50 downloaded CSV IDs reconciled to local SQL. Root, assets/app.js, metadata, March2018 shard and license returned200; AGENTS.md, source manifest and raw CSV paths returned404. GitHub metadata confirms repository private. No captured browser warnings/errors in the hosted flow. Live screenshot: screenshots/release/live-overview.png. Deployment uploads dist only and does not publish the complete source repository.
+
+Final Pages run40276552547 succeeded for commit5aba9c3 with no annotations after action runtime upgrades. All five published scripts/styles matched the verified source after Git line-ending normalization.

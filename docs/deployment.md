@@ -28,3 +28,5 @@ First successful run: https://github.com/visheshgupta0404/DispatchLens/actions/r
 Rebuild and verify locally when changing analytical data. Push reviewed dashboard changes to main; inspect the Pages workflow before claiming the update is live. To roll back a faulty release, revert the relevant change and push main, then verify the resulting deployment. GitHub's Pages settings can unpublish the website without changing repository visibility.
 
 This is a historical portfolio dashboard, not a live shipment service. Static data volume and the documented analytical/source limitations still apply.
+
+Final publishing workflow verification: run https://github.com/visheshgupta0404/DispatchLens/actions/runs/40276552547 succeeded for commit5aba9c3 with no annotations. This run uses Node.js24-compatible official action releases and Ubuntu24.04. All five public scripts/styles match the source after Git line-ending normalization.

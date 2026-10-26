@@ -119,3 +119,5 @@ The user explicitly requested a live GitHub Pages website, superseding the earli
 ## Public deployment verified — 26 October 2026
 
 GitHub Actions run 40276030786 succeeded and published https://visheshgupta0404.github.io/DispatchLens/. Public HTTP checks passed for the root, app JavaScript, metadata, March 2018 data and license. All ten routes loaded with populated content and width1265/1265. Summary shows 5,930/83,696 late; filtered product example 300/294/27 matches. Queue drill-through, reload, timeline and CSV download work; all 50 downloaded order IDs reconcile to SQL. No captured browser warnings/errors. AGENTS.md, docs/source_manifest.json and raw-data paths returned 404 from the site. GitHub metadata reconfirmed repository private. Updated guides and public screenshot. Official action releases updated to Node.js 24 compatible versions and Ubuntu 24.04 pinned to avoid runtime/migration warnings.
+
+Final deployment run40276552547 succeeded with no annotations. Public website remains available, with the latest workflow using compatible official actions. Repository working tree and handoff are updated.
