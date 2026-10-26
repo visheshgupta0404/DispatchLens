@@ -62,6 +62,11 @@ for (const name of [
     assert(html.includes("About 19 out of every 100"));
     assert(html.includes("Mar 2018 · 19.0%"));
   }
+  if (name === "geographyView") {
+    assert(html.includes("Late-delivery rate by customer state"));
+    assert(html.includes("81 late / 358 eligible"));
+    assert(html.includes("95% Wilson"));
+  }
   if (name === "delayView") {
     assert(html.includes('aria-label="Recorded delivery milestones"'));
     assert(html.includes("How do promise windows compare?"));

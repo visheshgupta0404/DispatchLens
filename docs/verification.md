@@ -116,3 +116,7 @@ Converted Overview, Analysis, Investigation and Methodology into native expandab
 ## Sidebar formatting correction — 26 October 2026
 
 Removed inherited content-details margins from navigation groups, replaced tiny uppercase headings with readable sentence-case labels, tightened child indentation and applied a restrained accessible focus outline. Native named disclosures keep one topic open at a time. Narrow-screen branding stacks cleanly and menu height is bounded with internal scrolling. Browser confirmed only Analysis opens on Sellers, Methodology closes Analysis, and Sellers navigation works. Narrow page/client width314/314 with no page overflow. Routing and visual suites passed; screenshot refreshed.
+
+## Geography rate bars — 26 October 2026
+
+Added an amber state late-rate chart alongside the existing teal late-count chart. Both retain full names, applied filters, minimum eligible volume and late-order drill-through. Rate bars include Wilson intervals and a mix/causality qualification. Default highest rate matches SQL: Alagoas81/358 (22.6%); the action opens81 late orders with stateAL. Browser checked narrow width343/343, state drill-through and Back. Three JavaScript suites passed, including empty rendering. Refreshed Geography screenshot and added geography-rate.png.

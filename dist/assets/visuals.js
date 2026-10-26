@@ -232,8 +232,9 @@ function geographyView() {
     (r) => r.customer_state,
     applied.minimum,
   );
+  const byRate = list.map((x) => ({ ...x, ci: Analytics.wilson(x.s.k, x.s.n) })).sort((a,b) => b.s.rate - a.s.rate || b.s.n - a.s.n || a.id.localeCompare(b.id));
   return (
-    panel(
+    '<div class="geography-comparisons">' + panel(
       "Where are late orders concentrated?",
       "<p>Top ten customer states by affected order count. The rate and eligible volume are shown together to distinguish scale from reliability.</p>" +
         chartRows(
@@ -249,6 +250,18 @@ function geographyView() {
           })),
         ),
     ) +
+    panel(
+      "Where is the late-delivery rate highest?",
+      `<p>Top ten states by late rate, each with at least ${fmt(applied.minimum)} eligible orders. A high rate means a larger share missed the promise; a high count means more affected orders.</p>` +
+      chartRows("Late-delivery rate by customer state", byRate.slice(0,10).map((x) => ({
+        label: stateName(x.id),
+        value: x.s.rate,
+        color: "amber",
+        note: `${fmt(x.s.k)} late / ${fmt(x.s.n)} eligible · 95% Wilson: ${pct(x.ci[0])}–${pct(x.ci[1])}`,
+        action: { label: "See affected orders", spec: { route: "orders", state: x.id, outcome: "late" } },
+      })), { unit: "", format: pct }) +
+      '<p class="note">Small samples have greater uncertainty. Destination, seller, category and period mix can affect rates; this is not proof of a geographic cause.</p>',
+    ) + '</div>' +
     panel(
       "Compare origin and destination states",
       chartRows("Late orders by geographic pair", segmentEntries("geography")) +

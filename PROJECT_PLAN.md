@@ -213,3 +213,7 @@ State the chart question directly, explain higher means more late orders, label 
 ## 20. Expandable sidebar topics
 
 Use keyboard-accessible topic disclosures in the sidebar. Open the current route group when rendering and use one-open-topic accordion behavior. Keep mobile menu behavior and filter-preserving links.
+
+## 21. Geography count and rate comparison
+
+Show distinct bar charts for affected-order volume and late-delivery rate. Rank rate groups only after the applied minimum eligible volume, disclose counts and Wilson intervals, preserve filter-aware late-order links and stack charts on narrow screens.

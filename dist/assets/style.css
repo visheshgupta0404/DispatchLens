@@ -887,3 +887,6 @@ h1, main { scroll-margin-top: 104px; }
   header p { white-space: nowrap; font-size: 9px; letter-spacing: 1.2px; }
   header .badge { max-width: none; background: transparent; border: 0; padding: 0; font-size: 11px; }
 }
+
+.geography-comparisons { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px; align-items: start; }
+@media(max-width:1200px) { .geography-comparisons { grid-template-columns: 1fr; gap: 0; } }
