@@ -112,3 +112,7 @@ Renamed the trend to Late deliveries by purchase month, added a dynamic plain-la
 ## Sidebar topic dropdowns — 26 October 2026
 
 Converted Overview, Analysis, Investigation and Methodology into native expandable topic groups. Selecting a page opens its containing group; users can expand or collapse groups with pointer or keyboard. Existing mobile Browse pages menu remains available. Browser checks confirmed Analysis expands, Sellers navigation works and Enter collapses its child links. Routing and rendering suites passed. No data or metric changes.
+
+## Sidebar formatting correction — 26 October 2026
+
+Removed inherited content-details margins from navigation groups, replaced tiny uppercase headings with readable sentence-case labels, tightened child indentation and applied a restrained accessible focus outline. Native named disclosures keep one topic open at a time. Narrow-screen branding stacks cleanly and menu height is bounded with internal scrolling. Browser confirmed only Analysis opens on Sellers, Methodology closes Analysis, and Sellers navigation works. Narrow page/client width314/314 with no page overflow. Routing and visual suites passed; screenshot refreshed.

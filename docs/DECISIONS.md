@@ -75,3 +75,7 @@ Use pushState for analytical drill-through so browser Back returns to the source
 ## 2026-10-26: Add useful investigation context without expanding the overview
 
 The user authorised final enhancements where they improve clarity or extract more useful source information. Use existing promise timestamps for fixed descriptive bands, a native HTML/CSS milestone flow, and optional priority briefs. Keep new detail on focused pages and in disclosures. Do not introduce unrelated datasets, decorative stock photos, inferred carrier paths or a causal recommendation to widen promises. Band minimum volume is a warning rather than a selection rule; disclose coverage and retain unavailable rates.
+
+## 2026-10-26: Isolate navigation disclosure spacing
+
+Content details margins must not affect sidebar topic groups. Use explicit navigation spacing, readable title-case topic labels and native single-open accordion behavior to reduce clutter. Keep the keyboard focus indicator visible and constrain expanded navigation on short mobile screens.

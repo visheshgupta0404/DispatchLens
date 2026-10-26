@@ -212,4 +212,4 @@ State the chart question directly, explain higher means more late orders, label 
 
 ## 20. Expandable sidebar topics
 
-Use keyboard-accessible topic disclosures in the sidebar. Open the current route group when rendering and preserve independently expandable groups. Keep mobile menu behavior and filter-preserving links.
+Use keyboard-accessible topic disclosures in the sidebar. Open the current route group when rendering and use one-open-topic accordion behavior. Keep mobile menu behavior and filter-preserving links.

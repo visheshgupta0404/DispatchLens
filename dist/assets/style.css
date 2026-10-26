@@ -864,12 +864,26 @@ h1, main { scroll-margin-top: 104px; }
 .line-chart svg text.peak-label { fill: #885409; font-weight: 700; }
 
 /* Native topic disclosures preserve keyboard and expanded-state semantics. */
-.sidebar nav { gap: 12px; }
-.sidebar summary.nav-group-label { display: flex; align-items: center; justify-content: space-between; list-style: none; padding: 12px; margin: 0; font-size: 11px; cursor: pointer; border-radius: 6px; }
+.sidebar nav { gap: 4px; }
+.sidebar details.nav-group { margin: 0; padding: 0; }
+.sidebar summary.nav-group-label { display: flex; align-items: center; justify-content: space-between; list-style: none; padding: 12px; margin: 0; font-size: 13px; font-weight: 650; line-height: 1.4; text-transform: none; letter-spacing: 0; color: #405663; cursor: pointer; border-radius: 6px; }
 .sidebar summary.nav-group-label::-webkit-details-marker { display: none; }
 .sidebar summary.nav-group-label::after { content: ""; width: 6px; height: 6px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg); margin-left: 12px; }
 .sidebar details[open] > summary.nav-group-label::after { transform: rotate(225deg); }
 .sidebar summary.nav-group-label:hover { background: #f4f7f9; }
-.sidebar .nav-group-links { margin: 2px 0 8px 8px; padding-left: 8px; border-left: 1px solid var(--line); }
+.sidebar .nav-group-links { margin: 0 0 10px 12px; padding-left: 10px; border-left: 1px solid var(--line); }
 .sidebar details.nav-group:not([open]) > .nav-group-links { display: none; }
 @media(max-width:760px) { .sidebar .nav-group-links { grid-template-columns: 1fr; } }
+
+.sidebar summary.nav-group-label:focus-visible { outline: 2px solid #08766b; outline-offset: -2px; }
+.sidebar details[open] > summary.nav-group-label { color: #08675e; }
+.sidebar nav a { font-size: 13px; line-height: 1.5; padding: 9px 10px; }
+@media(max-width:760px) {
+  .sidebar { padding: 12px 20px; }
+  .sidebar:has(#navigation-toggle[aria-expanded="true"]) nav { gap: 4px; max-height: 55vh; overflow-y: auto; margin-top: 10px; padding-right: 4px; }
+}
+@media(max-width:480px) {
+  header { flex-direction: column; align-items: flex-start; gap: 8px; padding: 16px 20px; }
+  header p { white-space: nowrap; font-size: 9px; letter-spacing: 1.2px; }
+  header .badge { max-width: none; background: transparent; border: 0; padding: 0; font-size: 11px; }
+}
