@@ -83,3 +83,7 @@ Content details margins must not affect sidebar topic groups. Use explicit navig
 ## 2026-10-26: Paired bars answer the requested comparison
 
 The user clarified that comparisons should appear across main routes. Use a shared paired late-rate chart on seller, destination and category pages, retaining explicit benchmark populations and denominators. Do not add unrelated charts to evidence records or change frozen validation. Omit the focal dimension filter only for its external benchmark and exclude the focal group from peers; disclose pooled-population limitations.
+
+## 2026-10-26: Publish the dashboard through GitHub Pages
+
+The user explicitly authorised a public GitHub Pages website. Preserve repository privacy and deploy only the licensed, derived dist artifact. Use GitHub Actions with contents-read, Pages-write and short-lived deployment identity permissions. Keep the reproducible source pipeline separate from static deployment; validate committed analytical exports before upload. Record the real deployment URL and checks only after success.

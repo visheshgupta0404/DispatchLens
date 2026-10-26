@@ -111,3 +111,7 @@ SQL12 checks reproduce Alagoas81/358 versus5849/83338 and bed/bath/table648/8025
 ## Vertical group comparisons — 26 October 2026
 
 User clarified vertical side-by-side comparison bars. Converted the shared Sellers/Geography/Products comparisons to SVG grouped columns with zero-based common percentage scales, legend, percentage labels, wrapped group names and sample sizes. Exact counts and intervals remain in an adjacent native disclosure. Small screens scroll within the chart; Geography stacks panels to give the plot full width. No calculation or peer-scope changes. Rendering tests check twelve bars and nonnegative heights for each default comparison. Routing and SQL parity suites passed.
+
+## GitHub Pages deployment authorised — 26 October 2026
+
+The user explicitly requested a live GitHub Pages website, superseding the earlier local-only hosting preference. GitHub settings confirmed Actions-based Pages is available with the repository private. Source set to GitHub Actions. Added a workflow that runs three JavaScript checks and uploads only dist; raw data, database and private documentation are not website artifacts. Live publication remains pending until workflow and browser verification succeed.
