@@ -214,6 +214,7 @@ function segmentEntries(kind) {
 }
 function sellerView() {
   return (
+    panel("Compare all sellers together", allGroupChart("seller_id", sellerName, "Sellers")) +
     panel(
       "How do priority seller groups compare?",
       `<p>Six seller–destination groups with at least ${fmt(applied.minimum)} eligible orders, selected by late-order count. Compare each group’s late rate with other sellers serving the same destination.</p>` +
@@ -256,6 +257,29 @@ function dimensionComparisons(key, label) {
     return { label: label(g.id), focal:g.s, peer:{n,k,rate:Analytics.ratio(k,n)} };
   });
 }
+function allComparisonGroups(key) {
+  const filterKey = {customer_state:"state",seller_id:"seller",category:"category"}[key];
+  const scope = {...applied, [filterKey]:""};
+  const eligible = Analytics.filterRows(rows, scope).filter(r => r.eligible &&
+    (key !== "seller_id" || r.seller_count === 1) &&
+    (key !== "category" || r.category_count === 1));
+  return Analytics.grouped(eligible, r=>r[key], applied.minimum)
+    .sort((a,b)=>b.s.rate-a.s.rate || b.s.n-a.s.n || String(a.id).localeCompare(String(b.id)));
+}
+function allGroupChart(key, label, noun) {
+  const groups=allComparisonGroups(key);
+  if (!groups.length) return empty("No groups meet the selected minimum volume.");
+  const width=Math.max(1000,groups.length*115+90), baseline=290, top=42,
+    maximum=Math.max(.1,Math.ceil(Math.max(...groups.map(g=>g.s.rate))/.05)*.05),
+    step=(width-90)/groups.length, y=r=>baseline-r/maximum*(baseline-top);
+  const grid=[0,.25,.5,.75,1].map(t=>`<line x1="65" x2="${width-25}" y1="${y(t*maximum)}" y2="${y(t*maximum)}" stroke="#e0e7eb"/><text x="55" y="${y(t*maximum)+5}" text-anchor="end">${pct(t*maximum)}</text>`).join("");
+  const bars=groups.map((g,i)=>{
+    const x=65+step*(i+.5), words=String(label(g.id)).split(" "), lines=[""];
+    for(const word of words) { if((lines.at(-1)+" "+word).trim().length>18) lines.push(word); else lines[lines.length-1]=(lines.at(-1)+" "+word).trim(); }
+    return `<rect x="${x-18}" y="${y(g.s.rate)}" width="36" height="${baseline-y(g.s.rate)}" fill="#08766b" rx="2"><title>${esc(label(g.id))}: ${pct(g.s.rate)} · ${fmt(g.s.k)} late / ${fmt(g.s.n)} eligible</title></rect><text x="${x}" y="${y(g.s.rate)-10}" text-anchor="middle">${pct(g.s.rate)}</text><text x="${x}" y="${baseline+25}" text-anchor="middle">${lines.map((line,j)=>`<tspan x="${x}" dy="${j?18:0}">${esc(line)}</tspan>`).join("")}<tspan x="${x}" dy="22">n: ${fmt(g.s.n)}</tspan></text>`;
+  }).join("");
+  return `<figure class="comparison-chart all-group-chart"><figcaption>${esc(noun)} compared side by side</figcaption><p>${fmt(groups.length)} qualifying groups · highest to lowest late-delivery rate · minimum ${fmt(applied.minimum)} eligible orders per group. Every qualifying group is included.</p><p class="chart-scale">One bar per group, shared zero-based percentage scale. Scroll horizontally to see all groups. The ${esc(noun.toLowerCase())} filter is cleared for this chart; other filters still apply.${key==="seller_id"?" Only single-seller orders are attributed.":key==="category"?" Only single-category orders are attributed.":""}</p><div class="column-scroll" tabindex="0" role="region" aria-label="All ${esc(noun.toLowerCase())} comparison"><svg style="width:${width}px;max-width:none" viewBox="0 0 ${width} 450" role="img" aria-label="All qualifying groups compared on the same scale">${grid}${bars}</svg></div><details><summary>Exact counts and uncertainty for all groups</summary>${groups.map(g=>`<p><strong>${esc(label(g.id))}</strong>: ${pct(g.s.rate)} · ${fmt(g.s.k)} late / ${fmt(g.s.n)} eligible · 95% interval: ${Analytics.wilson(g.s.k,g.s.n).map(pct).join("–")}</p>`).join("")}</details><p class="note">Order mixes differ between groups. Observed rates do not establish responsibility or causes.</p></figure>`;
+}
 function geographyView() {
   const list = Analytics.grouped(
     filtered,
@@ -263,6 +287,7 @@ function geographyView() {
     applied.minimum,
   );
   return (
+    panel("Compare all destination states together", allGroupChart("customer_state", stateName, "States")) +
     '<div class="geography-comparisons">' + panel(
       "Where are late orders concentrated?",
       "<p>Top ten customer states by affected order count. The rate and eligible volume are shown together to distinguish scale from reliability.</p>" +
@@ -294,6 +319,7 @@ function geographyView() {
 function productView() {
   const list = productGroups();
   return (
+    panel("Compare all product categories together", allGroupChart("category", pretty, "Categories")) +
     panel(
       "Which product categories need a closer look?",
       '<div class="row"><p>Top ten qualifying single-category groups, ranked by late orders. Multi-category exclusions and uncertainty remain available below.</p><button data-export-context="categories">Export category evidence CSV</button></div>' +

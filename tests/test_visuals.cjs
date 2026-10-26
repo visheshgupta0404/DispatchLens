@@ -64,7 +64,10 @@ for (const name of [
   }
   if (["sellerView","geographyView","productView"].includes(name)) {
     assert(html.includes("paired vertical bars"));
-    assert.equal((html.match(/<rect /g)||[]).length,12);
+    const key={sellerView:'seller_id',geographyView:'customer_state',productView:'category'}[name];
+    const expected=vm.runInContext(`allComparisonGroups('${key}').length`,ctx);
+    assert.equal((html.match(/<rect /g)||[]).length,12+expected);
+    assert(html.includes('Every qualifying group is included.'));
     assert(!/height="-/.test(html));
   }
   if (name === "geographyView") {
@@ -95,6 +98,9 @@ for (const key of ["customer_state","category"]) {
 }
 vm.runInContext("applied={...applied,state:'AL',category:'bed_bath_table',minimum:1};filtered=Analytics.filterRows(rows,applied)",ctx);
 const limited = vm.runInContext("dimensionComparisons('customer_state',stateName)",ctx);
+const together = vm.runInContext("allComparisonGroups('customer_state')",ctx);
+assert(together.length > 1, 'State selection must not collapse the all-state comparison');
+assert.equal(together.reduce((n,g)=>n+g.s.n,0),vm.runInContext("Analytics.filterRows(rows,{...applied,state:''}).filter(r=>r.eligible).length",ctx));
 assert.equal(limited.length,1);
 for (const g of limited) assert(g.peer.n > 0);
 vm.runInContext("applied=defaultFilters();filtered=rows",ctx);

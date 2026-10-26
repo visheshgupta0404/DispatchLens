@@ -50,3 +50,5 @@ Help an e-commerce operations manager choose historical delivery problems to inv
 Keep runtime artifacts in dist, preparation in scripts, analytical SQL in sql and regression code/fixtures in tests. Keep only current documentation and one dashboard preview. Raw inputs, local database, caches, credentials and local archives are ignored. Older iterations remain recoverable in Git history.
 
 Excluded: live tracking, login, carrier rankings, machine-learning prediction, unrelated datasets and unsupported business-benefit claims.
+
+Latest refinement: all qualifying states, sellers and categories can be compared together in shared-scale charts; exact counts and uncertainty are retained.

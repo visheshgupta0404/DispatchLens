@@ -31,3 +31,6 @@ The user authorised GitHub Pages on 26 October 2026. Publish only licensed, deri
 ## Lean repository
 
 The user requested only necessary files. Keep preparation code, inspectable SQL, required runtime artifacts, meaningful tests, core analytical evidence and concise showcase/deployment guides. Consolidate repeated notes and keep one current preview. Test reference JSON belongs in tests/fixtures. Old iterations are recoverable through Git; local archives and experiments remain ignored.
+
+## Compare all groups together
+Lead dimension routes with one bar per qualifying group on a common zero-based scale, without a top-six truncation. Clear only the focal dimension filter to preserve cross-group comparison. Use scrolling to preserve readable labels. Keep the existing external-peer comparisons as supporting context; group rates remain descriptive and subject to order-mix differences.
