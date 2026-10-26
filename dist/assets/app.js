@@ -340,6 +340,17 @@ function render() {
       validation: validationView,
     }[route] || overview
   )();
+  document.querySelectorAll('[data-comparison-key]').forEach(workspace => {
+    const inspect = event => {
+      const bar = event.target.closest?.('[data-comparison-detail]');
+      if (!bar) return;
+      const readout = workspace.querySelector('.comparison-readout');
+      if (readout) readout.textContent = bar.dataset.comparisonDetail;
+    };
+    workspace.addEventListener('mouseover', inspect);
+    workspace.addEventListener('focusin', inspect);
+    workspace.addEventListener('pointerdown', inspect);
+  });
   document.querySelectorAll('[data-comparison-count], [data-comparison-option]').forEach(input => {
     input.addEventListener('input', () => {
       const figure=input.closest('[data-comparison-key]'), key=figure.dataset.comparisonKey;

@@ -51,10 +51,6 @@ Keep runtime artifacts in dist, preparation in scripts, analytical SQL in sql an
 
 Excluded: live tracking, login, carrier rankings, machine-learning prediction, unrelated datasets and unsupported business-benefit claims.
 
-Latest refinement: all qualifying states, sellers and categories can be compared together in shared-scale charts; exact counts and uncertainty are retained.
+## Current presentation contract
 
-Comparison refinement: count sliders default to 15 qualifying groups (or the available count when fewer). Columns compact within the container; the scale remains fixed across count changes. Chart horizontal scrolling removed. JavaScript suites passed; browser verified 2 and 26 state bars and no chart overflow at the narrow viewport.
-
-Structured comparison workspace: shared search, 15-group slider, late-rate/late-count measure and metric/volume/name sorting on Sellers, Geography and Products. One primary chart leads; supporting analyses are collapsed. Exact evidence and scope remain available. Regression checks cover search, no results, sorting, count bounds and unchanged SQL/UI parity.
-
-Project-wide structure review: all ten routes checked; full rebuild passed 20 Python tests and three JavaScript suites. All state/seller/category axis names are retained at maximum count. Larger selections continue in named rows on an identical scale, replacing numeric-rank axes. Focal-dimension scope is visible beside the primary chart. See docs/verification.md for review boundaries.
+Sellers, Geography and Products share search, a default 15-group slider, measure and sorting controls. Increasing the count compacts one chart; it never creates additional chart rows or replaces names with rank numbers. Full names remain in the axis and readable focus/hover/touch detail. Chart density at extreme counts is disclosed. Other routes retain charts appropriate to their fixed analytical questions. Comparison scope, denominators and evidence stay accessible.

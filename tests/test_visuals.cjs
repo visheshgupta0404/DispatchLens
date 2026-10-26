@@ -87,7 +87,7 @@ for (const name of [
   }
 }
 const destination = vm.runInContext("dimensionComparisons('customer_state',stateName)",ctx)[0];
-vm.runInContext("comparisonOptions.customer_state={search:'São Paulo',metric:'count',sort:'metric'}",ctx);
+vm.runInContext("comparisonOptions.customer_state={search:'Sao Paulo',metric:'count',sort:'metric'}",ctx);
 let selection=vm.runInContext("comparisonSelection('customer_state',stateName,15)",ctx);
 assert.equal(selection.count,1);
 assert.equal(selection.groups[0].id,'SP');
@@ -103,16 +103,19 @@ for (const requested of [1,15,26,9999]) {
   const html=vm.runInContext(`allGroupChart('customer_state',stateName,'States',${requested})`,ctx);
   const available=vm.runInContext("allComparisonGroups('customer_state').length",ctx);
   assert.equal((html.match(/<rect /g)||[]).length,Math.min(requested,available));
+  assert.equal((html.match(/<svg /g)||[]).length,1);
   assert(!html.includes('max-width:none'));
   assert(!/NaN|Infinity|height="-/.test(html));
 }
 for (const [key,label,noun] of [['customer_state','stateName','States'],['seller_id','sellerName','Sellers'],['category','pretty','Categories']]) {
   const html=vm.runInContext(`allGroupChart('${key}',${label},'${noun}',9999)`,ctx);
   const names=vm.runInContext(`allComparisonGroups('${key}').map(g=>esc(${label}(g.id)))`,ctx);
-  assert.equal((html.match(/class="explorer-label"/g)||[]).length,names.length);
-  for(const name of names) assert(html.includes(`class="explorer-label">${name}</div>`),`Missing axis name: ${name}`);
+  assert.equal((html.match(/class="explorer-axis-name"/g)||[]).length,names.length);
+  for(const name of names) assert(html.includes(`class="explorer-axis-name">${name}</text>`),`Missing axis name: ${name}`);
   assert(!html.includes('rank numbers'));
-  assert.equal((html.match(/class="comparison-plot"/g)||[]).length,Math.ceil(names.length/15));
+  assert.equal((html.match(/class="comparison-plot"/g)||[]).length,1);
+  assert.equal((html.match(/<svg /g)||[]).length,1);
+  assert(html.includes('comparison-readout'));
 }
 assert.equal(destination.label,"Alagoas");
 assert.equal(destination.focal.n,358);

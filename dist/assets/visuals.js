@@ -267,28 +267,34 @@ function allComparisonGroups(key) {
 }
 const comparisonCounts = {};
 const comparisonOptions = {};
+function normaliseComparisonSearch(value) { return String(value).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase(); }
 function comparisonSelection(key,label,requested) {
   const options={search:"",metric:"rate",sort:"metric",...comparisonOptions[key]};
   const universe=allComparisonGroups(key);
-  const available=universe.filter(g=>label(g.id).toLocaleLowerCase().includes(options.search.trim().toLocaleLowerCase()));
+  const available=universe.filter(g=>normaliseComparisonSearch(label(g.id)).includes(normaliseComparisonSearch(options.search.trim())));
   available.sort((a,b)=>options.sort==="name"?label(a.id).localeCompare(label(b.id)):options.sort==="volume"?b.s.n-a.s.n || String(a.id).localeCompare(String(b.id)):(options.metric==="rate"?b.s.rate-a.s.rate:b.s.k-a.s.k)||b.s.n-a.s.n||String(a.id).localeCompare(String(b.id)));
-  const count=Math.min(available.length,Math.max(1,Math.floor(Number(requested))||15));
+  const desired=Number(requested);
+  const count=Math.min(available.length,Math.max(1,Number.isFinite(desired)?Math.floor(desired):15));
   return {options,universe,available,count,groups:available.slice(0,count)};
 }
-function namedComparisonPlots(groups,label,value,display,maximum) {
-  const width=1000,top=40,baseline=300,perRow=15;
-  const y=n=>baseline-n/maximum*(baseline-top);
-  const plots=[];
-  for(let offset=0;offset<groups.length;offset+=perRow) {
-    const batch=groups.slice(offset,offset+perRow),step=910/Math.max(batch.length,5);
-    const grid=[0,.25,.5,.75,1].map(t=>`<line x1="65" x2="975" y1="${y(t*maximum)}" y2="${y(t*maximum)}" stroke="#e7edf1"/><text x="53" y="${y(t*maximum)+5}" text-anchor="end">${display(t*maximum)}</text>`).join("");
-    const bars=batch.map((g,i)=>{
-      const x=65+step*(i+.5),w=Math.min(42,step*.62),name=label(g.id);
-      return `<g class="explorer-bar" tabindex="0" role="img" aria-label="${esc(name)}: ${display(value(g))}, ${fmt(g.s.k)} late out of ${fmt(g.s.n)} eligible"><title>${esc(name)}: ${display(value(g))} · ${fmt(g.s.k)} late / ${fmt(g.s.n)} eligible</title><rect x="${x-w/2}" y="${y(value(g))}" width="${w}" height="${baseline-y(value(g))}" fill="${offset+i===0?'#185b67':'#459ca7'}" rx="3"/><text x="${x}" y="${y(value(g))-12}" text-anchor="middle" class="explorer-value">${display(value(g))}</text><foreignObject x="${x-step*.46}" y="320" width="${step*.92}" height="120"><div xmlns="http://www.w3.org/1999/xhtml" class="explorer-label">${esc(name)}</div></foreignObject></g>`;
-    }).join("");
-    plots.push(`<div class="comparison-plot">${groups.length>perRow?`<p class="comparison-range">Groups ${offset+1}–${offset+batch.length} of ${groups.length} · same scale</p>`:''}<svg viewBox="0 0 ${width} 450" role="img" aria-label="Named groups ${offset+1} to ${offset+batch.length} compared on the same scale">${grid}${bars}</svg></div>`);
-  }
-  return plots.join('');
+function namedComparisonPlots(groups, label, value, display, maximum) {
+  if (!groups.length) return "";
+  const width = 1000, top = 40, baseline = 300;
+  const step = 910 / groups.length;
+  const labelSize = Math.min(12, step * .8);
+  const angle = groups.length > 20 ? -90 : -55;
+  const height = Math.max(480, 345 + Math.max(...groups.map(g=>label(g.id).length)) * labelSize * .62 * Math.abs(Math.sin(angle*Math.PI/180)));
+  const y = n => baseline - n / maximum * (baseline - top);
+  const grid = [0, .25, .5, .75, 1].map(t =>
+    `<line x1="65" x2="975" y1="${y(t * maximum)}" y2="${y(t * maximum)}" stroke="#e7edf1"/><text x="53" y="${y(t * maximum) + 5}" text-anchor="end">${display(t * maximum)}</text>`
+  ).join("");
+  const bars = groups.map((g, i) => {
+    const x = 65 + step * (i + .5), barWidth = Math.min(42, step * .65);
+    const name = label(g.id);
+    const detail = `${name}: ${display(value(g))} · ${fmt(g.s.k)} late / ${fmt(g.s.n)} eligible`;
+    return `<g class="explorer-bar" tabindex="0" role="img" aria-label="${esc(detail)}" data-comparison-detail="${esc(detail)}"><title>${esc(detail)}</title><rect x="${x - barWidth / 2}" y="${y(value(g))}" width="${barWidth}" height="${baseline - y(value(g))}" fill="${i === 0 ? '#185b67' : '#459ca7'}" rx="${Math.min(3,barWidth/4)}"/>${groups.length <= 20 ? `<text x="${x}" y="${y(value(g)) - 12}" text-anchor="middle" class="explorer-value">${display(value(g))}</text>` : ''}<text x="${x}" y="320" transform="rotate(${angle} ${x} 320)" text-anchor="end" style="font-size:${labelSize}px" class="explorer-axis-name">${esc(name)}</text></g>`;
+  }).join("");
+  return `<div class="comparison-plot"><svg viewBox="0 0 ${width} ${height}" role="img" aria-label="${groups.length} named groups compared on one shared scale">${grid}${bars}</svg></div>`;
 }
 function allGroupChart(key,label,noun,requested=comparisonCounts[key]??15) {
   const {options,universe,available,count,groups}=comparisonSelection(key,label,requested);
@@ -299,7 +305,7 @@ function allGroupChart(key,label,noun,requested=comparisonCounts[key]??15) {
   const first=groups[0];
   const evidence=groups.map((g,i)=>`<article class="comparison-evidence"><span class="evidence-rank">${i+1}</span><div><h3>${esc(label(g.id))}</h3><p>${fmt(g.s.k)} late / ${fmt(g.s.n)} eligible · 95% interval ${Analytics.wilson(g.s.k,g.s.n).map(pct).join('–')}</p></div><strong>${pct(g.s.rate)}</strong></article>`).join("");
   const select=(name,choices)=>`<label>${name}<select aria-label="${name}" data-comparison-option="${name==='Measure'?'metric':'sort'}">${choices.map(([v,t])=>`<option value="${v}" ${options[name==='Measure'?'metric':'sort']===v?'selected':''}>${t}</option>`).join('')}</select></label>`;
-  return `<section class="comparison-workspace" data-comparison-key="${key}"><div class="explorer-toolbar"><label class="explorer-search">Search ${noun.toLowerCase()}<input type="search" data-comparison-option="search" value="${esc(options.search)}" placeholder="Find a ${noun==='Categories'?'category':noun==='States'?'state':'seller'}…"></label><label class="explorer-count">Show top <output>${count}</output><input type="range" min="1" max="${Math.max(1,available.length)}" value="${Math.max(1,count)}" ${available.length?'':'disabled'} data-comparison-count="${key}" aria-label="Number of ${noun.toLowerCase()} to compare"></label>${select('Measure',[['rate','Late rate (%)'],['count','Late orders']])}${select('Sort',[['metric','Highest measure'],['volume','Largest sample'],['name','Name A–Z']])}</div><div data-comparison-body><div class="explorer-heading"><div><span class="explorer-eyebrow">${esc(noun)} / COMPARISON</span><h2>${metric} by ${noun==='Categories'?'category':noun==='States'?'destination state':'seller'}</h2></div><span class="explorer-badge">${count} of ${available.length} groups</span></div><p class="explorer-scope">Comparing across all ${noun.toLowerCase()}; period and other filters apply. ${key==="seller_id"?"Single-seller orders only.":key==="category"?"Single-category orders only.":""}</p>${first?`<p class="explorer-takeaway"><strong>${esc(label(first.id))}</strong> · ${display(value(first))} · ${fmt(first.s.n)} eligible orders<span>${options.sort==='metric'?'Highest displayed measure':options.sort==='volume'?'Largest eligible sample':'First alphabetically'} · minimum ${fmt(applied.minimum)} eligible per group</span></p><figure class="comparison-chart all-group-chart"><div class="explorer-chart">${charts}</div><figcaption>Names remain visible at every count. Larger selections continue in rows with the same zero-based scale. Hover or focus a bar for exact counts.</figcaption></figure>`:empty('No matching groups. Try another search or reduce the minimum order count.')}<details class="comparison-method"><summary>Comparison scope and method</summary><p>The ${noun.toLowerCase()} filter is cleared for this chart; the period and other dimension filters remain applied. ${key==='seller_id'?'Only single-seller orders are attributed. Seller names are stable aliases.':key==='category'?'Only single-category orders are attributed.':''} The axis remains fixed across search and count changes for the selected measure. Rates are observed associations, not causal estimates.</p></details><details class="explorer-evidence"><summary>Explore displayed groups <span>${count}</span></summary><div class="comparison-evidence-list">${evidence||'<p>No groups to display.</p>'}</div></details></div></section>`;
+  return `<section class="comparison-workspace" data-comparison-key="${key}"><div class="explorer-toolbar"><label class="explorer-search">Search ${noun.toLowerCase()}<input type="search" data-comparison-option="search" value="${esc(options.search)}" placeholder="Find a ${noun==='Categories'?'category':noun==='States'?'state':'seller'}…"></label><label class="explorer-count">Show top <output>${count}</output><input type="range" min="1" max="${Math.max(1,available.length)}" value="${Math.max(1,count)}" ${available.length?'':'disabled'} data-comparison-count="${key}" aria-label="Number of ${noun.toLowerCase()} to compare"></label>${select('Measure',[['rate','Late rate (%)'],['count','Late orders']])}${select('Sort',[['metric','Highest measure'],['volume','Largest sample'],['name','Name A–Z']])}</div><div data-comparison-body><div class="explorer-heading"><div><span class="explorer-eyebrow">${esc(noun)} / COMPARISON</span><h2>${metric} by ${noun==='Categories'?'category':noun==='States'?'destination state':'seller'}</h2></div><span class="explorer-badge">${count} of ${available.length} groups</span></div><p class="explorer-scope">Comparing across all ${noun.toLowerCase()}; period and other filters apply. ${key==="seller_id"?"Single-seller orders only.":key==="category"?"Single-category orders only.":""}</p>${first?`<p class="explorer-takeaway"><strong>${esc(label(first.id))}</strong> · ${display(value(first))} · ${fmt(first.s.n)} eligible orders<span>${options.sort==='metric'?'Highest displayed measure':options.sort==='volume'?'Largest eligible sample':'First alphabetically'} · minimum ${fmt(applied.minimum)} eligible per group</span></p><figure class="comparison-chart all-group-chart"><div class="explorer-chart">${charts}</div><p class="comparison-readout" aria-live="polite">Hover or keyboard-focus a bar to inspect its name, measure and eligible orders.</p><figcaption>One chart · shared zero-based scale. Larger selections make bars and names denser; hover or focus a bar for readable details.</figcaption></figure>`:empty('No matching groups. Try another search or reduce the minimum order count.')}<details class="comparison-method"><summary>Comparison scope and method</summary><p>The ${noun.toLowerCase()} filter is cleared for this chart; the period and other dimension filters remain applied. ${key==='seller_id'?'Only single-seller orders are attributed. Seller names are stable aliases.':key==='category'?'Only single-category orders are attributed.':''} The axis remains fixed across search and count changes for the selected measure. Rates are observed associations, not causal estimates.</p></details><details class="explorer-evidence"><summary>Explore displayed groups <span>${count}</span></summary><div class="comparison-evidence-list">${evidence||'<p>No groups to display.</p>'}</div></details></div></section>`;
 }
 function geographySupportingView() {
   const list = Analytics.grouped(
