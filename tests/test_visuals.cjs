@@ -106,6 +106,14 @@ for (const requested of [1,15,26,9999]) {
   assert(!html.includes('max-width:none'));
   assert(!/NaN|Infinity|height="-/.test(html));
 }
+for (const [key,label,noun] of [['customer_state','stateName','States'],['seller_id','sellerName','Sellers'],['category','pretty','Categories']]) {
+  const html=vm.runInContext(`allGroupChart('${key}',${label},'${noun}',9999)`,ctx);
+  const names=vm.runInContext(`allComparisonGroups('${key}').map(g=>esc(${label}(g.id)))`,ctx);
+  assert.equal((html.match(/class="explorer-label"/g)||[]).length,names.length);
+  for(const name of names) assert(html.includes(`class="explorer-label">${name}</div>`),`Missing axis name: ${name}`);
+  assert(!html.includes('rank numbers'));
+  assert.equal((html.match(/class="comparison-plot"/g)||[]).length,Math.ceil(names.length/15));
+}
 assert.equal(destination.label,"Alagoas");
 assert.equal(destination.focal.n,358);
 assert.equal(destination.focal.k,81);

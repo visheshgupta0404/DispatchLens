@@ -90,3 +90,5 @@ Source: [official Olist Brazilian E-Commerce dataset](https://www.kaggle.com/dat
 ## Limitations
 
 This is historical Brazilian data, not Indian delivery performance or live shipment monitoring. Carrier identities, full status histories, source timezone and extraction time are unavailable or undocumented. Associations do not establish fault, intervention benefit, savings or lost revenue. Broad periods load roughly 32 MB of derived JSON; production-scale use would need a different serving strategy.
+
+Comparison workspaces support search, a default 15-group slider, late-rate/late-count measures and sorting. Every selected state, seller or category retains its name; larger selections continue in rows on a shared scale without horizontal chart scrolling.
