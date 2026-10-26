@@ -912,3 +912,38 @@ h1, main { scroll-margin-top: 104px; }
 .comparison-chart > details { border-top: 1px solid var(--line); padding-top: 14px; font-size: 12px; }
 
 .geography-comparisons { grid-template-columns: 1fr; }
+
+/* Analysis workspace: controls, primary visual, then supporting evidence. */
+.comparison-workspace { background:#fff; border:1px solid #e0e8ed; border-radius:16px; box-shadow:0 6px 24px #213d4a06; overflow:hidden; margin-bottom:24px; }
+.explorer-toolbar { display:grid; grid-template-columns:minmax(160px,1.5fr) minmax(150px,1fr) minmax(120px,.8fr) minmax(130px,.9fr); gap:20px; padding:20px 24px; background:#fafcfd; border-bottom:1px solid #e5ecf0; align-items:end; }
+.explorer-toolbar label { display:flex; flex-direction:column; gap:8px; font-size:11px; font-weight:650; text-transform:uppercase; letter-spacing:.06em; color:#58707d; position:relative; min-width:0; }
+.explorer-toolbar input[type=search],.explorer-toolbar select { box-sizing:border-box; width:100%; min-width:0; height:40px; border:1px solid #dce5eb; background:#fff; border-radius:8px; padding:8px 10px; color:#233e4b; font:400 13px 'Segoe UI',sans-serif; }
+.explorer-count output { position:absolute; right:0; top:0; color:#176575; font-size:13px; }
+.explorer-count input { height:40px; margin:0; width:100%; accent-color:#247f8b; }
+[data-comparison-body] { padding:26px; }
+.explorer-heading { display:flex; align-items:center; justify-content:space-between; gap:16px; }
+.explorer-eyebrow { font-size:10px; letter-spacing:.12em; color:#718390; font-weight:650; text-transform:uppercase; }
+.explorer-heading h2 { font-size:21px; letter-spacing:-.5px; margin:7px 0 0; }
+.explorer-badge { white-space:nowrap; font-size:12px; color:#52717f; border:1px solid #e3ebf0; border-radius:20px; padding:7px 12px; background:#fafcfd; }
+.explorer-takeaway { font-size:14px; margin:20px 0 4px; color:#334f5e; }
+.explorer-takeaway span { display:block; font-size:12px; color:#738793; margin-top:5px; }
+.explorer-chart svg { width:100%; display:block; height:auto; min-height:280px; }
+.explorer-chart svg text { font:12px 'Segoe UI',sans-serif; fill:#637985; }
+.explorer-chart svg .explorer-value { font-size:12px; font-weight:600; fill:#294c5a; }
+.explorer-chart svg .explorer-label { font-size:13px; }
+.explorer-bar:focus { outline:none; }
+.explorer-bar:focus rect,.explorer-bar:hover rect { fill:#bd7b18; }
+.all-group-chart figcaption { font-size:12px; font-weight:400; color:#6c818d; margin:4px 0 18px; }
+.comparison-method { font-size:12px; color:#637985; border-top:1px solid #edf1f4; padding:14px 0; }
+.explorer-evidence { border-top:1px solid #e4ebef; padding-top:18px; }
+.explorer-evidence summary { font-size:14px; font-weight:600; }
+.explorer-evidence summary span { color:#78909c; margin-left:8px; }
+.comparison-evidence { display:grid; grid-template-columns:28px minmax(0,1fr) auto; align-items:center; gap:14px; padding:15px 0; border-bottom:1px solid #edf1f4; }
+.comparison-evidence h3 { margin:0 0 5px; font-size:14px; }
+.comparison-evidence p { margin:0; font-size:12px; color:#68808d; }
+.comparison-evidence strong { font-size:16px; color:#236473; }
+.evidence-rank { font-size:12px; color:#8a9ba5; }
+@media(max-width:1000px) { .explorer-toolbar { grid-template-columns:1fr 1fr; gap:16px; } }
+@media(max-width:600px) { .explorer-toolbar { padding:16px; gap:14px; } .explorer-search { grid-column:1/-1; } [data-comparison-body] { padding:18px 14px; } .explorer-heading { align-items:flex-start; } .explorer-heading h2 { font-size:18px; } .explorer-badge { font-size:10px; padding:6px 8px; } .explorer-chart svg { min-height:0; } .comparison-evidence { gap:8px; } }
+
+.explorer-toolbar input,.explorer-toolbar select { max-width:none; }

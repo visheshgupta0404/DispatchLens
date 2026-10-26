@@ -212,9 +212,8 @@ function segmentEntries(kind) {
       },
     }));
 }
-function sellerView() {
+function sellerSupportingView() {
   return (
-    panel("Compare all sellers together", allGroupChart("seller_id", sellerName, "Sellers")) +
     panel(
       "How do priority seller groups compare?",
       `<p>Six seller–destination groups with at least ${fmt(applied.minimum)} eligible orders, selected by late-order count. Compare each group’s late rate with other sellers serving the same destination.</p>` +
@@ -267,29 +266,38 @@ function allComparisonGroups(key) {
     .sort((a,b)=>b.s.rate-a.s.rate || b.s.n-a.s.n || String(a.id).localeCompare(String(b.id)));
 }
 const comparisonCounts = {};
-function allGroupChart(key, label, noun, requested=comparisonCounts[key] ?? 15) {
-  const available=allComparisonGroups(key), count=Math.max(1,Math.min(available.length,Math.floor(Number(requested))||15)), groups=available.slice(0,count);
-  if (!groups.length) return empty("No groups meet the selected minimum volume.");
-  const width=1000, baseline=290, top=42,
-    maximum=Math.max(.1,Math.ceil(Math.max(...available.map(g=>g.s.rate))/.05)*.05),
-    step=(width-90)/groups.length, y=r=>baseline-r/maximum*(baseline-top);
-  const grid=[0,.25,.5,.75,1].map(t=>`<line x1="65" x2="${width-25}" y1="${y(t*maximum)}" y2="${y(t*maximum)}" stroke="#e0e7eb"/><text x="55" y="${y(t*maximum)+5}" text-anchor="end">${pct(t*maximum)}</text>`).join("");
-  const bars=groups.map((g,i)=>{
-    const x=65+step*(i+.5), words=String(label(g.id)).split(" "), lines=[""];
-    for(const word of words) { if((lines.at(-1)+" "+word).trim().length>18) lines.push(word); else lines[lines.length-1]=(lines.at(-1)+" "+word).trim(); }
-    const barWidth=Math.min(36,step*.65), dense=count>20;
-    return `<rect x="${x-barWidth/2}" y="${y(g.s.rate)}" width="${barWidth}" height="${baseline-y(g.s.rate)}" fill="#08766b" rx="1"><title>${esc(label(g.id))}: ${pct(g.s.rate)} · ${fmt(g.s.k)} late / ${fmt(g.s.n)} eligible</title></rect>${count<=30?`<text x="${x}" y="${y(g.s.rate)-10}" text-anchor="middle" style="font-size:${count>15?10:12}px">${pct(g.s.rate)}</text>`:""}${dense?`<text x="${x}" y="310" text-anchor="end" transform="rotate(-60 ${x} 310)" style="font-size:${count>60?7:10}px">${esc(count>60?String(i+1):String(label(g.id)).slice(0,32))}</text>`:`<text x="${x}" y="310" text-anchor="end" transform="rotate(-50 ${x} 310)" style="font-size:12px">${esc(label(g.id))}</text>`}`;
-  }).join("");
-  return `<figure class="comparison-chart all-group-chart" data-comparison-key="${key}"><figcaption>${esc(noun)} compared side by side</figcaption><label class="comparison-control">Groups to compare: <output>${count}</output> of ${available.length}<input type="range" min="1" max="${available.length}" value="${count}" data-comparison-count="${key}" aria-label="Number of ${esc(noun.toLowerCase())} to compare"></label><div data-comparison-body><p>Showing ${count} of ${available.length} qualifying groups · highest to lowest late-delivery rate · minimum ${fmt(applied.minimum)} eligible orders per group.</p><p class="chart-scale">One bar per group; the scale stays fixed as the count changes. Labels become compact for larger selections; numbered bars above 60 groups map to the evidence list below. The ${esc(noun.toLowerCase())} filter is cleared for this chart; other filters still apply.${key==="seller_id"?" Only single-seller orders are attributed.":key==="category"?" Only single-category orders are attributed.":""}</p><div class="column-scroll" role="region" aria-label="All ${esc(noun.toLowerCase())} comparison"><svg viewBox="0 0 ${width} 500" role="img" aria-label="${count} groups compared on the same scale">${grid}${bars}</svg></div><details><summary>Exact counts and uncertainty for displayed groups</summary>${groups.map((g,i)=>`<p><strong>${i+1}. ${esc(label(g.id))}</strong>: ${pct(g.s.rate)} · ${fmt(g.s.k)} late / ${fmt(g.s.n)} eligible · 95% interval: ${Analytics.wilson(g.s.k,g.s.n).map(pct).join("–")}</p>`).join("")}</details><p class="note">Order mixes differ between groups. Observed rates do not establish responsibility or causes.</p></div></figure>`;
+const comparisonOptions = {};
+function comparisonSelection(key,label,requested) {
+  const options={search:"",metric:"rate",sort:"metric",...comparisonOptions[key]};
+  const universe=allComparisonGroups(key);
+  const available=universe.filter(g=>label(g.id).toLocaleLowerCase().includes(options.search.trim().toLocaleLowerCase()));
+  available.sort((a,b)=>options.sort==="name"?label(a.id).localeCompare(label(b.id)):options.sort==="volume"?b.s.n-a.s.n || String(a.id).localeCompare(String(b.id)):(options.metric==="rate"?b.s.rate-a.s.rate:b.s.k-a.s.k)||b.s.n-a.s.n||String(a.id).localeCompare(String(b.id)));
+  const count=Math.min(available.length,Math.max(1,Math.floor(Number(requested))||15));
+  return {options,universe,available,count,groups:available.slice(0,count)};
 }
-function geographyView() {
+function allGroupChart(key,label,noun,requested=comparisonCounts[key]??15) {
+  const {options,universe,available,count,groups}=comparisonSelection(key,label,requested);
+  const metric=options.metric==="rate"?"Late-delivery rate":"Late orders", value=g=>options.metric==="rate"?g.s.rate:g.s.k, display=n=>options.metric==="rate"?pct(n):fmt(n);
+  const ceiling=Math.max(0,...universe.map(value));
+  const maximum=options.metric==="rate"?Math.max(.1,Math.ceil(ceiling/.05)*.05):Math.max(5,Math.ceil(ceiling/5)*5);
+  const width=1000,top=45,baseline=315,step=910/Math.max(1,count),y=n=>baseline-n/maximum*(baseline-top);
+  const grid=[0,.25,.5,.75,1].map(t=>`<line x1="65" x2="975" y1="${y(t*maximum)}" y2="${y(t*maximum)}" stroke="#e7edf1"/><text x="53" y="${y(t*maximum)+5}" text-anchor="end">${display(t*maximum)}</text>`).join("");
+  const bars=groups.map((g,i)=>{
+    const x=65+step*(i+.5),w=Math.min(42,step*.62), sparse=count<=18, tickEvery=Math.max(1,Math.ceil(count/30));
+    return `<g class="explorer-bar" tabindex="0" role="img" aria-label="${esc(label(g.id))}: ${display(value(g))}, ${fmt(g.s.k)} late out of ${fmt(g.s.n)} eligible"><title>${esc(label(g.id))}: ${display(value(g))} · ${fmt(g.s.k)} late / ${fmt(g.s.n)} eligible</title><rect x="${x-w/2}" y="${y(value(g))}" width="${w}" height="${baseline-y(value(g))}" fill="${i===0?'#185b67':'#459ca7'}" rx="3"/>${sparse?`<text x="${x}" y="${y(value(g))-12}" text-anchor="middle" class="explorer-value">${display(value(g))}</text>`:""}${sparse?`<text x="${x}" y="338" transform="rotate(-45 ${x} 338)" text-anchor="end" class="explorer-label">${esc(label(g.id))}</text>`:i%tickEvery===0?`<text x="${x}" y="340" text-anchor="middle">${i+1}</text>`:""}</g>`;
+  }).join("");
+  const first=groups[0];
+  const evidence=groups.map((g,i)=>`<article class="comparison-evidence"><span class="evidence-rank">${i+1}</span><div><h3>${esc(label(g.id))}</h3><p>${fmt(g.s.k)} late / ${fmt(g.s.n)} eligible · 95% interval ${Analytics.wilson(g.s.k,g.s.n).map(pct).join('–')}</p></div><strong>${pct(g.s.rate)}</strong></article>`).join("");
+  const select=(name,choices)=>`<label>${name}<select aria-label="${name}" data-comparison-option="${name==='Measure'?'metric':'sort'}">${choices.map(([v,t])=>`<option value="${v}" ${options[name==='Measure'?'metric':'sort']===v?'selected':''}>${t}</option>`).join('')}</select></label>`;
+  return `<section class="comparison-workspace" data-comparison-key="${key}"><div class="explorer-toolbar"><label class="explorer-search">Search ${noun.toLowerCase()}<input type="search" data-comparison-option="search" value="${esc(options.search)}" placeholder="Find a ${noun==='Categories'?'category':noun==='States'?'state':'seller'}…"></label><label class="explorer-count">Show top <output>${count}</output><input type="range" min="1" max="${Math.max(1,available.length)}" value="${Math.max(1,count)}" ${available.length?'':'disabled'} data-comparison-count="${key}" aria-label="Number of ${noun.toLowerCase()} to compare"></label>${select('Measure',[['rate','Late rate (%)'],['count','Late orders']])}${select('Sort',[['metric','Highest measure'],['volume','Largest sample'],['name','Name A–Z']])}</div><div data-comparison-body><div class="explorer-heading"><div><span class="explorer-eyebrow">${esc(noun)} / COMPARISON</span><h2>${metric} by ${noun==='Categories'?'category':noun==='States'?'destination state':'seller'}</h2></div><span class="explorer-badge">${count} of ${available.length} groups</span></div>${first?`<p class="explorer-takeaway"><strong>${esc(label(first.id))}</strong> · ${display(value(first))} · ${fmt(first.s.n)} eligible orders<span>${options.sort==='metric'?'Highest displayed measure':options.sort==='volume'?'Largest eligible sample':'First alphabetically'} · minimum ${fmt(applied.minimum)} eligible per group</span></p><figure class="comparison-chart all-group-chart"><div class="explorer-chart"><svg viewBox="0 0 ${width} ${count<=18?490:370}" role="img" aria-label="${count} groups compared on the same scale">${grid}${bars}</svg></div><figcaption>${count<=18?'Hover or focus a bar for exact counts.':'Bars use rank numbers; names and exact counts appear in the evidence below.'} Shared zero-based scale.</figcaption></figure>`:empty('No matching groups. Try another search or reduce the minimum order count.')}<details class="comparison-method"><summary>Comparison scope and method</summary><p>The ${noun.toLowerCase()} filter is cleared for this chart; the period and other dimension filters remain applied. ${key==='seller_id'?'Only single-seller orders are attributed. Seller names are stable aliases.':key==='category'?'Only single-category orders are attributed.':''} The axis remains fixed across search and count changes for the selected measure. Rates are observed associations, not causal estimates.</p></details><details class="explorer-evidence"><summary>Explore displayed groups <span>${count}</span></summary><div class="comparison-evidence-list">${evidence||'<p>No groups to display.</p>'}</div></details></div></section>`;
+}
+function geographySupportingView() {
   const list = Analytics.grouped(
     filtered,
     (r) => r.customer_state,
     applied.minimum,
   );
   return (
-    panel("Compare all destination states together", allGroupChart("customer_state", stateName, "States")) +
     '<div class="geography-comparisons">' + panel(
       "Where are late orders concentrated?",
       "<p>Top ten customer states by affected order count. The rate and eligible volume are shown together to distinguish scale from reliability.</p>" +
@@ -318,10 +326,9 @@ function geographyView() {
     )
   );
 }
-function productView() {
+function productSupportingView() {
   const list = productGroups();
   return (
-    panel("Compare all product categories together", allGroupChart("category", pretty, "Categories")) +
     panel(
       "Which product categories need a closer look?",
       '<div class="row"><p>Top ten qualifying single-category groups, ranked by late orders. Multi-category exclusions and uncertainty remain available below.</p><button data-export-context="categories">Export category evidence CSV</button></div>' +
@@ -540,3 +547,9 @@ function overviewView() {
     '<p class="overview-context">' + fmt(s.excluded) + ' orders are excluded from delivery comparisons. Use the sidebar to explore sellers, destinations and individual orders.</p>'
   );
 }
+
+function sellerView() { return allGroupChart("seller_id",sellerName,"Sellers")+detailPanel("Supporting analysis and peer comparisons",sellerSupportingView()); }
+
+function geographyView() { return allGroupChart("customer_state",stateName,"States")+detailPanel("Supporting analysis and peer comparisons",geographySupportingView()); }
+
+function productView() { return allGroupChart("category",pretty,"Categories")+detailPanel("Supporting analysis and peer comparisons",productSupportingView()); }

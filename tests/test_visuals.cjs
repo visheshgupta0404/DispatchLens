@@ -87,6 +87,18 @@ for (const name of [
   }
 }
 const destination = vm.runInContext("dimensionComparisons('customer_state',stateName)",ctx)[0];
+vm.runInContext("comparisonOptions.customer_state={search:'São Paulo',metric:'count',sort:'metric'}",ctx);
+let selection=vm.runInContext("comparisonSelection('customer_state',stateName,15)",ctx);
+assert.equal(selection.count,1);
+assert.equal(selection.groups[0].id,'SP');
+assert.equal(selection.groups[0].s.k,1432);
+vm.runInContext("comparisonOptions.customer_state={search:'no such state',metric:'rate',sort:'name'}",ctx);
+assert(vm.runInContext("allGroupChart('customer_state',stateName,'States')",ctx).includes('No matching groups'));
+vm.runInContext("comparisonOptions.customer_state={metric:'count',sort:'metric'}",ctx);
+assert.equal(vm.runInContext("comparisonSelection('customer_state',stateName,15).groups[0].id",ctx),'RJ');
+vm.runInContext("comparisonOptions.customer_state={sort:'volume'}",ctx);
+assert.equal(vm.runInContext("comparisonSelection('customer_state',stateName,15).groups[0].id",ctx),'SP');
+vm.runInContext("comparisonOptions.customer_state={}",ctx);
 for (const requested of [1,15,26,9999]) {
   const html=vm.runInContext(`allGroupChart('customer_state',stateName,'States',${requested})`,ctx);
   const available=vm.runInContext("allComparisonGroups('customer_state').length",ctx);

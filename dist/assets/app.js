@@ -340,15 +340,19 @@ function render() {
       validation: validationView,
     }[route] || overview
   )();
-  document.querySelectorAll('[data-comparison-count]').forEach(input => {
+  document.querySelectorAll('[data-comparison-count], [data-comparison-option]').forEach(input => {
     input.addEventListener('input', () => {
-      const key=input.dataset.comparisonCount, figure=input.closest('figure');
-      comparisonCounts[key]=Number(input.value);
+      const figure=input.closest('[data-comparison-key]'), key=figure.dataset.comparisonKey;
+      if(input.dataset.comparisonOption) {
+        comparisonOptions[key]={...comparisonOptions[key],[input.dataset.comparisonOption]:input.value};
+      } else comparisonCounts[key]=Number(input.value);
       const config={customer_state:[stateName,'States'],seller_id:[sellerName,'Sellers'],category:[pretty,'Categories']}[key];
       const template=document.createElement('template');
       template.innerHTML=allGroupChart(key,...config);
       figure.querySelector('[data-comparison-body]').innerHTML=template.content.querySelector('[data-comparison-body]').innerHTML;
-      figure.querySelector('output').textContent=input.value;
+      const fresh=template.content.querySelector('[data-comparison-count]'), slider=figure.querySelector('[data-comparison-count]');
+      slider.max=fresh.max; slider.value=fresh.value; slider.disabled=fresh.disabled;
+      figure.querySelector('output').textContent=template.content.querySelector('output').textContent;
     });
   });
   $("#outcome")?.addEventListener("change", (e) => {
