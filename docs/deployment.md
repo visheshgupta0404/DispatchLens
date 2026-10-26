@@ -30,3 +30,5 @@ Rebuild and verify locally when changing analytical data. Push reviewed dashboar
 This is a historical portfolio dashboard, not a live shipment service. Static data volume and the documented analytical/source limitations still apply.
 
 Final publishing workflow verification: run https://github.com/visheshgupta0404/DispatchLens/actions/runs/40276552547 succeeded for commit 5aba9c3 with no annotations. This run uses Node.js 24 compatible official action releases and Ubuntu 24.04. All five public scripts/styles match the source after Git line-ending normalization.
+
+Repository cleanup deployment: [run 40278367855](https://github.com/visheshgupta0404/DispatchLens/actions/runs/40278367855) succeeded for commit 07ebd12. SQL test references now live under tests/fixtures and are not served by Pages. Runtime resources and the live filtered examples were verified after deployment.
