@@ -220,4 +220,4 @@ Show distinct bar charts for affected-order volume and late-delivery rate. Rank 
 
 ## 22. Direct comparisons across analytical routes
 
-Use paired bars on a common 0–100% scale for priority sellers versus destination peers, destinations versus other destinations, and categories versus other single-category orders. Preserve volume charts where useful. Existing late/on-time stage and review comparisons and frozen validation baseline remain available. Keep order evidence and quality views focused rather than forcing unsuitable charts.
+Use paired vertical bars on a shared zero-based percentage scale for priority sellers versus destination peers, destinations versus other destinations, and categories versus other single-category orders. Preserve volume charts where useful. Existing late/on-time stage and review comparisons and frozen validation baseline remain available. Keep order evidence and quality views focused rather than forcing unsuitable charts.

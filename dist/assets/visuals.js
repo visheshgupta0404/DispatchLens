@@ -228,7 +228,21 @@ function sellerView() {
 }
 function comparisonChart(title, comparisons, focalLabel, peerLabel) {
   if (!comparisons.length) return empty("No groups meet the selected minimum volume.");
-  return `<figure class="comparison-chart" aria-label="${esc(title)}"><figcaption>${esc(title)}</figcaption><p class="chart-scale">Late-delivery rate · common scale 0–100%. Amber: ${esc(focalLabel)}. Teal: ${esc(peerLabel)}.</p>${comparisons.map((g) => `<section class="comparison-pair"><h3>${esc(g.label)}</h3>${[[focalLabel,g.focal,"amber"],[peerLabel,g.peer,"teal"]].map(([label,s,color]) => `<div class="comparison-series"><div><span>${esc(label)}</span><strong>${s.rate == null ? "Unavailable" : pct(s.rate)}</strong></div><div class="chart-track" aria-hidden="true"><span class="chart-fill ${color}" style="width:${s.rate == null ? 0 : Math.max(0,Math.min(100,100*s.rate))}%"></span></div><small>${fmt(s.k)} late / ${fmt(s.n)} eligible · 95% interval: ${pct(Analytics.wilson(s.k,s.n)[0])}–${pct(Analytics.wilson(s.k,s.n)[1])}${s.n < 50 ? " · Limited sample" : ""}</small></div>`).join("")}</section>`).join("")}<p class="note">Different order mixes can affect comparisons. Bars show observed rates, not causes. Missing peer rates remain unavailable.</p></figure>`;
+  const width=1000, height=440, left=65, right=25, top=48, baseline=300,
+    maximum=Math.max(.1,Math.ceil(Math.max(...comparisons.flatMap(g=>[g.focal.rate||0,g.peer.rate||0]))/.05)*.05),
+    step=(width-left-right)/comparisons.length,
+    y=(rate)=>baseline-(rate/maximum)*(baseline-top);
+  const grid=[0,.25,.5,.75,1].map(t=>`<line x1="${left}" x2="${width-right}" y1="${y(t*maximum)}" y2="${y(t*maximum)}" stroke="#e0e7eb"/><text x="${left-10}" y="${y(t*maximum)+5}" text-anchor="end">${pct(t*maximum)}</text>`).join("");
+  const columns=comparisons.map((g,i)=>{
+    const center=left+step*(i+.5), words=g.label.split(" "), lines=[""];
+    for(const word of words) { if((lines[lines.length-1]+" "+word).trim().length>20) lines.push(word); else lines[lines.length-1]=(lines[lines.length-1]+" "+word).trim(); }
+    return [[g.focal,-29,"#bd7b18",focalLabel],[g.peer,5,"#08766b",peerLabel]].map(([s,offset,color,label])=>{
+      const x=center+offset, valid=s.rate!=null, barTop=valid?y(s.rate):baseline;
+      return `${valid?`<rect x="${x}" y="${barTop}" width="24" height="${baseline-barTop}" fill="${color}" rx="2"><title>${esc(g.label)} · ${esc(label)}: ${pct(s.rate)}, ${s.k}/${s.n} eligible</title></rect>`:""}<text x="${x+12}" y="${barTop-10}" text-anchor="middle" class="column-value">${valid?pct(s.rate):"—"}</text>`;
+    }).join("")+`<text x="${center}" y="${baseline+28}" text-anchor="middle">${lines.map((line,j)=>`<tspan x="${center}" dy="${j?18:0}">${esc(line)}</tspan>`).join("")}<tspan x="${center}" dy="22" class="column-sample">n: ${fmt(g.focal.n)} | ${fmt(g.peer.n)}</tspan></text>`;
+  }).join("");
+  const evidence=comparisons.map(g=>`<section class="comparison-pair"><h3>${esc(g.label)}</h3>${[[focalLabel,g.focal],[peerLabel,g.peer]].map(([label,s])=>`<p>${esc(label)}: ${s.rate==null?"Unavailable":pct(s.rate)} · ${fmt(s.k)} late / ${fmt(s.n)} eligible · 95% interval: ${pct(Analytics.wilson(s.k,s.n)[0])}–${pct(Analytics.wilson(s.k,s.n)[1])}${s.n<50?" · Limited sample":""}</p>`).join("")}</section>`).join("");
+  return `<figure class="comparison-chart" aria-label="${esc(title)}"><figcaption>${esc(title)}</figcaption><div class="column-legend"><span><i style="background:#bd7b18"></i>${esc(focalLabel)}</span><span><i style="background:#08766b"></i>${esc(peerLabel)}</span></div><p class="chart-scale">Late-delivery rate (%) · shared scale 0–${pct(maximum)}. Sample sizes below each group follow the legend order.</p><div class="column-scroll" tabindex="0" role="region" aria-label="Scrollable vertical comparison chart"><svg viewBox="0 0 ${width} ${height}" role="img" aria-label="${esc(title)}: paired vertical bars">${grid}${columns}</svg></div><details><summary>Exact counts, confidence intervals and sample support</summary>${evidence}</details><p class="note">Different order mixes can affect comparisons. Bars show observed rates, not causes. Missing rates remain unavailable. Small screens: scroll the chart horizontally.</p></figure>`;
 }
 function dimensionComparisons(key, label) {
   const scope = { ...applied, [key === "customer_state" ? "state" : "category"]: "" },

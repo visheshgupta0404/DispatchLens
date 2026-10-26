@@ -62,6 +62,11 @@ for (const name of [
     assert(html.includes("About 19 out of every 100"));
     assert(html.includes("Mar 2018 · 19.0%"));
   }
+  if (["sellerView","geographyView","productView"].includes(name)) {
+    assert(html.includes("paired vertical bars"));
+    assert.equal((html.match(/<rect /g)||[]).length,12);
+    assert(!/height="-/.test(html));
+  }
   if (name === "geographyView") {
     assert(html.includes("Destination versus other destinations"));
     assert(html.includes("81 late / 358 eligible"));

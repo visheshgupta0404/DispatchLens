@@ -899,3 +899,15 @@ h1, main { scroll-margin-top: 104px; }
 .comparison-series > div:first-child { display: flex; justify-content: space-between; gap: 16px; font-size: 12px; margin-bottom: 5px; }
 .comparison-series small { display: block; color: var(--muted); font-size: 11px; margin-top: 5px; }
 .comparison-series .chart-track { height: 10px; }
+
+.column-legend { display: flex; flex-wrap: wrap; gap: 12px 24px; margin: 18px 0 8px; font-size: 12px; }
+.column-legend span { display: flex; align-items: center; gap: 8px; }
+.column-legend i { width: 10px; height: 10px; border-radius: 2px; flex-shrink: 0; }
+.column-scroll { overflow-x: auto; width: 100%; }
+.column-scroll svg { display: block; width: 100%; min-width: 760px; }
+.column-scroll svg text { font: 14px 'Segoe UI',Arial,sans-serif; fill: #526774; }
+.column-scroll svg .column-value { font-size: 13px; font-weight: 700; fill: #263e48; }
+.column-scroll svg .column-sample { font-size: 12px; fill: #647784; }
+.comparison-chart > details { border-top: 1px solid var(--line); padding-top: 14px; font-size: 12px; }
+
+.geography-comparisons { grid-template-columns: 1fr; }

@@ -124,3 +124,9 @@ Added an amber state late-rate chart alongside the existing teal late-count char
 ## Paired comparison verification — 26 October 2026
 
 SQL12 reproduces default Alagoas81/358 versus5849/83338 for other destinations, and bed_bath_table648/8025 versus5265/75014 for other single-category orders. Browser shows the same values plus seller first group50/207 versus1381/10549. Rendering checks include full/empty views, invalid widths and nonnegative peer counts, with a filtered AL/category scope retaining outside-state peers. Routing, SQL/UI parity and rendering suites passed. All three changed pages measured343/343 document/client width in the checked narrow layout; no captured browser warnings/errors. Existing stage/review/validation comparisons remain unchanged.
+
+## Vertical group comparisons — 26 October 2026
+
+User clarified vertical side-by-side comparison bars. Converted the shared Sellers/Geography/Products comparisons to SVG grouped columns with zero-based common percentage scales, legend, percentage labels, wrapped group names and sample sizes. Exact counts and intervals remain in an adjacent native disclosure. Small screens scroll within the chart; Geography stacks panels to give the plot full width. No calculation or peer-scope changes. Rendering tests check twelve bars and nonnegative heights for each default comparison. Routing and SQL parity suites passed.
+
+Browser checked all three default vertical plots: twelve bars each and document/client width343/343. Expanded product evidence retained648/8025 versus5265/75014 and the same Wilson intervals. No captured browser warnings/errors. Comparison screenshots refreshed.
