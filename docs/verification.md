@@ -1,5 +1,13 @@
 # Verification
 
+## Portfolio review on 9 November 2026
+
+- Served the committed dashboard in an isolated Git worktree using the README quick start. Rebuilt first from the pinned local ZIP, then after moving the ZIP and one source CSV aside to exercise fresh acquisition and partial input recovery. The final rebuild passed 20 Python tests and three JavaScript suites. Generated data and SQL fixtures matched the tracked versions.
+- Confirmed that a corrupt CSV is rejected under optimized Python before the existing database changes.
+- Reconciled 86,288 total, 83,696 eligible and 5,930 late orders against SQLite for the default period. Followed the March finding through the product filters for São Paulo and bed bath table. SQLite and the dashboard agreed on 300 total, 294 eligible and 27 late. Opened a timeline and matched all 27 downloaded CSV IDs to SQLite.
+- At 390 px, checked keyboard slider operation, full labels, one chart, empty search results and page width. At 1280 px, the live seller chart retained one plot at both 15 and 362 labels. Large selections require bar inspection or filtering to read individual names.
+- Checked tracked Markdown file links. Verified the public HTML, all JavaScript assets, CSS, metadata and March data against the local release, allowing for line endings. GitHub reported private source visibility. This review changes Python and documentation, so the existing Pages path filter leaves deployment 32aa41c in service.
+
 This record covers the reproducible analysis, interface checks and public deployment. It does not claim exhaustive device/accessibility coverage, zero defects or production-service readiness.
 
 ## Reproduce the checks

@@ -1,6 +1,6 @@
 # DispatchLens project plan
 
-Status: planned project work complete. Final visual review and GitHub Pages release verification completed on 26 October 2026 (deployment 32aa41c, Actions run 40323793832).
+Status: portfolio review completed on 9 November 2026. Rebuild and investigation evidence are recorded in [verification](docs/verification.md). The public dashboard is served from deployment 32aa41c (Actions run 40323793832).
 
 Live website: https://visheshgupta0404.github.io/DispatchLens/
 

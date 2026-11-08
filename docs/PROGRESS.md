@@ -2,6 +2,8 @@
 
 ## Current delivery
 
+The 9 November 2026 portfolio review pinned acquisition to the committed checksums, added recovery for partially missing inputs, and checks consumed inputs before replacing the local database. The README now separates the public demo, local quick start and full rebuild. The interview guide contains résumé bullets, a timed demo and SQL references.
+
 Live dashboard: https://visheshgupta0404.github.io/DispatchLens/
 
 The public portfolio dashboard is implemented and the source repository remains private. Completed work includes official source acquisition/audit, order-grain SQL model, findings, frozen later-period validation, ten focused interface routes, vertical comparisons, evidence timelines, CSV exports and GitHub Pages deployment.

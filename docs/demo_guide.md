@@ -2,7 +2,31 @@
 
 Live dashboard: https://visheshgupta0404.github.io/DispatchLens/
 
-## Five-minute demo
+## Two résumé bullets
+
+- Built a Python, SQLite and JavaScript delivery investigation dashboard using 99,441 historical Olist orders, with checksum-verified inputs and reconciliation of order counts and merchandise totals.
+- Found 5,930 late deliveries among 83,696 eligible orders (7.09%) in the default cohort and linked dashboard findings to filtered order timelines and CSV evidence.
+
+## 60-second introduction
+
+I built DispatchLens to help an operations team decide which delivery delays to investigate and find the orders behind them. I started with 99,441 historical Olist orders and built a Python and SQLite pipeline that verifies source files, aggregates items and keeps one row per order. In the default January 2017 through June 2018 cohort, 5,930 of 83,696 eligible completed orders missed the promised date. The dashboard lets me narrow that result by month, destination or product, inspect individual delivery timelines and export the evidence. I also froze an earlier seller priority list and compared its coverage of later late orders against a prior-volume baseline. The result is a workflow an analyst can use to identify where to investigate and what further evidence to collect.
+
+## Three-minute live demo
+
+1. **0:00–0:40 — Summary.** Show 5,930 late deliveries out of 83,696 eligible orders and seven days of median lateness. Explain the 2,592 exclusions from the 86,288-order cohort.
+2. **0:40–1:35 — Narrow the finding.** Click **Explore that month** for March 2018. Show 1,328 late out of 7,003 eligible. Open **Products & freight**, filter to São Paulo and bed bath table, and expand **Supporting analysis and peer comparisons**. The filtered result is 27 late out of 294 eligible from 300 orders.
+3. **1:35–2:25 — Open the evidence.** Click **See affected orders**, open a delivery timeline, and compare promised and actual delivery. Export the matching CSV. It contains all 27 rows across three pages.
+4. **2:25–3:00 — Explain validation.** Open Validation and compare the 12.6% later late-order coverage of the ten selected sellers against the 9.7% volume baseline. Close with a proposal to inspect carrier and process records for those groups.
+
+## Five questions to rehearse
+
+1. **Why one row per order?** Promised and delivered dates belong to the order. I aggregate 112,650 item rows before joining and select one review per order. Tests reconcile order counts and merchandise amounts. [Order facts SQL](../sql/03_order_facts.sql)
+2. **How do you define late and eligible?** A completed order needs usable purchase, promise and delivery dates. An order is late when its delivery calendar date is after its promise date. Stage durations have their own eligibility. [Metric definitions](metric_definitions.md)
+3. **How do you compare sellers fairly?** I show late counts for investigation volume alongside rates, sample sizes and Wilson intervals. The same-destination peer group contains eligible single-seller orders from other sellers under the remaining filters. [Peer SQL](../sql/07_peer_comparisons.sql)
+4. **How did you handle leakage?** I selected priorities from 2017 purchases using outcomes available before February 2018, then evaluated February through June against a same-size prior-volume baseline. Available status history limits reconstruction of the cutoff. [Validation SQL](../sql/05_temporal_validation.sql)
+5. **Why split reviews by timing?** Of 5,793 selected reviews on late orders, 4,165 predated delivery. The on/after-delivery subset shows 20.2% versus 9.4% low scores across late and on-time orders. It describes a different reviewed population. [Review SQL](../sql/10_review_experience.sql)
+
+## Extended five-minute demo
 
 Start the local server from the repository root: `python -m http.server 8765 --bind 127.0.0.1 --directory dist`. Open http://127.0.0.1:8765/#overview. Use the existing server if it is already running. Reset filters and close the filter panel before presenting; do not rebuild during the demo. On mobile, open **Browse pages** to navigate.
 
@@ -22,23 +46,7 @@ Close with an investigation proposal, not a fault or savings claim. Source code 
 
 Explain a chart before opening its detailed table: its scale, denominator and operational question. Seller references are display labels rather than actual company names.
 
-### A shorter priority-led version
-
-For a five-minute recruiter walkthrough, spend about 45 seconds on Summary, 45 seconds on the March delay stages, one minute on Priority queue and an order timeline, one minute on Customer experience, and 90 seconds on Validation and quality. Keep the detailed product example for questions.
-
-The default first queue card is Seller 0367 to Rio de Janeiro: 50 late / 207 eligible (24.2%), with external same-destination peers. Export the queue, select See affected orders, and show the 50 late records. Minimum 50 is a disclosed volume policy. These display aliases are not invented company names.
-
-Close with: “The project demonstrates a reproducible investigation workflow, from audited source data and SQL definitions to priority groups and individual order evidence. The next operational step would be collecting carrier and process evidence; the current data does not establish causes or financial savings.”
-
-Use https://visheshgupta0404.github.io/DispatchLens/ as the public link; localhost remains local-only. A recording is an optional way to share the walkthrough; no recording has been produced as part of this release.
-
-Optional final refinements: use the delivery journey to explain purchase, approval, carrier handoff and delivery; the promised date is a separate benchmark. The promise-window chart below compares late rates, not the causal effect of giving longer promises. In Priority queue, expand Investigation brief to explain severity, independently eligible stage medians and the proposed next investigation before opening orders.
-
 ## Interview questions
-
-### A concise explanation
-
-I built DispatchLens to help an operations manager decide which historical delivery problems to investigate. I acquired the official Olist source, audited it, created an order-grain SQLite model, tested the metrics, evaluated priorities on later cohorts and built a static evidence workspace. The main analysis found a 7.09% late rate among 83,696 eligible completed orders. The result is descriptive, not a claim that any seller caused the delay.
 
 ### Decisions to defend
 
@@ -62,34 +70,9 @@ I built DispatchLens to help an operations manager decide which historical deliv
 
 **What would you need to establish causes?** Carrier identities, per-item shipment milestones, detailed service promises, operational context and a designed intervention/evaluation. The current source cannot support carrier rankings or responsibility assignment.
 
-### Defensible resume bullet
-
-Built a reproducible Python/SQLite delivery-investigation workspace using 99,441 Olist orders, with order-grain reconciliation, independent timestamp eligibility, later-period priority validation and a focused web interface with order evidence and CSV exports.
-
-Use the project walkthrough live and inspect sql/03_order_facts.sql when discussing joins and metric logic. Avoid claiming revenue savings, prediction accuracy, live monitoring or causal root causes.
-
 ### A practical recommendation to defend
 
 Start with sufficiently supported groups that contribute many observed late orders, check their same-destination peer rates, then inspect approval/handoff/delivery timelines and promise lead times. Request carrier identities and operational process evidence before assigning responsibility. Test a specific proposed intervention separately; the current analysis does not measure its benefit.
-
-### A thirty-second introduction
-
-DispatchLens is a historical delivery-investigation project using 99,441 Olist orders. I used Python and SQL to audit the source, preserve order grain and define eligible delivery comparisons, then built a chart-led workspace that links priority groups to individual order evidence. The default analysis shows 7.09% late deliveries. A key refinement was discovering that most selected reviews on late orders were answered before delivery, which changed how I presented the satisfaction comparison.
-
-### Questions to practise before presenting
-
-1. Show how a direct item join could inflate an order-level KPI and how the model prevents it.
-2. Explain why missing handoff timing does not necessarily exclude an order from late-rate calculation.
-3. Distinguish a high late count from a high late rate and explain the peer denominator.
-4. Describe why the review-timing subset changes the population rather than correcting causality.
-5. Trace which outcomes were visible at the frozen cutoff and explain the volume baseline.
-6. Describe how you would adapt the definitions to an Indian employer's actual order and shipment data.
-
-Use the [case study](case_study.md), [demo guide](demo_guide.md) and [release checklist](verification.md) for evidence. The public portfolio dashboard is available through GitHub Pages. Production-service monitoring and broad browser/accessibility certification remain outside its claims.
-
-
-**What improved during refinement?** Main findings now lead into focused routes. Freight/product/timestamp fields are used more fully, blank categories are normalised and tests cover the wiring as well as formulas: late-only evidence, category peers, direct links, stale responses and retries. Additional data is evaluated for operational usefulness rather than volume alone.
-
 
 ### Why use Brazilian data for an Indian internship portfolio?
 

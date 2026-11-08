@@ -1,10 +1,10 @@
 # DispatchLens
 
-**Delivery Delay Investigator** — a historical e-commerce analytics project built with Python, SQLite and JavaScript.
+DispatchLens helps e-commerce operations teams prioritize delivery delays and inspect the orders behind each finding. It uses 99,441 historical orders from Brazil’s Olist marketplace.
 
-[Open the live dashboard](https://visheshgupta0404.github.io/DispatchLens/) · [Case study](docs/case_study.md) · [Demo and interview guide](docs/demo_guide.md)
+I built the Python data audit and rebuild pipeline, the order-level SQLite model, the later-period validation, and the JavaScript dashboard with filters, timelines and CSV exports.
 
-![DispatchLens dashboard](docs/images/overview.png)
+[Try the live dashboard](https://visheshgupta0404.github.io/DispatchLens/) · [Case study](docs/case_study.md) · [Résumé and interview guide](docs/demo_guide.md)
 
 ## The business question
 
@@ -22,7 +22,7 @@ For January 2017–June 2018 purchase cohorts:
 
 Read the [findings](docs/findings.md), [metric definitions](docs/metric_definitions.md) and [verification record](docs/verification.md) for denominators, exclusions and limitations.
 
-## Run locally
+## Quick start with the committed dashboard
 
 From the repository root, serve the committed dashboard with Python:
 
@@ -30,7 +30,9 @@ From the repository root, serve the committed dashboard with Python:
 python -m http.server 8765 --bind 127.0.0.1 --directory dist
 ```
 
-Open http://127.0.0.1:8765 . Viewing the dashboard needs no raw-data download or third-party packages.
+Open [the local dashboard](http://127.0.0.1:8765/). This path requires Python only.
+
+![DispatchLens dashboard](docs/images/overview.png)
 
 ## Reproduce the analysis
 
@@ -40,7 +42,7 @@ Requirements: **Python 3.11+** and **Node.js 18+**. The preparation pipeline use
 python scripts/rebuild.py
 ```
 
-The command acquires missing official source files, verifies checksums, builds the order-grain SQLite model, exports the dashboard and SQL test fixtures, then runs 20 Python tests and three JavaScript suites. With source files present, it runs offline. Raw inputs remain unchanged and ignored.
+The command restores missing inputs from the pinned Olist v2 ZIP, builds the SQLite model, exports the dashboard data and SQL test fixtures, then runs 20 Python tests and three JavaScript suites. The committed manifest supplies the expected checksums. With verified CSVs or the pinned ZIP at `data/raw/olist-v2.zip`, the rebuild can run offline. Git excludes raw inputs.
 
 To run interface checks without rebuilding:
 

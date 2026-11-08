@@ -14,18 +14,22 @@ TABLES = {
 
 
 def build():
+    manifest = json.loads(
+        (ROOT / "docs/source_manifest.json").read_text(encoding="utf-8")
+    )
+    checksums = {entry["file"]: entry["sha256"] for entry in manifest["files"]}
+    for name in TABLES.values():
+        source = ROOT / "data/raw" / name
+        if hashlib.sha256(source.read_bytes()).hexdigest() != checksums[name]:
+            raise ValueError(f"Source checksum mismatch: {source}")
+
     path = ROOT / "data/processed/dispatchlens.sqlite"
     path.parent.mkdir(parents=True, exist_ok=True)
     if path.exists():
         path.unlink()
     db = sqlite3.connect(path)
-    manifest = json.loads(
-        (ROOT / "docs/source_manifest.json").read_text(encoding="utf-8")
-    )
     for table, name in TABLES.items():
         p = ROOT / "data/raw" / name
-        expected = next(x["sha256"] for x in manifest["files"] if x["file"] == name)
-        assert hashlib.sha256(p.read_bytes()).hexdigest() == expected, name
         with p.open(encoding="utf-8-sig", newline="") as f:
             reader = csv.reader(f)
             columns = next(reader)
