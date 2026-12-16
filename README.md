@@ -4,7 +4,15 @@ DispatchLens helps e-commerce operations teams prioritize delivery delays and in
 
 I built the Python data audit and rebuild pipeline, the order-level SQLite model, the later-period validation, and the JavaScript dashboard with filters, timelines and CSV exports.
 
-[Try the live dashboard](https://visheshgupta0404.github.io/DispatchLens/) · [Case study](docs/case_study.md) · [Résumé and interview guide](docs/demo_guide.md)
+**[▶ Try the live dashboard](https://visheshgupta0404.github.io/DispatchLens/)** · [Case study](docs/case_study.md) · [Demo guide](docs/demo_guide.md)
+
+![Python](https://img.shields.io/badge/Python-3.11+-3776AB?logo=python&logoColor=white)
+![SQLite](https://img.shields.io/badge/SQL-SQLite-003B57?logo=sqlite&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)
+
+![DispatchLens dashboard](docs/images/overview.png)
+
+**Skills shown:** data cleaning and auditing, SQL data modelling, metric design, time-based validation, dashboard building, automated testing, CI/CD to GitHub Pages.
 
 ## The business question
 
@@ -31,8 +39,6 @@ python -m http.server 8765 --bind 127.0.0.1 --directory dist
 ```
 
 Open [the local dashboard](http://127.0.0.1:8765/). This path requires Python only.
-
-![DispatchLens dashboard](docs/images/overview.png)
 
 ## Reproduce the analysis
 
@@ -85,7 +91,7 @@ Items are aggregated before joining orders to avoid duplicated counts and amount
 
 ## Deployment and source
 
-GitHub Actions checks analytical parity, routing and chart rendering, then publishes **only `dist/`** to GitHub Pages. The source repository remains **private**. [Deployment and recovery notes](docs/deployment.md).
+GitHub Actions checks analytical parity, routing and chart rendering, then publishes **only `dist/`** to GitHub Pages. [Deployment and recovery notes](docs/deployment.md).
 
 Source: [official Olist Brazilian E-Commerce dataset](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce), version 2, under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). [Provenance and checksums](docs/source_manifest.json) · [Adapted-data license](dist/data/LICENSE.md).
 
